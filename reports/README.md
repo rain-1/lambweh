@@ -1,6 +1,6 @@
 # Lambweh research notes
 
-Notes 1–9 count weak-head call-by-name beta steps. Notes 10–16 study full beta-normal forms. Notes 17–33 develop automatic methods and study both questions at 43 bits. Each note states the scope of its claims. A search timeout is always inconclusive.
+Notes 1–9 count weak-head call-by-name beta steps. Notes 10–16 study full beta-normal forms. Notes 17–34 develop automatic methods and study both questions at 43 bits. Each note states the scope of its claims. A search timeout is always inconclusive.
 
 1. [Five tiny divergers and a sharp four-label bound](01-five-divergers.md) — A syntactic invariant settles four cases. The fifth needs exactly four labels in a specified class of proofs.
 2. [A 70-bit program that defeats every finite table in our calculus](02-balanced-stacks.md) — A growing stack gives both a divergence proof and an impossibility proof for the earlier method.
@@ -35,3 +35,5 @@ Notes 1–9 count weak-head call-by-name beta steps. Notes 10–16 study full be
 31. [Two ways to count an iteration without performing it](31-finite-actions.md) — Two infinite families of halters, including a 262,155-bit normal form.
 32. [A beta-only route for the two iteration proofs](32-beta-types.md) — Simple types give portable proofs for two of the four positive answers.
 33. [Comparing Lambweh and Limb on 840,914,719 inputs](33-comparison.md) — The joint census, certificate exchange, trust boundaries and replay.
+34. [Three inductions finish the 43-bit normalization census](34-nonerasing.md) — The last three shared inputs, non-erasing reductions and a proof replay from raw BLC.
+    * [How much search can one induction save?](34b-fibonacci.md) — An exact cost of 2n contractions and a Fibonacci count of the entire reduction graph.

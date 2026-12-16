@@ -21,6 +21,7 @@ import nf_flow
 import nf_powers
 import nf_reduce
 import nf_table
+import nonerasing
 import normal_size
 import resolve
 import tactics
@@ -29,7 +30,7 @@ from blc import encode, parse
 
 HEAD_YES = {"lambda", "head_cost"}
 FULL_YES = {"iteration", "neutral", "trees", "stack", "closures", "powers"}
-FULL_NO = {"nf_table", "nf_flow", "demand"}
+FULL_NO = {"nonerasing", "nf_table", "nf_flow", "demand"}
 INDUCTIVE = {"inner", "internal", "symbolic", "peel"}
 CLOSED_NO = {
     "weight",
@@ -113,6 +114,8 @@ def check(mode, b, p):
         valid = tactics.normalize(t, getattr(normal_size, r), p["nodes"]) == p
     elif r in ("flow", "nf_flow"):
         valid = verify_flow(t, p)
+    elif r == "nonerasing":
+        valid = nonerasing.validate(t, p)
     elif r == "nf_table":
         u = nf_table.advance(t, p["cut"])
         valid = nf_table.validate((u,) if p["wrap"] else u, p)

@@ -13,6 +13,7 @@ import credit
 import deep_pump
 import demand
 import doubling
+import find_nonerasing
 import finite_actions
 import flow
 import forwarding
@@ -245,6 +246,8 @@ def deep_stack(t):
 
 def frontier(mode, t):
     full = mode == "full"
+    if full:
+        yield attempt(2, find_nonerasing.search, t)
     for name in INDUCTIONS:
         yield attempt(3, induction_proof, name, t, full)
     if full:
