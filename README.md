@@ -1,6 +1,8 @@
 # Lambweh
 
-**[Exactly 44 bits](reports/40-survey44.md)** · Of 1,573,331,752 closed programs, **8** lack a weak-head verdict and **13** lack a full beta-normalization verdict after proof exchange with David Beteta's Limb. Seven overlap. [The 14 original programs](results/frontier44.csv) · [Search history](results/late44.csv) · [Reproduction](reports/40-survey44.md#replaying-the-evidence)
+**[Exactly 44 bits](reports/40-survey44.md)** · Of 1,573,331,752 closed programs, **7** lack a weak-head verdict and **12** lack a full beta-normalization verdict. Six overlap. [The 13 remaining programs](results/open44.csv) · [Original joint frontier](results/frontier44.csv) · [Reproduction](reports/40-survey44.md#replaying-the-evidence)
+
+A new [three-layer composition proof](reports/42-three-layers.md) resolves one of the 14 programs left after proof exchange with David Beteta's Limb. Run `python3 advance44.py --discover` to search the original frontier again and replay the new certificates.
 
 One of those programs takes 16 steps to expose a lambda. After 1,002,616 head contractions it has [129,098 leading lambdas and 15 arguments](reports/41-head-projection.md). The new methods include [a one-unit change in a divergence invariant](reports/39-delay-rates.md) and [halting by closure under exponentiation](reports/38-numeral-orbits.md). Run `python3 finish44.py` to check the 16 proofs answering gaps in the pinned Limb census.
 

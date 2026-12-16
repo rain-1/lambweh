@@ -1,0 +1,102 @@
+"""Extend the checked joint frontier of note 40 without replacing earlier evidence."""
+
+import argparse
+import csv
+import io
+import json
+
+import blc
+import survey
+import three_layers
+from compare43 import ROOT
+
+MODES = ("head", "full")
+PACKET = ROOT / "advance44.json"
+OPEN = ROOT / "open44.csv"
+
+
+def inventory():
+    with (ROOT / "frontier44.csv").open() as stream:
+        rows = list(csv.DictReader(stream))
+    if (
+        len(rows) != 14
+        or len({r["input"] for r in rows}) != 14
+        or [sum(r[m] == "unknown" for r in rows) for m in MODES] != [8, 13]
+    ):
+        raise ValueError("expected the note 40 inventory")
+    return rows
+
+
+def discover(rows):
+    proofs = {}
+    for row in rows:
+        b = row["input"]
+        for mode in MODES:
+            if row[mode] != "unknown":
+                continue
+            for goal in survey.goals(b, mode):
+                t = blc.parse("00" + goal)[0] if mode == "full" else blc.parse(goal)
+                if proof := three_layers.search(t):
+                    proofs.setdefault(b, {})[mode] = dict(goal=goal, proof=proof)
+                    break
+    return proofs
+
+
+def replay(rows, proofs):
+    """One necessary divergent goal suffices for the original input."""
+    text = io.StringIO()
+    writer = csv.DictWriter(text, fieldnames=list(rows[0]), lineterminator="\n")
+    writer.writeheader()
+    remaining = set(proofs)
+    counts = dict.fromkeys(MODES, 0)
+    for original in rows:
+        row = original.copy()
+        b = row["input"]
+        if b in proofs:
+            remaining.remove(b)
+            if not proofs[b]:
+                raise ValueError("empty proof")
+            for mode, entry in proofs[b].items():
+                goal = entry["goal"]
+                if (
+                    mode not in MODES
+                    or row[mode] != "unknown"
+                    or goal not in survey.goals(b, mode)
+                    or survey.check(mode, goal, entry["proof"]) != "diverge"
+                ):
+                    raise ValueError("invalid additional proof")
+                row[mode] = "diverge"
+        if row["head"] == "diverge" and row["full"] != "diverge":
+            raise ValueError("missing full divergence")
+        for mode in MODES:
+            counts[mode] += row[mode] == "unknown"
+        if any(row[m] == "unknown" for m in MODES):
+            writer.writerow(row)
+    if remaining:
+        raise ValueError("input outside frontier")
+    return text.getvalue(), counts
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--discover", action="store_true", help="also repeat the search")
+    cli.add_argument("--write", action="store_true", help="regenerate both files")
+    args = cli.parse_args()
+    rows = inventory()
+    if args.write:
+        proofs = discover(rows)
+    else:
+        proofs = json.loads(PACKET.read_text())
+        if args.discover and proofs != discover(rows):
+            raise ValueError("search disagrees with packet")
+    text, counts = replay(rows, proofs)
+    if args.write:
+        PACKET.write_text(json.dumps(proofs, indent=2, sort_keys=True) + "\n")
+        OPEN.write_text(text)
+    elif OPEN.read_text() != text:
+        raise ValueError("remaining frontier mismatch")
+    print("additional inputs", len(proofs), "open", counts, "union", text.count("\n") - 1)
+
+
+if __name__ == "__main__":
+    main()

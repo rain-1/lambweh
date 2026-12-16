@@ -39,6 +39,7 @@ import relay
 import resolve
 import shared
 import stack_grade
+import three_layers
 import tower_halt
 import weight
 from blc import parse
@@ -236,6 +237,7 @@ INDUCTIONS = {
     "forward": forwarding.search,
     "relay": relay.search,
     "composition": composing.search,
+    "three_layers": three_layers.search,
     "doubling": doubling.search,
     "block_halt": block_halt.search,
     "finite_actions": finite_actions.search,

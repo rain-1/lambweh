@@ -51,3 +51,4 @@ Notes 1–9 count weak-head call-by-name beta steps. Notes 10–16 study full be
 39b. [How much of a divergence proof survives at weak head?](39b-head-invariants.md) — Strict arrow tables, numerical grades, complete developments and a projected recurrence.
 40. [Fourteen programs left at 44 bits](40-survey44.md) — Two exhaustive censuses, 61 complementary answers and two more proofs on closed subproblems.
 41. [Sixteen steps, then 129,098 binders](41-head-projection.md) — Two calculations agree on the head variable and its 15 arguments. Full normalization remains open.
+42. [Discard one operand and recover three layers of composition](42-three-layers.md) — A prefix pays for three successive unboxings. One 44-bit program leaves both lists.

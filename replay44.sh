@@ -76,6 +76,7 @@ PY
 done
 if [[ $search == 0 && $# == 1 ]]; then
     "$python" finish44.py "$1"
+    "$python" advance44.py --discover
 elif [[ $search == 0 ]]; then
     echo "Standalone results. Supply a built Limb checkout to check the additional full proofs."
 fi
