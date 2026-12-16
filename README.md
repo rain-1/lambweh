@@ -1,5 +1,9 @@
 # Lambweh
 
+**[Exactly 44 bits](reports/40-survey44.md)** · Of 1,573,331,752 closed programs, **8** lack a weak-head verdict and **13** lack a full beta-normalization verdict after proof exchange with David Beteta's Limb. Seven overlap. [The 14 original programs](results/frontier44.csv) · [Search history](results/late44.csv) · [Reproduction](reports/40-survey44.md#replaying-the-evidence)
+
+One of those programs takes 16 steps to expose a lambda. After 1,002,616 head contractions it has [129,098 leading lambdas and 15 arguments](reports/41-head-projection.md). The new methods include [a one-unit change in a divergence invariant](reports/39-delay-rates.md) and [halting by closure under exponentiation](reports/38-numeral-orbits.md). Run `python3 finish44.py` to check the 16 proofs answering gaps in the pinned Limb census.
+
 **[Full normalization decided at exactly 43 bits](reports/34-nonerasing.md).** Of 840,914,719 closed programs, **837,753,659** have a beta-normal form and **3,161,060** do not. [Comparing Lambweh with David Beteta’s Limb](reports/33-comparison.md) left three shared holdouts. All three halt at weak head. [Three automatic inductions](nonerasing.py) settle what happens under the lambdas. The exact BBλ(43) score remains open.
 
 Run `python3 finish43.py --discover` to rediscover and replay the [last three proofs](results/nonerasing43.json). [Full replay instructions](reports/34-nonerasing.md#reproduction-and-trust) · [Proof difficulty and Fibonacci numbers](reports/34b-fibonacci.md) · [Collaboration and proof exchange](COORDINATION.md)
@@ -12,7 +16,7 @@ Run `python3 finish43.py --discover` to rediscover and replay the [last three pr
 
 [Research notes](reports/README.md) · [Machine-readable census](results/bits.jsonl) · [Proof ledger](results/ledger.csv)
 
-An exhaustive search for small closed programs whose weak-head behaviour is hard to prove. Python 3.10+, the standard library suffices for checking all stored certificates. New finite table synthesis uses z3-solver (tested with 5.5.0.0). The supplied runs used Python 3.13.5 on goblin.
+An exhaustive search for small closed programs whose weak-head behaviour is hard to prove. Python 3.10+, the standard library suffices for the Python certificates. Limb certificates use its native Lean checker. New finite table synthesis uses z3-solver (tested with 5.5.0.0). The supplied runs used Python 3.13.5 on goblin.
 
 ## What counts as a step?
 

@@ -9,6 +9,7 @@ from reserve import strip
 H = "h"
 F = "f"
 G = "g"
+P = "p"
 I = (0,)
 
 
@@ -65,6 +66,8 @@ def act(w, y, gas):
             raise ValueError
         if c == H:
             y = act(y, (y,), gas)
+        elif c == P:
+            y = act(y, (H,), gas)
         elif c == F:
             y = act(act(y, (H,), gas), y, gas)
         elif c == G:
@@ -92,6 +95,8 @@ def solve(w, a, tail=()):
             if p:
                 return [path, p]
             todo.append((a, (a,), tail, m, path + ["H"]))
+        elif w == (P,):
+            todo.append((a, (H,), tail, m, path + ["P"]))
         elif w == (F,):
             todo.append((a, (H,), (a,) + tail, m, path + ["F"]))
         elif w == (G,):
@@ -173,6 +178,11 @@ def search(t, full=False):
             def convert(z, f=f, kind=kind):
                 if z == f:
                     return (kind,)
+                if kind == H and not free(z):
+                    if reaches((z, Y), ((Y, f), Y)):
+                        return (F,)
+                    if reaches((z, Y), (Y, f)):
+                        return (P,)
                 if z == I:
                     return ()
                 if type(z) != tuple or len(z) != 2:

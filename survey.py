@@ -11,11 +11,16 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import algebra
+import arrows
 import check_ctl
+import church_sets
 import closures
+import delay_rates
 import demand
+import eager_nf
 import flow
 import gain
+import head_path
 import indexed
 import induction
 import nf_flow
@@ -25,15 +30,28 @@ import nf_table
 import nonerasing
 import normal_size
 import resolve
+import stack_grade
 import tactics
 import tower_halt
 from blc import encode, parse
 
 HEAD_YES = {"lambda", "head_cost"}
-FULL_YES = {"iteration", "neutral", "trees", "stack", "closures", "powers"}
-FULL_NO = {"nonerasing", "nf_table", "nf_flow", "demand", "packing", "pair_stack"}
+FULL_YES = {"eager_nf", "iteration", "neutral", "trees", "stack", "closures", "powers"}
+FULL_NO = {
+    "proper_return",
+    "nonerasing",
+    "nf_table",
+    "nf_flow",
+    "demand",
+    "packing",
+    "pair_stack",
+}
 INDUCTIVE = {"inner", "internal", "symbolic", "peel"}
 CLOSED_NO = {
+    "delay_rates",
+    "arrows",
+    "development",
+    "head_path",
     "weight",
     "algebra",
     "strict_cycle",
@@ -115,6 +133,20 @@ def check(mode, b, p):
         valid = tactics.normalize(t, getattr(normal_size, r), p["nodes"]) == p
     elif r in ("flow", "nf_flow"):
         valid = verify_flow(t, p)
+    elif r in ("church_sets", "proper_return"):
+        valid = church_sets.search(t, full) == p
+    elif r == "delay_rates":
+        valid = delay_rates.search(t) == p
+    elif r == "arrows":
+        valid = arrows.validate(t, p)
+    elif r == "eager_nf":
+        valid = eager_nf.search(t) == p
+    elif r == "head_path":
+        valid = head_path.validate(t, p)
+    elif r == "development":
+        valid = stack_grade.cycle(t) == p
+    elif r == "grade":
+        valid = stack_grade.search(t, full) == p
     elif r == "nonerasing":
         valid = nonerasing.validate(t, p)
     elif r == "nf_table":
@@ -163,9 +195,10 @@ def verdict(p):
         "block_halt",
         "finite_actions",
         "beta_types",
+        "church_sets",
     }:
         return "halt"
-    if p["rule"] in CLOSED_NO | FULL_NO | {"indexed", "gain", "ctl"} | set(
+    if p["rule"] in CLOSED_NO | FULL_NO | {"indexed", "gain", "ctl", "grade"} | set(
         tactics.INDUCTIONS
     ):
         return "diverge"
@@ -239,7 +272,7 @@ def batch(mode, data, workers, search=False, smt=False):
         raise ValueError("worker count")
     for start in range(0, len(keys), block):
         with ProcessPoolExecutor(
-            max_workers=workers, initializer=tactics.limit_worker
+            max_workers=workers, initializer=tactics.limit_worker if search else None
         ) as pool:
             jobs = (
                 (mode, b, search, smt, data[b]) for b in keys[start : start + block]

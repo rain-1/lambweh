@@ -5,15 +5,19 @@ import signal
 from time import monotonic
 
 import algebra
+import arrows
 import beta_types
 import block_halt
+import church_sets
 import closures
 import composing
 import credit
 import ctl
 import deep_pump
+import delay_rates
 import demand
 import doubling
+import eager_nf
 import find_nonerasing
 import finite_actions
 import flow
@@ -34,6 +38,7 @@ import pair_stack
 import relay
 import resolve
 import shared
+import stack_grade
 import tower_halt
 import weight
 from blc import parse
@@ -277,6 +282,12 @@ def portfolio(mode, b, smt):
     else:
         yield attempt(3, cost, t, 20000)
         yield attempt(2, guarded_powers, t)
+    yield attempt(2, church_sets.search, t, full)
+    yield attempt(2, stack_grade.search, t, full)
+    yield attempt(2, delay_rates.search, t)
+    yield attempt(2, stack_grade.cycle, t)
+    if full:
+        yield attempt(2, eager_nf.search, t)
     yield attempt(2, tower_halt.search, t, full)
     yield attempt(3, indexed.search, t, full)
     yield attempt(3, gain.search, t, full)
@@ -308,6 +319,8 @@ def portfolio(mode, b, smt):
         yield deep_stack(t)
     else:
         yield attempt(4, cost, t, 100000)
+    if closed:
+        yield attempt(3, arrows.search, t)
     if smt:
         yield attempt(90, table, mode, b, t, closed)
 

@@ -1,6 +1,6 @@
 # Lambweh research notes
 
-Notes 1–9 count weak-head call-by-name beta steps. Notes 10–16 study full beta-normal forms. Notes 17–37 develop automatic methods and study both questions at 43 bits. Each note states the scope of its claims. A search timeout is always inconclusive.
+Notes 1–9 count weak-head call-by-name beta steps. Notes 10–16 study full beta-normal forms. Notes 17–37 develop automatic methods and study both questions at 43 bits. Notes 38–41 cover the 44-bit search. Each note states the scope of its claims. A search timeout is always inconclusive.
 
 1. [Five tiny divergers and a sharp four-label bound](01-five-divergers.md) — A syntactic invariant settles four cases. The fifth needs exactly four labels in a specified class of proofs.
 2. [A 70-bit program that defeats every finite table in our calculus](02-balanced-stacks.md) — A growing stack gives both a divergence proof and an impossibility proof for the earlier method.
@@ -43,3 +43,11 @@ Notes 1–9 count weak-head call-by-name beta steps. Notes 10–16 study full be
 35. [A finite invariant for an unbounded stack](35-ctl.md) — A comparison with BB.lhs and mxdys, 18 CTL certificates and a proof-size experiment.
 36. [The first pair survives exponentially many regroupings](36-packing.md) — A composition law forces an infinite head computation under binders.
 37. [A stack that pays for its next traversal](37-pair-stack.md) — A rigid head selects a necessary argument with a growing supply of pairs.
+
+### Exactly 44 bits
+
+38. [Exponentiation without building the exponent](38-numeral-orbits.md) — Infer a missing entry in a two-class application table and separate the two verdicts on one program.
+39. [The missing unit in a divergence proof](39-delay-rates.md) — One extra unit of slack closes a self-application inequality for a family of weak-head divergers.
+39b. [How much of a divergence proof survives at weak head?](39b-head-invariants.md) — Strict arrow tables, numerical grades, complete developments and a projected recurrence.
+40. [Fourteen programs left at 44 bits](40-survey44.md) — Two exhaustive censuses, 61 complementary answers and two more proofs on closed subproblems.
+41. [Sixteen steps, then 129,098 binders](41-head-projection.md) — Two calculations agree on the head variable and its 15 arguments. Full normalization remains open.
