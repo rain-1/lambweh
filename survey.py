@@ -116,6 +116,8 @@ def check(mode, b, p):
     elif r == "nf_table":
         u = nf_table.advance(t, p["cut"])
         valid = nf_table.validate((u,) if p["wrap"] else u, p)
+    elif r == "beta_types":
+        valid = tactics.beta_types.search(t) == p
     elif r == "tower_halt":
         valid = tower_halt.search(t, full) == p
     elif r == "gain":
@@ -150,6 +152,7 @@ def verdict(p):
         "tower_halt",
         "block_halt",
         "finite_actions",
+        "beta_types",
     }:
         return "halt"
     if p["rule"] in CLOSED_NO | FULL_NO | {"indexed", "gain"} | set(tactics.INDUCTIONS):

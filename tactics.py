@@ -5,6 +5,7 @@ import signal
 from time import monotonic
 
 import algebra
+import beta_types
 import block_halt
 import closures
 import composing
@@ -276,6 +277,8 @@ def portfolio(mode, b, smt):
     if full:
         yield attempt(3, demand.discover, t)
     yield from frontier(mode, t)
+    if closed:
+        yield attempt(2, beta_types.search, t)
     yield attempt(6, flows, mode, t, True)
     if closed:
         for fn in (

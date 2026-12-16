@@ -142,7 +142,8 @@ struct Filter : Machine {
 };
 int main(int argc, char **argv) {
   bool head = argc == 3 && std::strcmp(argv[2], "--head") == 0;
-  if (argc != 2 && !head)
+  bool classified = argc == 3 && std::strcmp(argv[2], "--classified") == 0;
+  if (argc != 2 && !head && !classified)
     return 1;
   int n = atoi(argv[1]);
   assert(n > 3 && n <= 55);
@@ -162,7 +163,10 @@ int main(int argc, char **argv) {
       if (!code)
         largest = std::max(largest, sz);
       counts[code]++;
-      if (code == 1) {
+      if (classified) {
+#pragma omp critical
+        printf("%llx %d\n", (unsigned long long)a[i], code);
+      } else if (code == 1) {
 #pragma omp critical
         printf("%llx\n", (unsigned long long)a[i]);
       }
