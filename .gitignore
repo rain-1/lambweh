@@ -1,0 +1,10 @@
+__pycache__/
+.venv/
+.ruff_cache/
+.pytest_cache/
+*.py[co]
+/results/*.zip
+/build/
+
+# Local workspace instructions
+/AGENTS.md

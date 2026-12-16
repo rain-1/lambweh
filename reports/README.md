@@ -1,0 +1,33 @@
+# Lambweh research notes
+
+Notes 1–9 count weak-head call-by-name beta steps. Notes 10–16 study full beta-normal forms. Notes 17–29 develop automatic methods and study both questions at 43 bits. Each note states the scope of its claims. A search timeout is always inconclusive.
+
+1. [Five tiny divergers and a sharp four-label bound](01-five-divergers.md) — A syntactic invariant settles four cases. The fifth needs exactly four labels in a specified class of proofs.
+2. [A 70-bit program that defeats every finite table in our calculus](02-balanced-stacks.md) — A growing stack gives both a divergence proof and an impossibility proof for the earlier method.
+3. [A 39-bit program, 125 quadrillion steps, 379 judgments](03-long-halts.md) — Compressed proofs of exact halting times and a closed formula for a family of long halters.
+4. [Replacing a stack with a deeper stack](04-replacing-a-stack.md) — A finite descending induction that exposes an infinite computation.
+5. [One quarter of an infinite family halts](05-stripes.md) — A periodic classification, a growth lower bound and a trillion-digit step count.
+6. [Swaps, layers and growing words](06-word-stacks.md) — Three divergence inductions at 40 bits.
+7. [From 125 quadrillion steps to a tower of powers](07-church.md) — Exact symbolic costs and a comparison proof for the two longest halts through 40 bits.
+8. [Two states and a counter](08-two-states.md) — Exact halting times for a 41-bit family by powering two affine transitions.
+9. [The last seven at 41 bits](09-seven.md) — An exponential stack, a triangular recurrence, three long repetitions and two unbounded compositions.
+10. [Counting normal forms without writing them down](10-bblambda.md) — Full beta-normalization, a template theorem and a pilot on 113 public BBλ(42) holdouts.
+11. [A census and two ways to prove divergence beneath a lambda](11-census.md) — All 452,574,468 closed 42-bit inputs, two full-normalization analyses and proof costs.
+12. [Seven proofs by forcing a prefix](12-stacks.md) — A 31-step identity, a forwarding lemma, parity, cancellation and a ladder of strict functions.
+13. [The last holdout and a descending chain of normal forms](13-descent.md) — #356, preservation under arbitrary argument lists, and related families.
+14. [A proposed value for BBλ(42)](14-score.md) — An exact score recurrence and a comparison covering the full census.
+15. [Three trailing arguments are necessary and sufficient for one proof of #356](15-width.md) — A sharp limit for a full-normalization induction, with an 18-step counterexample below the limit.
+16. [Finding the induction hypothesis for #356](16-demand.md) — Automatic discovery of the required implications and their derivations.
+17. [Doubling the number of arguments a layer can eat](17-indexed.md) — A sharp exponential threshold and synchronized cancellation.
+18. [When the next call always has enough arguments](18-gain.md) — Inferring a recurrence from symbolic calls and separating a halt from divergence.
+19. [A whole family behind a 39-digit halt](19-tower-halt.md) — A 371-row exact cost and a general closure theorem for halting.
+20. [What is still open at 43 bits?](20-survey.md) — Both inventories, the contribution of each new method, replay and distributed search.
+21. [How many arguments does the second operand need?](21-credit.md) — One worst-case inequality handles every bracketing of three or more copies.
+22. [A demand cycle inside a growing term](22-shared.md) — When a repeated pending request really implies divergence.
+23. [When the iterator is too large to print](23-iteration.md) — A positive full-normalization rule with eta contraction.
+24. [Finding a smaller copy of the question](24-forwarding.md) — An automatic induction with a discovered period and base cases.
+25. [A reserve that can grow with the word](25-composition.md) — Composition words with a variable argument budget.
+26. [The two halters among the last 35](26-even-blocks.md) — A decreasing number of blocks with increasingly large even numerals.
+27. [When a forced subproblem returns the identity](27-relay.md) — Two thresholds and a strengthened conclusion for finite calls.
+28. [A growing suffix and a function that squares itself](28-doubling.md) — Two finite observations that control infinite computations.
+29. [Every closed 43-bit program has a weak-head verdict](29-complete-head.md) — The complete lazy census, method coverage, replay and the remaining full-normalization cases.

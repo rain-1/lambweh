@@ -1,0 +1,233 @@
+# Lambweh
+
+**[Complete weak-head census at exactly 43 bits](reports/29-complete-head.md).** Of 840,914,719 closed programs, 839,955,425 halt and 959,294 diverge. [The final 35](results/head43-progress.csv) include [two halters with enormous intermediate numerals](reports/26-even-blocks.md). There are [30 open questions about full normalization](results/full43-open.csv). Run `./replay43.sh` to verify the census or `python3 advance43.py trial` to rerun [the new procedures](reports/README.md) on the [previous frontier](reports/20-survey.md). [The search tool](survey.py) accepts individual bit strings and can distribute shared goals across machines.
+
+**[Proposed solution for BBλ(42)](BB42.md).** [Exact score and upper bound](reports/14-score.md) · [Census and proof costs](reports/11-census.md) · [Seven stack arguments](reports/12-stacks.md) · [The last holdout](reports/13-descent.md). Run `./replay42.sh` for the full computer-assisted argument, or `python3 frontier42.py --pilot` for the last 41. The hand inductions require human review.
+
+**BBλ pilot.** [Note 10](reports/10-bblambda.md) and the [42-bit holdout file](results/bb42.json) concern full beta-normal forms. Replay with `python3 bb42.py`. The main census below concerns weak-head evaluation.
+
+[Research notes](reports/README.md) · [Machine-readable census](results/bits.jsonl) · [Proof ledger](results/ledger.csv)
+
+An exhaustive search for small closed programs whose weak-head behaviour is hard to prove. Python 3.10+, the standard library suffices for checking all stored certificates. New finite table synthesis uses z3-solver (tested with 5.5.0.0). The supplied runs used Python 3.13.5 on goblin.
+
+## What counts as a step?
+
+Use de Bruijn indices starting at zero. BLC encodes an abstraction as `00 body`, application as `01 function argument`, and index i as i+1 ones followed by zero. Only closed terms with no trailing bits are admitted. Alpha-renamings have one encoding.
+
+Read applications left-associatively. With any number of trailing arguments, the sole evaluation rule is
+
+    (λx.M) A B₁ … Bₖ  →  M[x := A] B₁ … Bₖ
+
+Substitution avoids capture. A term halts in **exactly N** steps if N applications of this deterministic rule first expose an unapplied lambda. A closed term diverges if the rule can be applied infinitely often. A resource cutoff gives **unknown**. This is call-by-name. No reductions occur under lambdas or in unneeded arguments. The count excludes machine bookkeeping and does not credit sharing.
+
+For D = λx.x x and Ω = D D, Ω loops in one step, λz.Ω halts in zero, and (λx.λy.y) Ω halts in one.
+
+## Census
+
+| Closed terms | Total | Halt | Proved divergent | Unknown |
+|---|---:|---:|---:|---:|
+| Through 31 bits | 1,170,376 | 1,169,097 | 1,279 | 0 |
+| Exactly 32 bits | 978,447 | 977,206 | 1,241 | 0 |
+| Exactly 33 bits | 1,761,907 | 1,760,518 | 1,389 | 0 |
+| Through 33 bits | 3,910,730 | 3,906,821 | 3,909 | 0 |
+| Through 36 bits | 24,325,850 | 24,298,093 | 27,757 | 0 |
+| Exactly 37 bits | 20,414,058 | 20,391,738 | 22,320 | 0 |
+| Through 37 bits | 44,739,908 | 44,689,831 | 50,077 | 0 |
+| Exactly 38 bits | 38,071,898 | 38,025,615 | 46,283 | 0 |
+| Exactly 39 bits | 70,125,402 | 70,051,096 | 74,306 | 0 |
+| Through 39 bits | 152,937,208 | 152,766,542 | 170,666 | 0 |
+| Exactly 40 bits | 130,880,047 | 130,729,744 | 150,303 | 0 |
+| Through 40 bits | 283,817,255 | 283,496,286 | 320,969 | 0 |
+| Exactly 41 bits | 242,222,714 | 241,955,520 | 267,194 | 0 |
+| **Through 41 bits** | **526,039,969** | **525,451,806** | **588,163** | **0** |
+| Through depth 4 | 3,377 | 3,212 | 165 | 0 |
+| Through depth 5 | 12,016,393 | 10,542,094 | 1,474,299 | 0 |
+
+The longest halt at exactly 41 bits takes **19,945,032,665,873** steps. Its encoding is `01000101101010000001011100111001110100010`. A 559-row graph proof and affine closure evaluation agree. The record through 41 bits remains the 40-bit champion.
+
+At 41 bits the initial evaluator left 77,353 cutoffs. Basic divergence checks reduced these to 4,269. Longer execution resolved 530, induction 2,198, pattern matching 331, flow analysis 961 and alias analysis 174. Among the final 75, weight proofs settled 42 (two after simplification), finite algebras 23, and graph evaluation three. [Note 8](reports/08-two-states.md) derives an exact formula covering two of these halts. [Note 9](reports/09-seven.md) proves divergence of the remaining seven. Their ledger steps give the entry point of the induction or the return step for a repeated pair. One pair uses internal simplification.
+
+At 40 bits the two longest halts have [exact symbolic costs and a proved ordering](reports/07-church.md). The last 58 cases yielded 19 weight proofs, 2 after simplification, 17 finite algebras, 14 graph halts, 3 Church halts and [3 stack inductions](reports/06-word-stacks.md). [Note 5](reports/05-stripes.md) classifies an infinite family containing the previous record holder.
+
+The longest verified halt through 39 bits takes **125,557,300,843,682,497** head steps. Its [379-row proof and exact cost method](reports/03-long-halts.md) use shared subcomputations. One divergence rule uses [induction on two indices](reports/04-replacing-a-stack.md). [Note 2](reports/02-balanced-stacks.md) explains a limit of finite interpretations.
+
+The two orderings overlap. A variable has depth 0, a lambda adds 1, and application adds 1 to the greater child depth. With k variables in scope the count through depth h is
+
+    C(0,k) = k
+    C(h+1,k) = k + C(h,k+1) + C(h,k)²
+
+So depth 6 already contains 144,768,669,765,041 terms including shallower ones. Exact depth h is the difference between adjacent cumulative rows. Bit length gives a finer frontier. Each encoding has a unique parse, and the generator splits applications at every possible pair of child lengths. Counts are checked against a separate recurrence.
+
+## How the divergence arguments work
+
+Write H(t) for the number of remaining head steps if t halts. A head step strictly decreases H. Three other operations cannot increase it.
+
+* Discard trailing arguments. Evaluation must first expose a lambda on the remaining prefix.
+* In (λx.x M₁ … Mₖ) A, demand A. One head step puts A at the head.
+* Contract an arbitrary beta redex. To see this, induct on H for a parallel beta reduction. A lambda stays a lambda. If the head redex is contracted in parallel the result is a parallel reduct of the head successor. Otherwise a single head step reaches such a reduct, by compatibility of parallel reduction with substitution. Apply induction to the successor. This also covers a sequence of internal simplifications.
+
+The proof search uses these facts as follows.
+
+1. **loop** and **pump** record an earlier head and its ordered arguments. Seeing it again after positive head progress, with zero or more additional trailing arguments, contradicts finite H.
+2. **simplified** uses the same check with a bottom-up beta pass between head steps. Only actual head steps provide strict progress.
+3. **duplicate** checks an invariant. Mark variables good, mark applications of good terms good, and mark a lambda good when its body starts with an application of two good terms, with arbitrary trailing arguments. Substitution of a good term for a variable preserves goodness by structural induction. A closed good function applied to a good argument always steps to another good application prefix, possibly followed by junk. Thus a head step is always available. This test may fire after simplification.
+4. **demand** follows forced subterms, spine prefixes and selected beta contractions. Each edge to a new search state includes a head step. Returning to an ancestor would strictly decrease H around a cycle.
+
+These are mathematical proof arguments implemented in Python. They rely on the search code and have no external proof-assistant certification. The classifiers are incomplete. A failed proof says nothing about whether a term eventually halts.
+
+## Measuring difficulty
+
+[The ledger](results/ledger.csv) lists every term through 41 bits that escaped the initial halting check. In the original run through 33 bits the first successful divergence rule accounts for 2,289 exact loops, 832 growing spines, 652 invariant proofs, 101 simplified repetitions and 23 demand proofs. Two others halt late. The last 12 required the additional searches below. Rule order matters. These figures measure the reach of this prover, not shortest possible proofs.
+
+For direct loops and pumps, steps is the detection step, start is the earlier step and growth is the number of extra arguments. For simplified and duplicate proofs, steps counts head steps in the simplified search. Demand proofs have no length recorded. For late halts and dag rows the count is exact. For weight, algebra and layers it is the number of head steps before the proof applies. For shrink_weight it counts steps on the simplified term. One 32-bit term, (λx.x x) (λx.x (x (x (x (λy.y))))), takes 427 steps.
+
+[Bit results](results/bits.jsonl) give exact-length rows. The counts and longest examples are from the initial evaluator alone. Refinement subdivides initial cutoffs. Late halts are a subset of refinement's unknown count. The final unknown list excludes all successful follow-ups. Each later field names a disjoint set of resolutions after refinement.
+
+## Reproduce
+
+Run the tests in the checkout with the supplied results directory. For fresh enumeration, use a separate directory containing the Python files.
+
+```sh
+python3 -m unittest
+python3 blc.py run 010001101000011010
+python3 refine.py --term 01000110100001100110011000110
+python3 blc.py count 6
+for n in $(seq 4 38); do python3 blc.py bits "$n" > "bits$n.json"; done
+python3 lengths.py 39 > bits39.json
+python3 lengths.py 40 > bits40.json
+python3 lengths.py 41 > bits41.json
+python3 refine.py $(ls -v bits*.json) > initial.jsonl
+python3 retry.py initial.jsonl > replay.jsonl
+python3 induction.py replay.jsonl > proved.jsonl
+# patterns.py takes individual JSON files. Split the multirow input.
+split -l 1 -d proved.jsonl row-
+python3 patterns.py row-* > patterns.jsonl
+python3 flow.py patterns.jsonl > flow.jsonl
+python3 alias_flow.py flow.jsonl > pending.jsonl
+sed -n '34p' pending.jsonl | python3 frontier.py /dev/stdin > frontier.jsonl
+python3 -m venv solver
+solver/bin/pip install z3-solver
+head -36 pending.jsonl > prior.jsonl
+tail -2 pending.jsonl > last-two.jsonl
+solver/bin/python resolve.py prior.jsonl > first-pass.jsonl
+solver/bin/python resolve.py --states 8 first-pass.jsonl > bits.jsonl
+solver/bin/python complete.py last-two.jsonl >> bits.jsonl
+python3 verify.py bits.jsonl ledger.csv
+python3 blc.py depth 5 --workers 7 > raw.json
+python3 refine.py --workers 8 raw.json > d5.jsonl
+python3 depth.py d5.jsonl > first.json
+python3 patterns.py first.json > dp.json
+python3 flow.py dp.json > df.json
+python3 alias_flow.py df.json > da.json
+python3 finish.py da.json > depth5.jsonl
+```
+
+The initial evaluator uses 128 head steps and a 20,000-node traversal budget starting at step four. Refinement tries up to 32 simplified steps and a bounded demand search. For the bit census only, retry runs a Krivine machine for up to 100,000 beta steps or one million machine transitions. At 39, 40 and 41 bits, [lengths.py](lengths.py) counts the 61,375,764, 114,502,330 and 212,332,524 outer lambdas respectively by the exact syntax recurrence. All halt in zero steps. Verification checks that count, replays direct and late halts by whole-tree substitution, and checks the dag halts by both graph derivations and affine closure evaluation. It reruns the divergence rules or checks stored certificates. Earlier rows were fully enumerated. Rule order and solver choices can change which certificate appears first. Keep assertions enabled. The enumerator caches subtrees, so larger sizes can exhaust memory.
+
+For a split replay of the 41-bit row, run the following in a fresh directory containing the Python files and the stored bit census. The first command does the full scan and can run while proof search is ongoing. Use only the fresh intermediate file, since the second command trusts its direct evaluations. Both stages together cover the same checks as verify.py. Ledger order may differ.
+
+```sh
+python3 split_verify.py scan 41 > scan41
+tail -1 results/bits.jsonl > final41
+python3 split_verify.py final41 scan41 ledger41.csv
+```
+
+## What resolved the last 12 through 33 bits?
+
+The extra search in [induction.py](induction.py) takes a short head trace, examines prefixes and forced arguments, and tries the following proofs. The targets, input bits and proof parameters are in the 32- and 33-bit rows of [the census](results/bits.jsonl).
+
+**A growing argument that never matters.** The symbolic rule replaces one or more identical arguments with a fresh opaque constant X. It stops before inspecting X. If after positive progress the computation forces another instance of the original pattern, the proof works for every closed replacement of X. The new parameter may be larger every time. Four terms yielded to this rule.
+
+**An unbounded interval between returns.** Consider the 32-bit program `01000110001100001011010000110110`. Write
+
+    W(a) = λy.y a
+    F    = λx.x x (W(x))
+    a₀   = λz.F
+    aₙ₊₁ = W(aₙ)
+
+The input takes one step to F a₀. For any closed x,
+
+    F x        → x x W(x)
+    W(x) W(x)  → W(x) x → x x
+    a₀ a₀      → F
+
+Thus F aₙ reaches F aₙ₊₁ in exactly 2n+2 steps. Every round is longer. The peel rule discovers this by tracing F X to P(X) C(X) with X opaque. It checks P(C(X)) →* P(X) and P(a₀) →* F. Induction then gives the infinite sequence. Here P(X) = X X and C(X) = W(X). This proof settled one term in the bit census and 167 in the depth follow-up.
+
+**A loop masked by internal redexes.** Four terms needed a single selected contraction between head runs (inner). Three required a short search over several contractions (internal). For example, let F = λx.x (λy.x (x (λz.y))). Then F F steps to F (λy.F (F (λz.y))). In the argument, F (λz.y) reduces to y in two steps. One more contraction turns λy.F y back into F. This is beta reduction because F is a lambda. No eta rule is assumed. We have returned to F F after strict head progress. The internal reductions are proof steps only.
+
+### Depth follow-up
+
+[Depth 5 results](results/depth5.jsonl) start with 408,794 initial cutoffs. Refinement left 7,270. The depth-specific run used 5,000 beta steps or 50,000 Krivine transitions, then tried symbolic and peel proofs over six trace states. It found 446 more halts, 1,296 symbolic proofs and 167 peeling proofs. The longest halt found at that stage took 2,828 steps. This left 5,361 for the follow-up below. The full internal search was only run on the bit holdouts. The depth run did not receive the separate whole-tree replay used for the bit census.
+
+## Finishing depth 5
+
+| Method | Resolved | Remaining |
+|---|---:|---:|
+| Initial depth follow-up | | 5,361 |
+| Shrink redexes and reuse earlier rules | 322 | 5,039 |
+| Generalized repetition | 120 | 4,919 |
+| Context-sensitive flow analysis | 4,908 | 11 |
+| Preserve aliases and refine addresses | 9 | 2 |
+| Cached evaluation, confirmed without caching | 2 | 0 |
+
+[Pattern search](patterns.py) erases mismatching subtrees when comparing an earlier state with a later forced state. Each occurrence of -1 can represent an arbitrary subterm, including one with locally bound indices. A transition can substitute into a hole, which remains a hole. It cannot inspect a hole. The proof succeeds only if replay with the generalized pattern still makes positive head progress and forces another instance. Simply detecting similarity is insufficient.
+
+[Flow analysis](flow.py) computes sets of possible lambda closures. Each program point has a syntax location, a tuple of addresses for its environment and a context recording up to k recent application sites. A closure stores a lambda location and its captured environment. Flowing a function to an application activates the operand and body. The operand's possible results flow to the parameter address. The body results flow to the application. Variables inherit the results at their address. Lambda sites return their own closures.
+
+This is a finite overestimate. By induction on a finite big-step evaluation derivation, each returned closure must belong to the set for the corresponding site. For a variable the relevant derivation evaluates its suspended argument. For an application the function derivation supplies the closure and the body derivation supplies the result. Consequently a closed solution with an empty root set rules out every finite evaluation. An empty set before closure proves nothing. [The checker](check_flow.py) validates all local inclusions, lambda facts, activation obligations and root emptiness independently of the worklist order. It shares the syntax representation with the analyzer. Work limits and a nonempty root leave the case open.
+
+The [alias variant](alias_flow.py) lets a variable argument keep its existing address, avoiding a merge of unrelated values. Other modes choose addresses using the captured environment or argument origins. The checker validates the same obligations for each choice. These proofs are checked in memory and the results store parameters to regenerate them.
+
+The final two terms have a common function F = λx.λy.x y (y x). Let I = λz.z and Y = F (F F). The programs reduce in one step to F I Y and F F I Y respectively.
+
+| Original program | Steps including the first | Distinct evaluated applications |
+|---|---:|---:|
+| `01000101100010011001101000000101110100110110` | 1,291,252 | 195 |
+| `010001010110100010011001101000000101110100110110` | 1,292,750 | 226 |
+
+[Memoization](memo.py) records a WHNF and its full cost. If evaluating M takes n steps to λx.B, and evaluating B[x := N] takes m, then M N costs n+1+m even on cache hits. Both counts were confirmed by [interned closures](closures.py) and an uncached [Krivine machine](retry.py). The cached field in the depth row records these two exceptions.
+
+## Resolving the five 37-bit holdouts
+
+[Trace samples](results/frontier.jsonl) capture pending argument counts immediately before selected beta contractions, and the largest stack so far. Every term is D F with D = λx.x x and F = λx.x (λy.B). Write K y = λz.y, with z fresh.
+
+| B in sample order | Peak stack through 10,000,000 steps |
+|---|---:|
+| y (x (x (K y))) | 297 |
+| x (y (x (K y))) | 378,306 |
+| x (y (λz.λw.w) y) | 47 |
+| x (x (K y) y) | 1,686,290 |
+| x (K y) (x y) | 23,239 |
+
+All five diverge. Their proof objects are in the `certificates` field of the last [bit census row](results/bits.jsonl). The traces above are historical observations only. To replay the certificates and audit the census with no solver installed, run `python3 audit.py`. To search for a proof of another closed term, use `solver/bin/python resolve.py --term BITS`. With `--states 1` this skips SMT synthesis and runs the standard-library rules. Use `--states 8` to include the flat preorder search with a top element. A null result means unknown.
+
+### A syntax test for cases 1, 2, 4 and 5
+
+The [weight rule](weight.py) checks each variable occurrence. From the body of its binder down to that occurrence, require strictly more applications than intervening lambdas. The binder itself is excluded. Unused binders impose no condition. Then compute
+
+    w(variable) = 0
+    w(λx.M)     = 1 + w(M)
+    w(M N)      = max(0, w(M) − 1, w(N) − 1)
+
+**Zero weight plus the occurrence condition implies divergence.** A head redex has weight max(w(M), w(A) − 1) for (λx.M) A. After substitution each copy of A contributes at most w(A) − 1 at the root of M, since its path has at least one more application than lambda. The zero floors on the path already contributed to w(M). All other contributions are unchanged. Thus the weight cannot increase. This inequality persists under trailing applications by monotonicity. The substituted argument is closed, so all its occurrences retain their internal binding paths, as do the surviving occurrences of M. Hence the condition is preserved too. A closed term with zero weight cannot be a lambda and must have a next head step.
+
+For each of the four inputs, D and F both have weight 1, so D F has weight 0. The deepest uses of x in B still have more applications than lambdas between them and their binder. Each use of y under K has at least two applications above it inside B. All four proofs work before the first reduction. The extra condition matters since (λx.x) (λx.x) has weight zero and halts.
+
+[Coverage](rule_coverage.py) measures overlap with earlier proofs. Through 37 bits the rule alone proves 13,798 divergences without stepping and another 7,596 after up to eight head steps. These overlap the ledger's first successful methods. The rule also failed to certify either million-step halter, as required.
+
+### A four-element algebra for case 3
+
+Here J = λz.λw.w contains an unguarded variable. After D F → F F, write G(x) = λy.x (y J y), so F = λx.x (G(x)). Use four labels. Zero means no possible WHNF. The preorder has 0 below every label and no other comparisons except equality. Give J label 1, the identity label 2, F label 3 and G(x) labels [3,1,2,3] for x = 0,1,2,3 respectively.
+
+| Function label applied to argument | 0 | 1 | 2 | 3 |
+|---|---:|---:|---:|---:|
+| 0 | 0 | 0 | 0 | 0 |
+| 1 | 2 | 2 | 2 | 2 |
+| 2 | 0 | 1 | 2 | 3 |
+| 3 | 0 | 2 | 2 | 0 |
+
+Read the table twice to see that **(y J) y has label y** for every y. Thus the body of G(x) has the label of x y. For nonzero x this matches the row of G(x). For x = 0 the body has label 0, below every entry of that row. The body of F has labels [0,2,2,0], exactly row 3. Finally F F has label 0.
+
+[Search](synthesize.py) builds constraints from the actual lambda syntax, including open subterms indexed by every assignment to their free variables. [Checking](algebra.py) reconstructs those subterms and exhaustively verifies the stored table without invoking Z3. Every lambda label must be nonzero, the body label must be below the application entry for each argument, application must be monotone in its function position, and no nonzero label can be below zero.
+
+To see soundness, interpret a closed evaluation with environments of suspended arguments. Each suspension is labeled by its expression in its captured environment. Induct on any finite evaluation derivation. A lambda returns itself. A variable forces its suspension and inherits its bound. In an application, the returned function closure has label below the function expression's label by induction. Bind the parameter to the original argument suspension. The body bound and left monotonicity put the result below the application label. Thus any returned lambda would have a nonzero label below the root label, impossible at zero. This proof uses no assumption that arguments terminate.

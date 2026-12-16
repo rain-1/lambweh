@@ -1,0 +1,5 @@
+# Preserve the exact bytes of generated proof and ledger files across platforms.
+results/** -text
+results/*.csv whitespace=cr-at-eol
+*.gz binary
+*.sh text eol=lf
