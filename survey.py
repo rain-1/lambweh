@@ -28,7 +28,7 @@ import tower_halt
 from blc import encode, parse
 
 HEAD_YES = {"lambda", "head_cost"}
-FULL_YES = {"iteration", "neutral", "trees", "closures", "powers"}
+FULL_YES = {"iteration", "neutral", "trees", "stack", "closures", "powers"}
 FULL_NO = {"nf_table", "nf_flow", "demand"}
 INDUCTIVE = {"inner", "internal", "symbolic", "peel"}
 CLOSED_NO = {
@@ -109,7 +109,7 @@ def check(mode, b, p):
         valid = tactics.templates(t, p["limit"]) == p
     elif r == "powers":
         valid = not algebra.free(t) and nf_powers.powers(t) == p
-    elif r in ("trees", "closures"):
+    elif r in ("trees", "stack", "closures"):
         valid = tactics.normalize(t, getattr(normal_size, r), p["nodes"]) == p
     elif r in ("flow", "nf_flow"):
         valid = verify_flow(t, p)
@@ -146,7 +146,11 @@ def verdict(p):
         return "unknown"
     if p["rule"] == "shared":
         return "diverge" if p["cycle"] else "halt"
-    if p["rule"] in HEAD_YES | FULL_YES | {"tower_halt", "block_halt"}:
+    if p["rule"] in HEAD_YES | FULL_YES | {
+        "tower_halt",
+        "block_halt",
+        "finite_actions",
+    }:
         return "halt"
     if p["rule"] in CLOSED_NO | FULL_NO | {"indexed", "gain"} | set(tactics.INDUCTIONS):
         return "diverge"

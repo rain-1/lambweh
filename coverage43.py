@@ -19,7 +19,8 @@ def replace(job):
             q
             for q in tactics.portfolio(mode, b, False)
             if q
-            and q["rule"] not in NEW | set(tactics.INDUCTIONS) | {"iteration", "shared"}
+            and q["rule"]
+            not in NEW | set(tactics.INDUCTIONS) | {"iteration", "shared", "stack"}
         ),
         None,
     )

@@ -8,7 +8,9 @@ from pathlib import Path
 import block_halt
 import credit
 import doubling
+import finite_actions
 import iteration
+import normal_size
 import orbit
 import shared
 import survey
@@ -64,6 +66,44 @@ def normal(t):
 
 
 class Frontier(unittest.TestCase):
+    def test_finite_actions(self):
+        for k in range(1, 9):
+            h = (1, 0)
+            for _ in range(k):
+                h = (0, h)
+            f = ((0, ((h,),)),)
+            t = (((f, f), f), f)
+            q = finite_actions.search(t)
+            self.assertEqual(q["k"], k)
+            self.assertEqual(survey.check("full", encode(t), q), "halt")
+            self.assertIsNone(finite_actions.search((t, OMEGA)))
+            g = ((0, ((1, (0, church(k))),)),)
+            p = finite_actions.search((g, g))
+            self.assertEqual(p["lemma"], "numerals")
+            self.assertEqual(survey.check("head", encode((g, g)), p), "halt")
+            if k == 1:
+                self.assertEqual(normal_size.stack(t), normal_size.closures(t))
+                self.assertEqual(normal((g, g)), church(1))
+        b = "0100010101101010100001100000011001100111010"
+        self.assertEqual(normal_size.stack(parse(b)), (262155, 131083))
+        with self.assertRaises(normal_size.Limit):
+            normal_size.stack(OMEGA)
+        with self.assertRaises(normal_size.Limit):
+            normal_size.stack(parse(b), 16)
+
+    def test_stack_readback(self):
+        from blc import generate
+
+        for n in range(4, 17):
+            for t in generate("bits", n):
+                self.assertEqual(normal_size.stack(t), normal_size.trees(t))
+        # Check the stack-only fallback and reject altered costs.
+        b = encode(((I, I), I))
+        p = tactics.deep_stack(parse(b))
+        self.assertEqual(survey.check("full", b, p), "halt")
+        with self.assertRaises(ValueError):
+            survey.check("full", b, dict(p, steps=p["steps"] + 1))
+
     def test_orbit(self):
         for k in (1, 2, 3, 4, 5, 6):
             probe = I
@@ -96,7 +136,7 @@ class Frontier(unittest.TestCase):
     def test_frontier(self):
         for mode, counts in [
             ("head", Counter(halt=2, diverge=33)),
-            ("full", Counter(halt=11, diverge=43, unknown=26)),
+            ("full", Counter(halt=13, diverge=43, unknown=24)),
         ]:
             before = survey.load(ROOT / (mode + "43-initial.json.gz"))
             after = survey.load(ROOT / (mode + "43.json.gz"))

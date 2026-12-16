@@ -15,6 +15,8 @@ def solve(job):
     mode, b = job
     t = parse("00" + b)[0] if mode == "full" else parse(b)
     answers = [p for p in tactics.frontier(mode, t) if p]
+    if mode == "full" and not answers and (p := tactics.deep_stack(t)):
+        answers.append(p)
     outcomes = {survey.check(mode, b, p) for p in answers}
     if len(outcomes) > 1:
         raise ValueError((mode, b, outcomes))

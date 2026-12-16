@@ -12,6 +12,7 @@ import credit
 import deep_pump
 import demand
 import doubling
+import finite_actions
 import flow
 import forwarding
 import gain
@@ -227,6 +228,7 @@ INDUCTIONS = {
     "composition": composing.search,
     "doubling": doubling.search,
     "block_halt": block_halt.search,
+    "finite_actions": finite_actions.search,
     "orbit": orbit.search,
 }
 
@@ -234,6 +236,10 @@ INDUCTIONS = {
 def induction_proof(name, t, full):
     fn = INDUCTIONS[name]
     return fn(t, full) if name in ("forward", "composition", "orbit") else fn(t)
+
+
+def deep_stack(t):
+    return attempt(8, normalize, t, normal_size.stack, 400000)
 
 
 def frontier(mode, t):
@@ -287,6 +293,7 @@ def portfolio(mode, b, smt):
     if full:
         for fn in (normal_size.trees, normal_size.closures):
             yield attempt(4, normalize, t, fn, 160000)
+        yield deep_stack(t)
     else:
         yield attempt(4, cost, t, 100000)
     if smt:

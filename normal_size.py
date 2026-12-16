@@ -141,3 +141,85 @@ def closures(term, limit=400000):
     finally:
         for fn in [alloc, force, width, size]:
             fn.cache_clear()
+
+
+def stack(term, limit=400000):
+    """Closure normalization with explicit continuations and shared neutral spines.
+
+    A task (i,-1) returns a head node and the unshared head cost. A task
+    (i,d) at d>=0 counts the full normal form of i under d binders. The
+    private empty-tuple node denotes a rigid application, never a redex.
+    """
+    nodes = []
+    memo = {}
+    pending = set()
+
+    @cache
+    def node(t, env):
+        if len(nodes) >= limit:
+            raise Limit
+        nodes.append((t, env))
+        return len(nodes) - 1
+
+    @cache
+    def width(t):
+        if type(t) == int:
+            return t + 1
+        return max(0, max(map(width, t)) - (len(t) == 1))
+
+    def close(t, env):
+        return env[t] if type(t) == int else node(t, env[: width(t)])
+
+    def request(i, d):
+        t, env = nodes[i]
+        if d == -1:
+            if type(t) == int or len(t) != 2:
+                return i, 0
+            j, k = yield close(t[0], env), -1
+            f, cap = nodes[j]
+            x = close(t[1], env)
+            if type(f) == int or not f:
+                # k already pays for exposing the rigid operator.
+                return node((), (j, x)), k
+            v, n = yield close(f[0], (x,) + cap), -1
+            return v, k + 1 + n
+        j, k = yield i, -1
+        f, cap = nodes[j]
+        if type(f) == int:
+            return d - f + 1, k
+        if not f:
+            a, n = yield cap[0], d
+            b, m = yield cap[1], d
+            return a + b + 2, k + n + m
+        x = node(d, ())
+        b, n = yield close(f[0], (x,) + cap), d + 1
+        return b + 2, k + n
+
+    def start(key):
+        if key in pending or len(pending) + len(memo) >= limit:
+            raise Limit
+        pending.add(key)
+        return key, request(*key)
+
+    try:
+        todo = [start((close(term, ()), 0))]
+        answer = None
+        while todo:
+            key, gen = todo[-1]
+            try:
+                sub = gen.send(answer)
+            except StopIteration as finished:
+                answer = finished.value
+                if any(n.bit_length() > 12500 for n in answer):
+                    raise Limit
+                memo[key] = answer
+                pending.remove(key)
+                todo.pop()
+            else:
+                answer = memo.get(sub)
+                if answer is None:
+                    todo.append(start(sub))
+        return Size(*answer)
+    finally:
+        node.cache_clear()
+        width.cache_clear()
