@@ -9,6 +9,7 @@ import block_halt
 import credit
 import doubling
 import iteration
+import orbit
 import shared
 import survey
 import tactics
@@ -63,10 +64,39 @@ def normal(t):
 
 
 class Frontier(unittest.TestCase):
+    def test_orbit(self):
+        for k in (1, 2, 3, 4, 5, 6):
+            probe = I
+            for _ in range(k):
+                probe = (probe,)
+            b = ((1, ((0, probe), 0)),)
+            f = ((0, b),)
+            term = (f, f)
+            p = orbit.search(term)
+            if k in (4, 6):
+                self.assertIsNone(p)
+                continue
+            self.assertEqual(survey.check("head", encode(term), p), "diverge")
+            with self.assertRaises(ValueError):
+                survey.check("head", encode(term), dict(p, orbit=[0]))
+            self.assertIsNone(orbit.search((term,)))
+            self.assertEqual(
+                survey.check("full", encode((term,)), orbit.search((term,), True)),
+                "diverge",
+            )
+            # Independent beta checks of the finite cancellation at level two.
+            b0 = beta(f[0], f)[1]
+            b1 = beta(f[0], b0)[1]
+            self.assertEqual(normal(((b1, probe), -1)), -1)
+        # An arbitrary tail is allowed on the diverging prefix.
+        self.assertIsNotNone(
+            orbit.search(((SELF, parse(rows("full")[0]["goal"])[1]), OMEGA))
+        )
+
     def test_frontier(self):
         for mode, counts in [
             ("head", Counter(halt=2, diverge=33)),
-            ("full", Counter(halt=11, diverge=39, unknown=30)),
+            ("full", Counter(halt=11, diverge=43, unknown=26)),
         ]:
             before = survey.load(ROOT / (mode + "43-initial.json.gz"))
             after = survey.load(ROOT / (mode + "43.json.gz"))

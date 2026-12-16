@@ -2,6 +2,8 @@
 
 *Lambweh note 29 · 16 December 2026 · Computer-assisted classification*
 
+> This is the original weak-head completion snapshot. [Note 30](30-probe-orbits.md) resolves another four full-normalization cases.
+
 Of **840,914,719** closed binary lambda calculus programs of **exactly 43 bits**, the census gives **839,955,425 halts** and **959,294 divergers** under weak-head call-by-name evaluation. All 35 open weak-head cases from [note 20](20-survey.md) now have proofs. Two halt and 33 diverge.
 
 A step contracts the head redex in a spine (λx.M) N A₁ … Aₖ, substituting N for x without evaluating it first. Halting in n steps means that after exactly n such steps the first unapplied lambda is exposed. A bare lambda halts in zero. Divergence means there is a next head contraction after every finite prefix of the run. In particular a divergent subterm inside an unused argument or an unapplied lambda is insufficient.
@@ -11,7 +13,7 @@ A step contracts the head redex in a spine (λx.M) N A₁ … Aₖ, substituting
 | Reaches weak head | 839,955,425 | 959,294 | **0** |
 | Has a full beta-normal form | 837,753,657 | 3,161,032 | **30** |
 
-A full normal form implies a weak-head halt. Subtracting the weak-head divergers from the full negatives leaves 2,201,738 programs that halt at weak head but lack full normal forms. The [30 remaining full questions](../results/full43-open.csv) all concern weak-head halters. No claim about BBλ(43) scores, longest running time, or completion of other bit lengths follows.
+A full normal form implies a weak-head halt. Subtracting the weak-head divergers from the full negatives leaves 2,201,738 programs that halt at weak head but lack full normal forms. The [30 remaining full questions](https://github.com/rain-1/lambweh/blob/a93af488afb9c60550dd30c39a71db7ca7e796f7/results/full43-open.csv) all concern weak-head halters. No claim about BBλ(43) scores, longest running time, or completion of other bit lengths follows.
 
 ## What resolved the last 35?
 
@@ -27,7 +29,7 @@ A full normal form implies a weak-head halt. Subtracting the weak-head divergers
 | [Two identity tests](28-doubling.md) | 2 | 2 | A suffix can be invisible on one input, or an action can square on a finite set. |
 | **Resolved** | **35** | **50** | |
 
-The columns describe separate questions with overlapping inputs. See the [weak-head ledger](../results/head43-progress.csv) and [full ledger](../results/full43-progress.csv). Each has the original program, reduced proof goal, outcome, successful method and any additional successes from this batch. Each new success had only one method returning an answer in this bounded comparison. This is evidence about the current procedures and budgets. It gives no lower bound on all possible proofs.
+The columns describe separate questions with overlapping inputs. See the [weak-head ledger](../results/head43-progress.csv) and [full ledger](https://github.com/rain-1/lambweh/blob/a93af488afb9c60550dd30c39a71db7ca7e796f7/results/full43-progress.csv). Each has the original program, reduced proof goal, outcome, successful method and any additional successes from this batch. Each new success had only one method returning an answer in this bounded comparison. This is evidence about the current procedures and budgets. It gives no lower bound on all possible proofs.
 
 The [two halters](26-even-blocks.md) are a useful warning against ranking by timeouts. In one derivation a single intermediate list contains 2^65536 copies of a function. Removing two copies at a time proves termination even though the next numeral can be much larger. A short proof can therefore coexist with an impractical direct evaluation.
 
@@ -43,12 +45,12 @@ The finite certificates are heterogeneous. Some record a model, some parameters 
 
 ## Reproduce on goblin
 
-From the project root with Python 3.13 and an OpenMP C++17 compiler, use
+For the exact original results use Git revision a93af48. From the project root with Python 3.13 and an OpenMP C++17 compiler, use
 
     ./replay43.sh
     python3 -m unittest test_43 test_survey
 
-The first command enumerates the census again, checks residual hashes, verifies the [head](../results/head43.json.gz) and [full](../results/full43.json.gz) proof maps against their goals and compares the unresolved lists. Replay requires no SMT solver. The original [head](../results/head43-initial.json.gz) and [full](../results/full43-initial.json.gz) snapshots remain available.
+The first command enumerates the census again, checks residual hashes, verifies the [head](../results/head43.json.gz) and [full](https://github.com/rain-1/lambweh/blob/a93af488afb9c60550dd30c39a71db7ca7e796f7/results/full43.json.gz) proof maps against their goals and compares the unresolved lists. Replay requires no SMT solver. The original [head](../results/head43-initial.json.gz) and [full](https://github.com/rain-1/lambweh/blob/a93af488afb9c60550dd30c39a71db7ca7e796f7/results/full43-initial.json.gz) snapshots remain available.
 
 To reproduce just the new search without any of its new answers as input, choose a separate output directory.
 

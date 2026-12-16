@@ -1,6 +1,6 @@
 # Lambweh research notes
 
-Notes 1–9 count weak-head call-by-name beta steps. Notes 10–16 study full beta-normal forms. Notes 17–29 develop automatic methods and study both questions at 43 bits. Each note states the scope of its claims. A search timeout is always inconclusive.
+Notes 1–9 count weak-head call-by-name beta steps. Notes 10–16 study full beta-normal forms. Notes 17–30 develop automatic methods and study both questions at 43 bits. Each note states the scope of its claims. A search timeout is always inconclusive.
 
 1. [Five tiny divergers and a sharp four-label bound](01-five-divergers.md) — A syntactic invariant settles four cases. The fifth needs exactly four labels in a specified class of proofs.
 2. [A 70-bit program that defeats every finite table in our calculus](02-balanced-stacks.md) — A growing stack gives both a divergence proof and an impossibility proof for the earlier method.
@@ -31,3 +31,4 @@ Notes 1–9 count weak-head call-by-name beta steps. Notes 10–16 study full be
 27. [When a forced subproblem returns the identity](27-relay.md) — Two thresholds and a strengthened conclusion for finite calls.
 28. [A growing suffix and a function that squares itself](28-doubling.md) — Two finite observations that control infinite computations.
 29. [Every closed 43-bit program has a weak-head verdict](29-complete-head.md) — The complete lazy census, method coverage, replay and the remaining full-normalization cases.
+30. [An infinite stack with a three-state test](30-probe-orbits.md) — Nested finite orbits settle four full-normalization holdouts.

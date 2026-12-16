@@ -24,6 +24,7 @@ import nf_powers
 import nf_reduce
 import nf_table
 import normal_size
+import orbit
 import relay
 import resolve
 import shared
@@ -226,12 +227,13 @@ INDUCTIONS = {
     "composition": composing.search,
     "doubling": doubling.search,
     "block_halt": block_halt.search,
+    "orbit": orbit.search,
 }
 
 
 def induction_proof(name, t, full):
     fn = INDUCTIONS[name]
-    return fn(t, full) if name in ("forward", "composition") else fn(t)
+    return fn(t, full) if name in ("forward", "composition", "orbit") else fn(t)
 
 
 def frontier(mode, t):
