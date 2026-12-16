@@ -60,14 +60,14 @@ The descent into Q X H gives us the first pair. For the rest use
 
 Repeating n−1 times gives an occurrence of
 
-    F P H (Y₁ H) … (Yₙ H)  →  P Hᵐ P H (Y₁ H) … (Yₙ H).
+    F P H [Y₁ H] … [Yₙ H]  →  P Hᵐ P H [Y₁ H] … [Yₙ H].
 
-Parentheses around Yᵢ H here and below **group two successive arguments**, so the list after F P is H, Y₁, H, …, Yₙ, H. The Yᵢ can be anything.
+Square brackets here and below **group two successive arguments**, so the list after F P is H, Y₁, H, …, Yₙ, H. The Yᵢ can be anything.
 
 Now spend the pairs. For odd s, with i pairs, we have the following reduction. Inside the large parentheses the list after P is H, Y₁, …, H, Yᵢ.
 
-    Tᵢ₊₁ Hˢ P H (Y₁ H) … (Yᵢ H)
-       →* H (Tᵢ Hˢ⁺² P (H Y₁) … (H Yᵢ)).
+    Tᵢ₊₁ Hˢ P H [Y₁ H] … [Yᵢ H]
+       →* H (Tᵢ Hˢ⁺² P [H Y₁] … [H Yᵢ]).
 
 Indeed the first H argument produces H (Tᵢ H H). Every remaining H H pair changes H A H H to H (A H H). Next H A P H becomes H (A H P), and each H A Y H becomes H (A H Y). For i > 0 take the inner term without its last argument Yᵢ. It has precisely the starting shape with i decreased by one and s increased by two. For i = 0 we get T₀ Hˢ⁺² P inside the outer H.
 
@@ -76,6 +76,12 @@ Starting at i = n, s = m, this yields F followed by m+2(n+1) copies of H and the
     Hʳ P →* P (Hʳ⁻² P H) ↝ Hʳ⁻² P.
 
 Here Hʳ at the head counts the head itself. The same H A H H calculation proves the formula. At r = 3 we reach H H H P →³ P (H P H) = Tₙ₊₁ Tₙ₊₂. This closes the induction.
+
+We can price one round of this particular proof exactly. Producing the pairs costs 2n+1 contractions of the H law. Each of the n+1 rounds of spending costs (s+3)/2 + i = (m+3)/2 + n applications of that law, as s increases by two whenever i decreases by one. Reducing the final chain takes m+n+1, m+n, …, 1 applications successively. Each H law costs three beta steps and we contract F twice. The total is
+
+    2 + 3 [2n+1 + (n+1)(n+(m+3)/2) + (m+n+1)(m+n+2)/2].
+
+This is the cost of the displayed route, including the contractions inside chosen occurrences. Selecting a subterm costs zero. [The test](../test_nonerasing.py) performs every beta step up to the next occurrence for m = 1, 3, 5, 7 and 1 ≤ n ≤ 6.
 
 For the actual input m = 1. The finite prefix reaches T₁ T₂ under a binder. One way to see the entrance is F F →* F T₁ →* H (F H H) T₁. Reducing the two supplied arguments of H leaves λv.v (F H H v T₁). Inside, F H H v T₁ →* T₁ (H H H T₁ v), and H H H T₁ v →* T₁ T₂ v.
 

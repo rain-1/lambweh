@@ -9,7 +9,7 @@ import finish43
 import nonerasing as rules
 import survey
 import tactics
-from induction import apply
+from induction import apply, split
 from refine import beta
 
 S = (((0, (1, 0)),),)  # λy z.z(y z)
@@ -53,6 +53,42 @@ def layer_counts(n):
 
 
 class Nonerasing(unittest.TestCase):
+    def check_successor(self, t, m, n):
+        """Replay one round of note 34 section 1 with individual beta steps."""
+        h = rules.TURN
+        count = 0
+
+        def top(u, steps):
+            nonlocal count
+            count += steps
+            for _ in range(steps):
+                f, xs = split(u)
+                self.assertTrue(rules.lam(f))
+                u = apply(beta(f[0], xs[0]), xs[1:])
+            return u
+
+        p = t[1]
+        # Produce n pairs, including the first one obtained by descent.
+        x = top(top(t, 6)[1], 3)
+        for _ in range(n - 1):
+            x = top(x, 6)
+        x = top(x, 1)
+        # Spend them and expose the left-associated chain of H's.
+        for i in range(n, -1, -1):
+            x = top(x, 3 * ((m + 3) // 2 + n))
+            self.assertEqual(x[0], h)
+            x = x[1][0] if i else x[1]
+        x = top(x, 1)
+        for k in range(m + n + 1, 1, -1):
+            x = top(x, 3 * k)
+            self.assertEqual((x[0], x[1][1]), (p, h))
+            x = x[1][0]
+        self.assertEqual(top(x, 3), (p, ((h, p), h)))
+        a = 2 * n + 1
+        b = (n + 1) * (n + (m + 3) // 2)
+        c = (m + n + 1) * (m + n + 2) // 2
+        self.assertEqual(count, 2 + 3 * (a + b + c))
+
     def test_packet(self):
         data = json.loads(finish43.PACKET.read_text())
         self.assertEqual(data, finish43.discover())
@@ -92,6 +128,7 @@ class Nonerasing(unittest.TestCase):
                 if m % 2:
                     p = self.direct(t, "turns")
                     self.assertEqual((p["width"], p["layers"]), (m, n))
+                    self.check_successor(t, m, n)
                 else:
                     self.assertIsNone(rules.turns(t))
 
