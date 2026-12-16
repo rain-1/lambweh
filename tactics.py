@@ -10,6 +10,7 @@ import block_halt
 import closures
 import composing
 import credit
+import ctl
 import deep_pump
 import demand
 import doubling
@@ -28,6 +29,8 @@ import nf_reduce
 import nf_table
 import normal_size
 import orbit
+import packing
+import pair_stack
 import relay
 import resolve
 import shared
@@ -278,8 +281,11 @@ def portfolio(mode, b, smt):
     yield attempt(3, indexed.search, t, full)
     yield attempt(3, gain.search, t, full)
     if full:
+        yield attempt(2, packing.search, t)
+        yield attempt(2, pair_stack.search, t)
         yield attempt(3, demand.discover, t)
     yield from frontier(mode, t)
+    yield attempt(8, ctl.discover, t, full)
     if closed:
         yield attempt(2, beta_types.search, t)
     yield attempt(6, flows, mode, t, True)

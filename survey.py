@@ -11,6 +11,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import algebra
+import check_ctl
 import closures
 import demand
 import flow
@@ -30,7 +31,7 @@ from blc import encode, parse
 
 HEAD_YES = {"lambda", "head_cost"}
 FULL_YES = {"iteration", "neutral", "trees", "stack", "closures", "powers"}
-FULL_NO = {"nonerasing", "nf_table", "nf_flow", "demand"}
+FULL_NO = {"nonerasing", "nf_table", "nf_flow", "demand", "packing", "pair_stack"}
 INDUCTIVE = {"inner", "internal", "symbolic", "peel"}
 CLOSED_NO = {
     "weight",
@@ -127,6 +128,12 @@ def check(mode, b, p):
         valid = gain.search(t, full) == p
     elif r == "indexed":
         valid = indexed.search(t, full) == p
+    elif r == "ctl":
+        valid = check_ctl.validate(t, full, p)
+    elif r == "packing":
+        valid = tactics.packing.search(t) == p
+    elif r == "pair_stack":
+        valid = tactics.pair_stack.search(t) == p
     elif r in tactics.INDUCTIONS:
         valid = tactics.induction_proof(r, t, full) == p
     elif r == "iteration":
@@ -158,7 +165,9 @@ def verdict(p):
         "beta_types",
     }:
         return "halt"
-    if p["rule"] in CLOSED_NO | FULL_NO | {"indexed", "gain"} | set(tactics.INDUCTIONS):
+    if p["rule"] in CLOSED_NO | FULL_NO | {"indexed", "gain", "ctl"} | set(
+        tactics.INDUCTIONS
+    ):
         return "diverge"
     raise ValueError(p["rule"])
 
