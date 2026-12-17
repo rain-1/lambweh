@@ -34,6 +34,7 @@ import resolve
 import restart
 import rigid_branch
 import box_cycle
+import turn_period
 import stack_grade
 import tactics
 import tower_halt
@@ -44,6 +45,7 @@ HEAD_YES = {"lambda", "head_cost"}
 FULL_YES = {"eager_nf", "iteration", "neutral", "trees", "stack", "closures", "powers"}
 FULL_NO = {
     "box_cycle",
+    "turn_period",
     "rigid_branch",
     "restart",
     "proper_return",
@@ -162,6 +164,8 @@ def check(mode, b, p):
         valid = unary_pump.validate(t, p)
     elif r == "rigid_branch":
         valid = rigid_branch.search(t) == p
+    elif r == "turn_period":
+        valid = turn_period.validate(t, p)
     elif r == "box_cycle":
         valid = box_cycle.validate(t, p)
     elif r == "restart":

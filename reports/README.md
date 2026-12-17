@@ -65,3 +65,4 @@ Notes 1–9 count weak-head call-by-name beta steps. Notes 10–16 study full be
 53. [Eight marks around a cut loop](53-box-cycle.md) — Replacing deep boxes by variables reveals an 18-edge cycle. A nonerasing mark count certifies full divergence.
 54. [A stack that triples the price of an answer](54-forced-size.md) — A multiplicity invariant and a separate count of rigid variables bound the size of any finite answers to the three open questions.
 55. [Eighty-one copies of fourteen arguments](55-sibling-obligations.md) — Two checks on suspended terms reduce separate lists of three and fifteen arguments to one question apiece.
+56. [A loop that never needs its old stack](56-turn-period.md) — Keep just the common tree pattern across a proposed period. Two symbolic returns prove divergence, one spanning 32,297,348 transitions.

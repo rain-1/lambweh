@@ -8,6 +8,7 @@ import json
 import algebra
 import blc
 import box_cycle
+import turn_period
 import deep_pump
 import exponent_stack
 import erase_cycle
@@ -65,6 +66,7 @@ def discover(rows):
                     proof = exponent_stack.search(t) or unary_pump.search(t) or erase_cycle.search(t)
                 if not proof and mode == "full":
                     proof = restart.search(t) or rigid_branch.search(t) or box_cycle.search(t)
+                    proof = proof or turn_period.search(t)
                 if not proof and not algebra.free(t):
                     proof = deep_pump.extended(goal)
                 if proof:
