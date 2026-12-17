@@ -6,6 +6,7 @@ import io
 import json
 
 import blc
+import passing
 import survey
 import three_layers
 from compare43 import ROOT
@@ -36,7 +37,7 @@ def discover(rows):
                 continue
             for goal in survey.goals(b, mode):
                 t = blc.parse("00" + goal)[0] if mode == "full" else blc.parse(goal)
-                if proof := three_layers.search(t):
+                if proof := three_layers.search(t) or passing.search(t):
                     proofs.setdefault(b, {})[mode] = dict(goal=goal, proof=proof)
                     break
     return proofs

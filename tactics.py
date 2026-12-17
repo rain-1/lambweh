@@ -33,6 +33,7 @@ import nf_reduce
 import nf_table
 import normal_size
 import orbit
+import passing
 import packing
 import pair_stack
 import relay
@@ -238,6 +239,7 @@ INDUCTIONS = {
     "relay": relay.search,
     "composition": composing.search,
     "three_layers": three_layers.search,
+    "passing": passing.search,
     "doubling": doubling.search,
     "block_halt": block_halt.search,
     "finite_actions": finite_actions.search,

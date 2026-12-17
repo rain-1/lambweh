@@ -3,6 +3,7 @@ import unittest
 
 import advance44
 import blc
+import passing
 import survey
 import three_layers as layers
 from composing import F
@@ -68,10 +69,64 @@ class ThreeLayers(unittest.TestCase):
         self.assertEqual(advance44.discover(rows), packet)
         text, counts = advance44.replay(rows, packet)
         self.assertEqual(text, advance44.OPEN.read_text())
-        self.assertEqual(counts, dict(head=7, full=12))
+        self.assertEqual(counts, dict(head=6, full=12))
         packet[BITS]["head"]["proof"]["bound"][1] += 1
         with self.assertRaises(ValueError):
             advance44.replay(rows, packet)
         packet[BITS]["head"]["goal"] = "0010"
         with self.assertRaises(ValueError):
             advance44.replay(rows, packet)
+
+
+class Passing(unittest.TestCase):
+    def test_implementations(self):
+        b = "01000101101010000110000110000001111100111010"
+        f = blc.parse(b)[1]
+        self.assertEqual(passing.law(f), [1, 1, 2])
+        swapped = ((0, ((0, (((3, (0, 1)),),)),)),)
+        self.assertIsNone(passing.law(swapped))
+        self.assertIsNone(passing.search(((swapped, swapped), swapped)))
+        self.assertIsNone(passing.search((f, f)))
+        for _ in range(3):
+            t = (((f, f), f), (0,))
+            p = passing.search(t)
+            self.assertEqual(p["actions"], 19)
+            self.assertEqual(survey.check("head", blc.encode(t), p), "diverge")
+            f = (((0,), f[0]),)
+
+    def test_recurrence(self):
+        f = (passing.F,)
+        p, box = passing.passed, passing.box
+        c = p(f) + f
+        e = p(c) + box(f)
+        a, r, w, s = c, (), c + box(e), e
+        self.assertIsNone(passing.invariant(box(f) + w))
+        self.assertIsNone(passing.invariant(c + box(p(box(f)))))
+        # Direct symbolic evaluation, recording every F call in order.
+        expected = [f, p(f), c, p(c), e]
+        for _ in range(6):
+            self.assertIsNotNone(passing.invariant(w))
+            x = s + p(w)
+            y = s + x + box(a)
+            expected.extend([w, x, y])
+            a, r, w, s = w, s, r + w + box(y), s + y
+        expected.append(w)
+
+        class Done(Exception):
+            pass
+
+        def act(v, z):
+            for letter in reversed(v):
+                if letter == passing.F:
+                    self.assertEqual(z, expected.pop(0))
+                    if not expected:
+                        raise Done
+                    z = act(z, p(z))
+                elif letter[0] == "P":
+                    z = act(z, box(letter[1]))
+                else:
+                    z = letter[1] + z
+            return z
+
+        with self.assertRaises(Done):
+            act(act(f, f), f)

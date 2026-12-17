@@ -58,4 +58,4 @@ The [original joint frontier](../results/frontier44.csv) from note 40 stays fixe
 | Reaches weak head | 1,571,466,838 | 1,864,907 | 7 |
 | Has a beta-normal form | 1,567,074,166 | 6,257,574 | 12 |
 
-Six programs still lack both decisions. See [the 13 remaining inputs](../results/open44.csv).
+Six programs still lack both decisions. The next [passing argument](43-passing.md) settles another weak-head question. The live ledger includes that later result.
