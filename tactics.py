@@ -18,6 +18,7 @@ import delay_rates
 import demand
 import doubling
 import eager_nf
+import exponent_stack
 import find_nonerasing
 import finite_actions
 import flow
@@ -258,6 +259,7 @@ def deep_stack(t):
 
 
 def frontier(mode, t):
+    yield attempt(2, exponent_stack.search, t)
     full = mode == "full"
     if full:
         yield attempt(2, restart.search, t)

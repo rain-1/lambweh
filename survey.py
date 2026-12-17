@@ -18,6 +18,7 @@ import closures
 import delay_rates
 import demand
 import eager_nf
+import exponent_stack
 import flow
 import gain
 import head_path
@@ -149,6 +150,8 @@ def check(mode, b, p):
         valid = stack_grade.cycle(t) == p
     elif r == "grade":
         valid = stack_grade.search(t, full) == p
+    elif r == "exponent_stack":
+        valid = exponent_stack.search(t) == p
     elif r == "restart":
         valid = restart.search(t) == p
     elif r == "nonerasing":
@@ -196,6 +199,7 @@ def verdict(p):
         return "diverge" if p["cycle"] else "halt"
     if p["rule"] in HEAD_YES | FULL_YES | {
         "tower_halt",
+        "exponent_stack",
         "block_halt",
         "finite_actions",
         "beta_types",

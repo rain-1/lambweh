@@ -55,3 +55,4 @@ Notes 1–9 count weak-head call-by-name beta steps. Notes 10–16 study full be
 43. [Pass the previous word through a box](43-passing.md) — Three forced calls reconstruct the predecessor relation and resolve the last weak-head-only holdout.
 44. [A delay of 2, 7, 37, then 161,914](44-suffix-orbit.md) — A symbolic calculation explains late returns in an open λI term. Five layers last over three million transitions.
 45. [The exception starts the computation over](45-restart.md) — A grammar and a three-step restart settle the five-layer program even if all layers return.
+46. [Twelve stack transitions, more than 2^(2^513) head steps](46-exponent-stack.md) — Read a stack of iterates, count a huge weak-head halt exactly, and derive its full normal form.

@@ -6,6 +6,7 @@ import io
 import json
 
 import blc
+import exponent_stack
 import passing
 import restart
 import survey
@@ -39,6 +40,8 @@ def discover(rows):
             for goal in survey.goals(b, mode):
                 t = blc.parse("00" + goal)[0] if mode == "full" else blc.parse(goal)
                 proof = three_layers.search(t) or passing.search(t)
+                if not proof:
+                    proof = exponent_stack.search(t)
                 if not proof and mode == "full":
                     proof = restart.search(t)
                 if proof:
@@ -48,7 +51,7 @@ def discover(rows):
 
 
 def replay(rows, proofs):
-    """One necessary divergent goal suffices for the original input."""
+    """A negative goal suffices. Require a unique goal for a positive answer."""
     text = io.StringIO()
     writer = csv.DictWriter(text, fieldnames=list(rows[0]), lineterminator="\n")
     writer.writeheader()
@@ -67,10 +70,14 @@ def replay(rows, proofs):
                     mode not in MODES
                     or row[mode] != "unknown"
                     or goal not in survey.goals(b, mode)
-                    or survey.check(mode, goal, entry["proof"]) != "diverge"
                 ):
                     raise ValueError("invalid additional proof")
-                row[mode] = "diverge"
+                verdict = survey.check(mode, goal, entry["proof"])
+                if verdict == "halt" and survey.goals(b, mode) != [goal]:
+                    raise ValueError("unproved sibling goals")
+                if verdict not in ("halt", "diverge"):
+                    raise ValueError("missing verdict")
+                row[mode] = verdict
         if row["head"] == "diverge" and row["full"] != "diverge":
             raise ValueError("missing full divergence")
         for mode in MODES:
