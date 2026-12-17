@@ -77,3 +77,6 @@ Notes 1–9 count weak-head call-by-name beta steps. Notes 10–16 study full be
 65. [Remove any one of eight copies and it normalizes](65-eight-copies.md) — A 187-bit test inside the final case. Both factors and all 47 single cuts normalize.
 66. [A 103-state proof and a 175-digit exponent](66-affine-counts.md) — Affine counts certify the exact bit lengths for 47 cuts. Any full answer to the last 44-bit case costs more than 2^(3 × 10^174) ordinary normal-order steps.
 67. [Counting just one name on a path](67-marked-height.md) — Tracking the head of each neutral argument gives a path with more than 2^581 marked heads. The path survives restoring the three cuts.
+68. [An arbitrary suffix disappears, then a single letter stops it](68-reset.md) — Universal normalization proofs for infinite families. One trailing A reduces all deeper cases to the same open question.
+69. [An 892-digit exponent from cutting only the middle copy](69-middle.md) — A 333-state proof gives conditional bounds above 2^(10^891) for the cost and 2^2961 for the height of the last 44-bit case.
+70. [A normal argument that makes the shortcut diverge](70-counterexample.md) — Two normal functions preserve endomorphisms but fail on closed, ordered normal arguments. A second pair of probes exposes literal Ω.
