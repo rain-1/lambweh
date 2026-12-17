@@ -53,3 +53,4 @@ Notes 1–9 count weak-head call-by-name beta steps. Notes 10–16 study full be
 41. [Sixteen steps, then 129,098 binders](41-head-projection.md) — Two calculations agree on the head variable and its 15 arguments. Full normalization remains open.
 42. [Discard one operand and recover three layers of composition](42-three-layers.md) — A prefix pays for three successive unboxings. One 44-bit program leaves both lists.
 43. [Pass the previous word through a box](43-passing.md) — Three forced calls reconstruct the predecessor relation and resolve the last weak-head-only holdout.
+44. [A delay of 2, 7, 37, then 161,914](44-suffix-orbit.md) — A symbolic calculation explains late returns in an open λI term. Five layers last over three million transitions.

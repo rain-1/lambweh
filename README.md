@@ -4,7 +4,9 @@
 
 [Three layers of composition](reports/42-three-layers.md) and [passing a boxed predecessor](reports/43-passing.md) resolve two of the 14 programs left after proof exchange with David Beteta's Limb. Run `python3 advance44.py --discover` to search the original frontier again and replay the new certificates.
 
-One of those programs takes 16 steps to expose a lambda. After 1,002,616 head contractions it has [129,098 leading lambdas and 15 arguments](reports/41-head-projection.md). The new methods include [a one-unit change in a divergence invariant](reports/39-delay-rates.md) and [halting by closure under exponentiation](reports/38-numeral-orbits.md). Run `python3 finish44.py` to check the 16 proofs answering gaps in the pinned Limb census.
+One [open full-normalization question](reports/44-suffix-orbit.md) hides an arbitrary suffix for 2, 7, 37, then 161,914 transitions as the number of layers increases. Five layers pass three million without a return.
+
+Another open program takes 16 steps to expose a lambda. After 1,002,616 head contractions it has [129,098 leading lambdas and 15 arguments](reports/41-head-projection.md). The new methods include [a one-unit change in a divergence invariant](reports/39-delay-rates.md) and [halting by closure under exponentiation](reports/38-numeral-orbits.md). Run `python3 finish44.py` to check the 16 proofs answering gaps in the pinned Limb census.
 
 **[Full normalization decided at exactly 43 bits](reports/34-nonerasing.md).** Of 840,914,719 closed programs, **837,753,659** have a beta-normal form and **3,161,060** do not. [Comparing Lambweh with David Beteta’s Limb](reports/33-comparison.md) left three shared holdouts. All three halt at weak head. [Three automatic inductions](nonerasing.py) settle what happens under the lambdas. The exact BBλ(43) score remains open.
 
