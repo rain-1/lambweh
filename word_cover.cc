@@ -10,15 +10,19 @@ using std::vector;
 struct Words {
     // Lists of F, X and contexts [u] B^k. The empty u means just B^k.
     // Zero is also the empty list. No empty word is used as an operand.
-    static constexpr Id f = 1, x = 2, context = UINT32_MAX;
-    vector<Node> cells{{}, {}, {}};
-    vector<Id> table, cut{0, 0, 0};  // pointer to X suffix, or context tag
-    vector<char> active{0, 1, 0}, status{0, 0, 0};
+    // In uniform mode K is any normalizing term, Y any endomorphism
+    // of normalizing terms. Neither may be discarded by the linear rule.
+    static constexpr Id f = 1, x = 2, opaque = 3, endo = 4, context = UINT32_MAX;
+    vector<Node> cells{{}, {}, {}, {}, {}};
+    vector<Id> table, cut{0, 0, 0, 0, 0};  // pointer to X suffix, or context tag
+    vector<char> active{0, 1, 0, 1, 1}, status{0, 0, 0, 0, 0};
     vector<Id> emitted;
-    Id mask, rigid, fun, blue;
+    Id mask, rigid, fun, blue, arbitrary, safe;
+    bool uniform;
     std::uint64_t fuel = 5000000000ull;
 
-    explicit Words(unsigned power) : table(1u << power), mask(table.size() - 1) {
+    explicit Words(unsigned power, bool general = false)
+        : table(1u << power), mask(table.size() - 1), uniform(general) {
         Id cap = mask / 4 * 3;
         cells.reserve(cap);
         cut.reserve(cap);
@@ -27,6 +31,8 @@ struct Words {
         rigid = cons(x, 0);
         fun = cons(f, 0);
         blue = cons(intern(0, 1, true), 0);
+        arbitrary = cons(opaque, 0);
+        safe = cons(endo, 0);
     }
 
     Id intern(Id a, Id b, bool op) {
@@ -74,7 +80,20 @@ struct Words {
             require_word(prefix(b, cut[b], depth));
             return cut[b];
         }
-        if (a > x && cells[b].u > x) {
+        if (uniform && a == x && b) {
+            // X E = X for normalization if E maps SN to SN. A bare
+            // B power does so, as does [U X] B^k provided U normalizes.
+            auto [head, tail] = cells[b];
+            if (head == endo) return cons(x, tail, depth + 1);
+            if (head > endo) {
+                Id u = cells[head].u;
+                if (!u || (cut[u] && !cells[cut[u]].v)) {
+                    require_word(prefix(u, cut[u], depth));
+                    return cons(x, tail, depth + 1);
+                }
+            }
+        }
+        if (a > endo && cells[b].u > endo) {
             auto [u, k] = cells[a];
             auto [v, l] = cells[cells[b].u];
             if (k > UINT32_MAX - l) throw Limit{};
@@ -110,6 +129,20 @@ struct Words {
             require_word(y);
             return rigid;
         }
+        if (a == opaque) {
+            // A normalizing operator can take an inert operand. Prove
+            // inertness by consuming arbitrary normalizing arguments until
+            // a rigid head remains. Keep every emitted requirement.
+            for (Id i = 0; y != rigid; ++i) {
+                if (y == arbitrary || i == 256 || depth > 400) throw Limit{};
+                y = act(y, arbitrary, depth + 1);
+            }
+            return arbitrary;
+        }
+        if (a == endo) {
+            require_word(y);
+            return arbitrary;
+        }
         auto [u, k] = cells[a];
         return concat(u, wrap(y, k), depth + 1);
     }
@@ -144,7 +177,7 @@ struct Words {
             }
             Id a = emitted.back();
             emitted.pop_back();
-            if (!active[a] || status[a] == 2) continue;
+            if (!active[a] || a == arbitrary || a == safe || status[a] == 2) continue;
             if (!budget || status[a] == 1) {
                 for (Node frame : stack) status[frame.v] = 0;
                 return false;
@@ -166,7 +199,8 @@ struct Graph {
     vector<Id> values;
     vector<vector<Id>> local = vector<vector<Id>>(4);
 
-    explicit Graph(Words& w) : values{w.rigid, w.fun, w.rigid, w.rigid} {}
+    explicit Graph(Words& w) : values{w.rigid, w.fun, w.uniform ? w.arbitrary : w.rigid,
+                                    w.uniform ? w.safe : w.rigid} {}
 
     void read(Words& w) {
         Id n;
@@ -320,15 +354,21 @@ int main(int argc, char** argv) try {
     std::string mode(argv[1]);
     if (mode == "head") return first_head() ? 0 : 1;
     if (mode == "siblings") return siblings() ? 0 : 1;
-    Words w(mode == "discover" ? 26 : 24);
+    bool large = mode == "uniform" || mode == "large";
+    Words w((mode == "discover" || large) ? 26 : 24, mode == "uniform");
     Graph g(w);
     g.read(w);
+    if (mode == "implies") {
+        Graph consequence(w);
+        consequence.read(w);
+        return cover(w, g.goals(g.root()), consequence.goals(consequence.root())) ? 0 : 1;
+    }
     if (mode == "discover") return discover(w, g) ? 0 : 1;
     if (mode == "factor" && argc == 3)
         return factor(w, g, std::stoul(argv[2])) ? 0 : 1;
-    if (mode == "prove") {
+    if (mode == "prove" || large) {
         Goals need = g.goals(g.root());
-        for (Id a : need) if (!w.prove(a, 150000)) return 1;
+        for (Id a : need) if (!w.prove(a, large ? 700000 : 150000)) return 1;
         std::cout << w.finished << '\n';
         return 0;
     }
