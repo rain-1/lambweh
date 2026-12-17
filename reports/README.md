@@ -72,3 +72,8 @@ Notes 1–9 count weak-head call-by-name beta steps. Notes 10–16 study full be
 60. [What changes in a block of 1,474,514 heads?](60-return-traces.md) — Across 134 measured blocks, only three to six initial observations fall outside a common suffix. Two hypotheses for the changing arguments remain open.
 61. [The same ternary clock at two scales](61-ternary-clock.md) — Two blocks agree up to eight changed lead-ins and two insertions across more than 6 × 10²⁰ paired ticks. Any normal form would have height greater than 2^173.
 62. [The extra child appears three heads from the end](62-three-scales.md) — A local rule predicts which unary heads gain a variable argument across three scales and 34 ternary carries. Any normal form of the last case has height above 2^394.
+63. [Nineteen questions become three](63-three-questions.md) — One expansion supplies both missing words from the eighth argument. A 37-constructor subterm is equivalent to the entire fifth split.
+64. [A self-call hidden behind a strict variable order](64-hidden-call.md) — A counterexample to a termination conjecture gives an automatic divergence test for λI terms.
+65. [Remove any one of eight copies and it normalizes](65-eight-copies.md) — A 187-bit test inside the final case. Both factors and all 47 single cuts normalize.
+66. [A 103-state proof and a 175-digit exponent](66-affine-counts.md) — Affine counts certify the exact bit lengths for 47 cuts. Any full answer to the last 44-bit case costs more than 2^(3 × 10^174) ordinary normal-order steps.
+67. [Counting just one name on a path](67-marked-height.md) — Tracking the head of each neutral argument gives a path with more than 2^581 marked heads. The path survives restoring the three cuts.
