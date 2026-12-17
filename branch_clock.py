@@ -100,7 +100,78 @@ def check(lines):
                 insertions=2, short=short)
 
 
-def inspect(term):
+def carry_word(i):
+    """A gap is a list of (direct ticks, block called), ending in W_i."""
+    early = (9, 10, 11, 12, 13, 13, 424, 431, 432, 433, 434, 435)
+    if 0 <= i < 12:
+        return [(early[i], i)]
+    if 12 <= i < 19:
+        return [(early[i-7], 5), (435, i)]
+    if 19 <= i < 34:
+        return [(442 + gap(i-19) - gap(0), 5), (435, 5), (435, i)]
+    raise ValueError("outside the three-scale comparison")
+
+
+def expand_counts(direct):
+    """Weight each directly measured count by its multiplicity in the tower."""
+    if len(direct) != 35:
+        raise ValueError("missing block")
+    totals = [direct[0]]
+    for i in range(34):
+        # First W_i, then twice the word of calls including its closing W_i.
+        totals.append(direct[i+1] + totals[i] +
+                      2*sum(totals[k] for _, k in carry_word(i)))
+    return totals
+
+
+def check_tower(lines):
+    """Check the gap grammar and the two independent cost differences."""
+    lines = iter(lines)
+
+    def read(label, size):
+        row = next(lines, "").split()
+        if len(row) != size + 1 or row[0] != label:
+            raise ValueError(f"expected {label}")
+        return tuple(map(int, row[1:]))
+
+    direct = [297061] + [2*sum(n for n, _ in carry_word(i)) for i in range(34)]
+    sizes = expand_counts(direct)
+    changed, unchanged = [], []
+    blocks = []
+    for scale in range(3):
+        tick = read("V", 5)[:2]
+        costs = []
+        for k in range(35):
+            if k:
+                calls = tuple(v for pair in carry_word(k-1) for v in pair)
+                if read("carry", 1 + 2*len(calls)) != (k-1, *calls, *calls):
+                    raise ValueError("unexpected carry word")
+            costs.append(read(f"W{k}", 5)[:2])
+            if not scale:
+                a, b = read("direct", 2)
+                changed.append(a)
+                unchanged.append(b)
+            if not k:
+                anchor = read("anchor", 2)
+        end = read("end", 2)
+        if end != tuple(a + b for a, b in zip(anchor, costs[-1])):
+            raise ValueError("bad anchor")
+        blocks.append((tick, costs))
+    letters, = read("letters", 1)
+    if next(lines, None) is not None:
+        raise ValueError("trailing output")
+    tick, base = blocks[0]
+    for (other, costs), pad in zip(blocks[1:], ((41, 1485), (42, 1525))):
+        delta = tuple(y - x + d for x, y, d in zip(tick, other, pad))
+        for k, n in enumerate(sizes):
+            if costs[k] != tuple(x + n*d for x, d in zip(base[k], delta)):
+                raise ValueError(f"inconsistent shift at W{k}")
+    return dict(heads=end[0], beta=end[1], ticks_per_scale=sizes[-1],
+                changed=expand_counts(changed)[-1], unchanged=expand_counts(unchanged)[-1],
+                letters=letters)
+
+
+def inspect(term, *, tower=False):
     prefix = family(term)
     if prefix is None:
         return None
@@ -109,19 +180,28 @@ def inspect(term):
         src = Path(__file__).with_suffix(".cc")
         subprocess.run([os.environ.get("CXX", "c++"), "-std=c++17", "-O3", src, "-o", exe],
                        check=True)
-        proc = subprocess.run([exe], stdout=subprocess.PIPE, text=True)
+        command = [exe, "--tower"] if tower else [exe]
+        proc = subprocess.run(command, stdout=subprocess.PIPE, text=True)
         if proc.returncode == 2:
             return None
         proc.check_returncode()
-    stats = check(proc.stdout.splitlines())
+    lines = proc.stdout.splitlines()
+    if tower:
+        split = lines.index("tower")
+        check(lines[:split])
+        stats = check_tower(lines[split+1:])
+    else:
+        stats = check(lines)
     stats["beta"] += prefix
     return stats
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--tower", action="store_true", help="continue through note 62")
     parser.add_argument("bits")
-    result = inspect(parse(parser.parse_args().bits))
+    args = parser.parse_args()
+    result = inspect(parse(args.bits), tower=args.tower)
     if result is None:
         raise SystemExit("No bound established.")
     for name, value in result.items():

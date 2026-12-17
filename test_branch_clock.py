@@ -26,3 +26,22 @@ class BranchClock(unittest.TestCase):
         self.assertEqual(stats["exceptions_p16"], 2)
         self.assertEqual(stats["events_p16"], 759697)
         self.assertEqual(stats["variants"], 117)
+
+    def test_nested_carries(self):
+        self.assertEqual(clock.carry_word(12), [(13, 5), (435, 12)])
+        self.assertEqual(clock.carry_word(33), [(1690, 5), (435, 5), (435, 33)])
+        with self.assertRaises(ValueError):
+            clock.carry_word(34)
+        # Mark one W0 and count its occurrences, including the W5's in gaps.
+        copies = clock.expand_counts([1] + [0]*34)
+        self.assertEqual(copies[12], 3**12)
+        self.assertEqual(copies[13], 3**13 + 2*3**5)
+        self.assertEqual(copies[20], 3*copies[19] + 4*3**5)
+
+    def test_three_scales(self):
+        stats = clock.inspect(parse(FORWARD), tower=True)
+        self.assertEqual(stats["ticks_per_scale"], 4956574442834559809005)
+        self.assertEqual(stats["changed"], 97305999590049133368)
+        self.assertEqual(stats["unchanged"], 12113172629137210994)
+        self.assertEqual(stats["heads"].bit_length(), 395)
+        self.assertEqual(stats["letters"], 1478936)

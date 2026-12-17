@@ -28,7 +28,7 @@ struct Branch {
         x = m.add(F, F);
     }
 
-    void step(bool last = false) {
+    Id step(bool last = false) {
         auto prev = m.steps;
         auto& w = m.args;
         m.expose(x, w, false);
@@ -41,6 +41,7 @@ struct Branch {
         }
         if (j >= w.size()) throw Limit{};
         x = w[j];
+        return j;
     }
 
     void collect() {
@@ -420,7 +421,10 @@ struct Clock {
     }
 };
 
-int main() try {
+#include "carry_tower.h"
+
+int main(int argc, char** argv) try {
+    if (argc > 2 || (argc == 2 && std::string(argv[1]) != "--tower")) return 1;
     Comparison comparison, extra;
     Clock lower, higher;
     lower.start();
@@ -431,6 +435,7 @@ int main() try {
         throw Limit{};
     std::cout << "comparison " << comparison.pos << ' ' << comparison.exceptions << '\n';
     higher.extend(big, lower, p, extra);
+    if (argc == 2) Tower{}.run(lower, p, higher, big);
 } catch (Limit&) {
     std::cerr << "Inconclusive branch replay.\n";
     return 2;

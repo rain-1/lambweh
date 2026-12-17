@@ -71,3 +71,4 @@ Notes 1–9 count weak-head call-by-name beta steps. Notes 10–16 study full be
 59. [Cutting the last 44-bit case into independent questions](59-rigid-split.md) — A splitter recovers five independent open terms. Divergence of the saved 124-constructor term would settle the case.
 60. [What changes in a block of 1,474,514 heads?](60-return-traces.md) — Across 134 measured blocks, only three to six initial observations fall outside a common suffix. Two hypotheses for the changing arguments remain open.
 61. [The same ternary clock at two scales](61-ternary-clock.md) — Two blocks agree up to eight changed lead-ins and two insertions across more than 6 × 10²⁰ paired ticks. Any normal form would have height greater than 2^173.
+62. [The extra child appears three heads from the end](62-three-scales.md) — A local rule predicts which unary heads gain a variable argument across three scales and 34 ternary carries. Any normal form of the last case has height above 2^394.
