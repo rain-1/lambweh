@@ -22,6 +22,7 @@ import exponent_stack
 import find_nonerasing
 import finite_actions
 import flow
+import forcing_chain
 import forwarding
 import gain
 import indexed
@@ -243,6 +244,7 @@ INDUCTIONS = {
     "composition": composing.search,
     "three_layers": three_layers.search,
     "passing": passing.search,
+    "forcing_chain": forcing_chain.search,
     "doubling": doubling.search,
     "block_halt": block_halt.search,
     "finite_actions": finite_actions.search,

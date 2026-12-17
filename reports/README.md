@@ -57,3 +57,4 @@ Notes 1–9 count weak-head call-by-name beta steps. Notes 10–16 study full be
 45. [The exception starts the computation over](45-restart.md) — A grammar and a three-step restart settle the five-layer program even if all layers return.
 46. [Twelve stack transitions, more than 2^(2^513) head steps](46-exponent-stack.md) — Read a stack of iterates, count a huge weak-head halt exactly, and derive its full normal form.
 47. [A growing word and a missing equation](47-unary-pump.md) — Infer a second reduction from a blocked call, then prove both reductions survive a twelve-letter insertion.
+48. [Follow the first argument all the way back](48-forcing-chain.md) — A delayed operand is forced by a chain of continuations. Both groupings of self-application diverge.

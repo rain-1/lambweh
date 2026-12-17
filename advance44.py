@@ -7,6 +7,7 @@ import json
 
 import blc
 import exponent_stack
+import forcing_chain
 import passing
 import restart
 import survey
@@ -40,7 +41,7 @@ def discover(rows):
                 continue
             for goal in survey.goals(b, mode):
                 t = blc.parse("00" + goal)[0] if mode == "full" else blc.parse(goal)
-                proof = three_layers.search(t) or passing.search(t)
+                proof = three_layers.search(t) or passing.search(t) or forcing_chain.search(t)
                 if not proof:
                     proof = exponent_stack.search(t) or unary_pump.search(t)
                 if not proof and mode == "full":
