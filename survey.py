@@ -152,6 +152,8 @@ def check(mode, b, p):
         valid = arrows.validate(t, p)
     elif r == "eager_nf":
         valid = eager_nf.search(t) == p
+    elif r == "iterate_classes":
+        valid = tactics.iterate_classes.validate(t, p)
     elif r == "head_path":
         valid = head_path.validate(t, p)
     elif r == "development":
@@ -214,6 +216,7 @@ def verdict(p):
     if p["rule"] == "shared":
         return "diverge" if p["cycle"] else "halt"
     if p["rule"] in HEAD_YES | FULL_YES | {
+        "iterate_classes",
         "tower_halt",
         "exponent_stack",
         "block_halt",

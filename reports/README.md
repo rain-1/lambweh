@@ -2,6 +2,8 @@
 
 Notes 1–9 count weak-head call-by-name beta steps. Notes 10–16 study full beta-normal forms. Notes 17–37 develop automatic methods and study both questions at 43 bits. Notes 38–41 cover the 44-bit search. Each note states the scope of its claims. A search timeout is always inconclusive.
 
+At 45 and 46 bits, [proving an iteration without knowing its length](iterate-classes.md) gives 53 new normalization proofs from the archived frontiers.
+
 1. [Five tiny divergers and a sharp four-label bound](01-five-divergers.md) — A syntactic invariant settles four cases. The fifth needs exactly four labels in a specified class of proofs.
 2. [A 70-bit program that defeats every finite table in our calculus](02-balanced-stacks.md) — A growing stack gives both a divergence proof and an impossibility proof for the earlier method.
 3. [A 39-bit program, 125 quadrillion steps, 379 judgments](03-long-halts.md) — Compressed proofs of exact halting times and a closed formula for a family of long halters.
@@ -36,6 +38,7 @@ Notes 1–9 count weak-head call-by-name beta steps. Notes 10–16 study full be
 32. [A beta-only route for the two iteration proofs](32-beta-types.md) — Simple types give portable proofs for two of the four positive answers.
 33. [Comparing Lambweh and Limb on 840,914,719 inputs](33-comparison.md) — The joint census, certificate exchange, trust boundaries and replay.
 34. [Three inductions finish the 43-bit normalization census](34-nonerasing.md) — The last three shared inputs, non-erasing reductions and a proof replay from raw BLC.
+    * [A proposed exact BBλ(43) and the price of a binder](score43.md) — A size recurrence and strict comparison for the two largest iterators, with a replay of the whole upper bound.
     * [How much search can one induction save?](34b-fibonacci.md) — An exact cost of 2n contractions and a Fibonacci count of the entire reduction graph.
 
 ### A second route through the three shared cases

@@ -29,6 +29,7 @@ import gain
 import indexed
 import induction
 import iteration
+import iterate_classes
 import neutral
 import nf_flow
 import nf_powers
@@ -299,6 +300,8 @@ def portfolio(mode, b, smt):
         yield attempt(3, cost, t, 20000)
         yield attempt(2, guarded_powers, t)
     yield attempt(2, church_sets.search, t, full)
+    if full or closed:
+        yield attempt(2, iterate_classes.search, t)
     yield attempt(2, stack_grade.search, t, full)
     yield attempt(2, delay_rates.search, t)
     yield attempt(2, stack_grade.cycle, t)
