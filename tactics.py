@@ -38,6 +38,7 @@ import packing
 import pair_stack
 import relay
 import resolve
+import restart
 import shared
 import stack_grade
 import three_layers
@@ -259,6 +260,7 @@ def deep_stack(t):
 def frontier(mode, t):
     full = mode == "full"
     if full:
+        yield attempt(2, restart.search, t)
         yield attempt(2, find_nonerasing.search, t)
     for name in INDUCTIONS:
         yield attempt(3, induction_proof, name, t, full)

@@ -1,4 +1,4 @@
-"""Trace a necessary subcomputation for full normalization. Research only, note 44."""
+"""Nested-call projection and formal return experiments. Notes 44 and 45."""
 
 import argparse
 from collections import Counter
@@ -15,6 +15,11 @@ def prefix(bits=BITS):
     f = (((0, ((1, (((2, (1, 0)),),)),)), 0),)
     if blc.parse(bits) != (dup, f):
         raise ValueError("expected the lambda-I example in note 44")
+    return entry()
+
+
+def entry():
+    """Find the restart seed in the abstract computation F F."""
     actions = 0
 
     class Found(Exception):

@@ -30,6 +30,7 @@ import nf_table
 import nonerasing
 import normal_size
 import resolve
+import restart
 import stack_grade
 import tactics
 import tower_halt
@@ -38,6 +39,7 @@ from blc import encode, parse
 HEAD_YES = {"lambda", "head_cost"}
 FULL_YES = {"eager_nf", "iteration", "neutral", "trees", "stack", "closures", "powers"}
 FULL_NO = {
+    "restart",
     "proper_return",
     "nonerasing",
     "nf_table",
@@ -147,6 +149,8 @@ def check(mode, b, p):
         valid = stack_grade.cycle(t) == p
     elif r == "grade":
         valid = stack_grade.search(t, full) == p
+    elif r == "restart":
+        valid = restart.search(t) == p
     elif r == "nonerasing":
         valid = nonerasing.validate(t, p)
     elif r == "nf_table":

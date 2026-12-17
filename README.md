@@ -1,10 +1,10 @@
 # Lambweh
 
-**[Exactly 44 bits](reports/40-survey44.md)** · Of 1,573,331,752 closed programs, **6** lack a weak-head verdict and **12** lack a full beta-normalization verdict. All six also lack a full verdict. [The 12 remaining programs](results/open44.csv) · [Original joint frontier](results/frontier44.csv) · [Reproduction](reports/40-survey44.md#replaying-the-evidence)
+**[Exactly 44 bits](reports/40-survey44.md)** · Of 1,573,331,752 closed programs, **6** lack a weak-head verdict and **11** lack a full beta-normalization verdict. All six also lack a full verdict. [The 11 remaining programs](results/open44.csv) · [Original joint frontier](results/frontier44.csv) · [Reproduction](reports/40-survey44.md#replaying-the-evidence)
 
-[Three layers of composition](reports/42-three-layers.md) and [passing a boxed predecessor](reports/43-passing.md) resolve two of the 14 programs left after proof exchange with David Beteta's Limb. Run `python3 advance44.py --discover` to search the original frontier again and replay the new certificates.
+[Three layers of composition](reports/42-three-layers.md), [passing a boxed predecessor](reports/43-passing.md) and [a restart argument](reports/45-restart.md) resolve three of the 14 programs left after proof exchange with David Beteta's Limb. Run `python3 advance44.py --discover` to search the original frontier again and replay the new certificates.
 
-One [open full-normalization question](reports/44-suffix-orbit.md) hides an arbitrary suffix for 2, 7, 37, then 161,914 transitions as the number of layers increases. Five layers pass three million without a return.
+The [five-layer program](reports/44-suffix-orbit.md) reaches a lambda in 27 weak-head steps. [A new induction](reports/45-restart.md) proves that it has no full normal form without deciding how long the fifth layer lasts.
 
 Another open program takes 16 steps to expose a lambda. After 1,002,616 head contractions it has [129,098 leading lambdas and 15 arguments](reports/41-head-projection.md). The new methods include [a one-unit change in a divergence invariant](reports/39-delay-rates.md) and [halting by closure under exponentiation](reports/38-numeral-orbits.md). Run `python3 finish44.py` to check the 16 proofs answering gaps in the pinned Limb census.
 
