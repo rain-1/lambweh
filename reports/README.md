@@ -66,3 +66,4 @@ Notes 1–9 count weak-head call-by-name beta steps. Notes 10–16 study full be
 54. [A stack that triples the price of an answer](54-forced-size.md) — A multiplicity invariant and a separate count of rigid variables bound the size of any finite answers to the three open questions.
 55. [Eighty-one copies of fourteen arguments](55-sibling-obligations.md) — Two checks on suspended terms reduce separate lists of three and fifteen arguments to one question apiece.
 56. [A loop that never needs its old stack](56-turn-period.md) — Keep just the common tree pattern across a proposed period. Two symbolic returns prove divergence, one spanning 32,297,348 transitions.
+57. [A sibling that makes a 39,552-bit number of copies](57-rigid-copies.md) — If the final 44-bit program normalizes, normal order takes at least 2^1,066,757,232,088 contractions. One suspended argument suffices for the verdict.
