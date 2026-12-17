@@ -1,0 +1,305 @@
+{
+  "operators": [
+    {
+      "k": 0,
+      "states": 19,
+      "tests": [
+        "[[F[[[XQ[X]]]]BBF[[[XQ[X]F[[[XQ[X]]]]BBF[[[XQ[X]]]]BBF[[[XQ[X]F[[[XQ[X]F[[[XQ[X]]]]BBF[[[XQ[X]F[[[XQ[X]]]]BB]]]BB]]]BBB]]]BB]]]BB]BB]B",
+        "XQ[X]B",
+        "[F[[[XQ[X]]]]BBF[[[XQ[X]F[[[XQ[X]]]]BBF[[[XQ[X]]]]BBF[[[X]]]BB]]]BB]BB",
+        "X[XQ[X]F[[[XQ[X]]]]BBF[[[XQ[X]F[[[XQ[X]]]]BBF[[[X]]]BB]]]BB]B",
+        "X[XQ[X[XQ[X]B]]B]B",
+        "XQ[[F[[[XQ[X]]]]BBF[[[XQ[X]F[[[XQ[X]]]]BBF[[[XQ[X]]]]BBF[[[XQ[XQ[X[XQ[XQ[X[XQ[X]B]]B]B]]B]B]]]BB]]]BB]BB]BB",
+        "XQ[[F[[[XQ[X]]]]BBF[[[XQ[X]F[[[XQ[X]]]]BBF[[[XQ[X]]]]BBF[[[XQ[XQ[[F[[[XQ[X]]]]BBF[[[XQ[X]F[[[XQ[X]]]]BBF[[[XQ[X]]]]BBF[[[XQ[X]F[[[XQ[X]F[[[XQ[X]]]]BBF[[[XQ[X]F[[[XQ[X]]]]BB]]]BB]]]BBB]]]BB]]]BB]BB]B]F[[[XQ[XQ[[F[[[XQ[X]]]]BBF[[[XQ[X]F[[[XQ[X]]]]BBF[[[XQ[X]]]]BBF[[[XQ[X]F[[[XQ[X]F[[[XQ[X]]]]BBF[[[XQ[X]F[[[XQ[X]]]]BB]]]BB]]]BBB]]]BB]]]BB]BB]B]]]]BBF[[[XQ[XQ[[F[[[XQ[X]]]]BBF[[[XQ[X]F[[[XQ[X]]]]BBF[[[XQ[X]]]]BBF[[[XQ[X]F[[[XQ[X]F[[[XQ[X]]]]BBF[[[XQ[X]F[[[XQ[X]]]]BB]]]BB]]]BBB]]]BB]]]BB]BB]B]F[[[XQ[XQ[[F[[[XQ[X]]]]BBF[[[XQ[X]F[[[XQ[X]]]]BBF[[[XQ[X]]]]BBF[[[XQ[X]F[[[XQ[X]F[[[XQ[X]]]]BBF[[[XQ[X]F[[[XQ[X]]]]BB]]]BB]]]BBB]]]BB]]]BB]BB]B]]]]BBF[[[X]]]BB]]]BB]]]BB]]]BB]BB]BB",
+        "XQ[[F[[[XQ[X]]]]BBF[[[XQ[X]F[[[XQ[X]]]]BBF[[[XQ[X]]]]BBF[[[XQ[X[XQ[X]B]]B]]]BB]]]BB]BB]BB",
+        "XQ[[F[[[XQ[X]]]]BBF[[[XQ[X]F[[[XQ[X]]]]BBF[[[XQ[X]]]]BBF[[[X]]]BB]]]BB]BB]BB"
+      ]
+    },
+    {
+      "k": 1,
+      "states": 22,
+      "tests": [
+        "D",
+        "D2"
+      ]
+    },
+    {
+      "k": 2,
+      "states": 26,
+      "tests": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "k": 3,
+      "states": 29,
+      "tests": [
+        "C"
+      ]
+    },
+    {
+      "k": 4,
+      "states": 31,
+      "tests": []
+    }
+  ],
+  "selectors": [
+    [
+      "diverges",
+      "normalizes",
+      "normalizes"
+    ],
+    [
+      "normalizes",
+      "diverges",
+      "normalizes"
+    ],
+    [
+      "normalizes",
+      "normalizes",
+      "diverges"
+    ]
+  ],
+  "W_states": 23,
+  "delta": {
+    "states": 95373,
+    "tests": 45,
+    "sha256": "a52f1575eded20cbdebc07542cf5ba2efbf5787b18f38f70f1189bfc48d69a52",
+    "reduction": {
+      "replay": 7579,
+      "subset": [
+        22,
+        23,
+        26,
+        27,
+        30,
+        31,
+        32,
+        33,
+        42,
+        43,
+        46,
+        47,
+        50,
+        51,
+        52,
+        53
+      ],
+      "cuts": [
+        [
+          22,
+          30
+        ],
+        [
+          23,
+          31
+        ],
+        [
+          42,
+          50
+        ],
+        [
+          43,
+          51
+        ]
+      ],
+      "keep": [
+        22,
+        23,
+        26,
+        27,
+        32,
+        33,
+        42,
+        43,
+        46,
+        47,
+        52,
+        53
+      ]
+    },
+    "proofs": [
+      [
+        38,
+        29
+      ],
+      [
+        97495,
+        97479
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        39,
+        30
+      ],
+      [
+        97495,
+        97479
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        669983,
+        506090
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        41,
+        33
+      ],
+      [
+        98537,
+        98521
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        46838,
+        27946
+      ],
+      [
+        1058,
+        388
+      ],
+      [
+        254,
+        186
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        252,
+        253
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        641745,
+        473549
+      ],
+      [
+        175203,
+        173958
+      ],
+      [
+        5425,
+        16401
+      ],
+      [
+        351,
+        351
+      ],
+      [
+        94,
+        94
+      ],
+      [
+        43,
+        48
+      ],
+      [
+        759,
+        978
+      ],
+      [
+        26,
+        35
+      ],
+      [
+        3512,
+        3720
+      ],
+      [
+        467,
+        476
+      ],
+      [
+        375,
+        375
+      ],
+      [
+        421,
+        636
+      ]
+    ]
+  }
+}

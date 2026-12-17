@@ -80,3 +80,5 @@ Notes 1–9 count weak-head call-by-name beta steps. Notes 10–16 study full be
 68. [An arbitrary suffix disappears, then a single letter stops it](68-reset.md) — Universal normalization proofs for infinite families. One trailing A reduces all deeper cases to the same open question.
 69. [An 892-digit exponent from cutting only the middle copy](69-middle.md) — A 333-state proof gives conditional bounds above 2^(10^891) for the cost and 2^2961 for the height of the last 44-bit case.
 70. [A normal argument that makes the shortcut diverge](70-counterexample.md) — Two normal functions preserve endomorphisms but fail on closed, ordered normal arguments. A second pair of probes exposes literal Ω.
+71. [Finding the exact calls behind a normalization proof](71-tests.md) — Four trailing B's are necessary and sufficient for preservation. A closed ordered input isolates each length in an infinite family of linear tests.
+72. [Six pairs inside the last 44-bit program](72-six-pairs.md) — A necessary subproblem is equivalent to 90 calls. An independent replay and four weakenings reduce them to twelve.
