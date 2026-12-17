@@ -11,6 +11,7 @@ import passing
 import restart
 import survey
 import three_layers
+import unary_pump
 from compare43 import ROOT
 
 MODES = ("head", "full")
@@ -41,7 +42,7 @@ def discover(rows):
                 t = blc.parse("00" + goal)[0] if mode == "full" else blc.parse(goal)
                 proof = three_layers.search(t) or passing.search(t)
                 if not proof:
-                    proof = exponent_stack.search(t)
+                    proof = exponent_stack.search(t) or unary_pump.search(t)
                 if not proof and mode == "full":
                     proof = restart.search(t)
                 if proof:

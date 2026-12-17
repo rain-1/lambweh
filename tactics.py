@@ -44,6 +44,7 @@ import shared
 import stack_grade
 import three_layers
 import tower_halt
+import unary_pump
 import weight
 from blc import parse
 from digits import Window
@@ -260,6 +261,7 @@ def deep_stack(t):
 
 def frontier(mode, t):
     yield attempt(2, exponent_stack.search, t)
+    yield attempt(2, unary_pump.search, t)
     full = mode == "full"
     if full:
         yield attempt(2, restart.search, t)

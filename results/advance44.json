@@ -1,4 +1,66 @@
 {
+  "01000101101010000001011000011100111000110110": {
+    "full": {
+      "goal": "01000101101010000001011000011100111000110110",
+      "proof": {
+        "block": "PKPPKKKKKKKK",
+        "cut": 1,
+        "facts": [
+          [
+            [
+              "?"
+            ],
+            "i"
+          ],
+          [
+            [
+              "?",
+              "PKKKKKKKK?"
+            ],
+            "KKKKKKi"
+          ]
+        ],
+        "laws": [
+          2,
+          1
+        ],
+        "period": 3506,
+        "prefix": 4624,
+        "rule": "unary_pump",
+        "seed": "PKPPKKKKKKKKKKKKKKKi"
+      }
+    },
+    "head": {
+      "goal": "01000101101010000001011000011100111000110110",
+      "proof": {
+        "block": "PKPPKKKKKKKK",
+        "cut": 1,
+        "facts": [
+          [
+            [
+              "?"
+            ],
+            "i"
+          ],
+          [
+            [
+              "?",
+              "PKKKKKKKK?"
+            ],
+            "KKKKKKi"
+          ]
+        ],
+        "laws": [
+          2,
+          1
+        ],
+        "period": 3506,
+        "prefix": 4624,
+        "rule": "unary_pump",
+        "seed": "PKPPKKKKKKKKKKKKKKKi"
+      }
+    }
+  },
   "01000101101010000110000110000001111100111010": {
     "head": {
       "goal": "01000101101010000110000110000001111100111010",

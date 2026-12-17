@@ -35,6 +35,7 @@ import restart
 import stack_grade
 import tactics
 import tower_halt
+import unary_pump
 from blc import encode, parse
 
 HEAD_YES = {"lambda", "head_cost"}
@@ -51,6 +52,7 @@ FULL_NO = {
 }
 INDUCTIVE = {"inner", "internal", "symbolic", "peel"}
 CLOSED_NO = {
+    "unary_pump",
     "delay_rates",
     "arrows",
     "development",
@@ -152,6 +154,8 @@ def check(mode, b, p):
         valid = stack_grade.search(t, full) == p
     elif r == "exponent_stack":
         valid = exponent_stack.search(t) == p
+    elif r == "unary_pump":
+        valid = unary_pump.validate(t, p)
     elif r == "restart":
         valid = restart.search(t) == p
     elif r == "nonerasing":
