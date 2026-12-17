@@ -62,3 +62,6 @@ Notes 1–9 count weak-head call-by-name beta steps. Notes 10–16 study full be
 50. [Every closed 44-bit program has a weak-head verdict](50-complete-head44.md) — An isolated 35,698-step period finishes the census. Five full-normalization questions remain.
 51. [An infinite branch held in place by a variable](51-rigid-branch.md) — Two constant functions cancel at every layer, forcing an infinite descent in normal-form size.
 52. [Four tree rules for two open programs](52-turn-trees.md) — A full-normalization question becomes an exact boundedness question for the number of leaves.
+53. [Eight marks around a cut loop](53-box-cycle.md) — Replacing deep boxes by variables reveals an 18-edge cycle. A nonerasing mark count certifies full divergence.
+54. [A stack that triples the price of an answer](54-forced-size.md) — A multiplicity invariant and a separate count of rigid variables bound the size of any finite answers to the three open questions.
+55. [Eighty-one copies of fourteen arguments](55-sibling-obligations.md) — Two checks on suspended terms reduce separate lists of three and fifteen arguments to one question apiece.

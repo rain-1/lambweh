@@ -69,7 +69,7 @@ class ThreeLayers(unittest.TestCase):
         self.assertEqual(advance44.discover(rows), packet)
         text, counts = advance44.replay(rows, packet)
         self.assertEqual(text, advance44.OPEN.read_text())
-        self.assertEqual(counts, dict(head=0, full=4))
+        self.assertEqual(counts, dict(head=0, full=3))
         packet[BITS]["head"]["proof"]["bound"][1] += 1
         with self.assertRaises(ValueError):
             advance44.replay(rows, packet)

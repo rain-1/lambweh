@@ -33,6 +33,7 @@ import normal_size
 import resolve
 import restart
 import rigid_branch
+import box_cycle
 import stack_grade
 import tactics
 import tower_halt
@@ -42,6 +43,7 @@ from blc import encode, parse
 HEAD_YES = {"lambda", "head_cost"}
 FULL_YES = {"eager_nf", "iteration", "neutral", "trees", "stack", "closures", "powers"}
 FULL_NO = {
+    "box_cycle",
     "rigid_branch",
     "restart",
     "proper_return",
@@ -160,6 +162,8 @@ def check(mode, b, p):
         valid = unary_pump.validate(t, p)
     elif r == "rigid_branch":
         valid = rigid_branch.search(t) == p
+    elif r == "box_cycle":
+        valid = box_cycle.validate(t, p)
     elif r == "restart":
         valid = restart.search(t) == p
     elif r == "nonerasing":
