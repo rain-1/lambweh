@@ -9,11 +9,19 @@ class Trees:
     def __init__(self):
         self.ids = {}
         self.nodes = []
+        self.scope = []
 
     def intern(self, node):
         if node not in self.ids:
             if len(self.nodes) >= 100000:
                 raise OverflowError
+            if type(node) == int:
+                depth = node + 1
+            elif len(node) == 1:
+                depth = max(0, self.scope[node[0]] - 1)
+            else:
+                depth = max(self.scope[node[0]], self.scope[node[1]])
+            self.scope.append(depth)
             self.ids[node] = len(self.nodes)
             self.nodes.append(node)
         return self.ids[node]
@@ -27,6 +35,9 @@ class Trees:
         # All head arguments are closed.
         @cache
         def walk(i, d):
+            # All indices are bound locally. Skip even enormous closed operands.
+            if self.scope[i] <= d:
+                return i
             t = self.nodes[i]
             if type(t) == int:
                 if t == d:

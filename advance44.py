@@ -5,7 +5,9 @@ import csv
 import io
 import json
 
+import algebra
 import blc
+import deep_pump
 import exponent_stack
 import erase_cycle
 import forcing_chain
@@ -19,6 +21,20 @@ from compare43 import ROOT
 MODES = ("head", "full")
 PACKET = ROOT / "advance44.json"
 OPEN = ROOT / "open44.csv"
+# Counts before the additional proofs, independently reproduced by replay44.sh.
+BASE = {"head": (1571466838, 1864906), "full": (1567074166, 6257573)}
+
+
+def totals(proofs, counts):
+    for mode, (yes, no) in BASE.items():
+        for entries in proofs.values():
+            if mode in entries:
+                answer = survey.verdict(entries[mode]["proof"])
+                yes += answer == "halt"
+                no += answer == "diverge"
+        if yes + no + counts[mode] != blc.count("bits", 44):
+            raise ValueError("census count")
+        print(mode, dict(halt=yes, diverge=no, unknown=counts[mode]))
 
 
 def inventory():
@@ -47,6 +63,8 @@ def discover(rows):
                     proof = exponent_stack.search(t) or unary_pump.search(t) or erase_cycle.search(t)
                 if not proof and mode == "full":
                     proof = restart.search(t)
+                if not proof and not algebra.free(t):
+                    proof = deep_pump.extended(goal)
                 if proof:
                     proofs.setdefault(b, {})[mode] = dict(goal=goal, proof=proof)
                     break
@@ -76,6 +94,8 @@ def replay(rows, proofs):
                 ):
                     raise ValueError("invalid additional proof")
                 verdict = survey.check(mode, goal, entry["proof"])
+                if entry["proof"]["rule"] == "deep_pump":
+                    deep_pump.isolated(goal, entry["proof"])
                 if verdict == "halt" and survey.goals(b, mode) != [goal]:
                     raise ValueError("unproved sibling goals")
                 if verdict not in ("halt", "diverge"):
@@ -111,6 +131,7 @@ def main():
     elif OPEN.read_text() != text:
         raise ValueError("remaining frontier mismatch")
     print("additional inputs", len(proofs), "open", counts, "union", text.count("\n") - 1)
+    totals(proofs, counts)
 
 
 if __name__ == "__main__":

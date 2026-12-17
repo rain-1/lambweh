@@ -1,4 +1,4 @@
-"""Look for long prefix repetitions using shared syntax. See note 9."""
+"""Look for long prefix repetitions using shared syntax. See notes 9 and 50."""
 
 from blc import parse
 from dag import Trees
@@ -66,4 +66,33 @@ def replay(bits, erase=False, limit=30000):
 
 
 def prove(bits):
-    return replay(bits, False, 5000) or replay(bits, True, 1000)
+    return replay(bits, False, 5000) or replay(bits, True, 1000) or extended(bits)
+
+
+def extended(bits):
+    return replay(bits, False, 150000)
+
+
+def isolated(bits, proof):
+    """Check a pure pump again without keeping the stack below its entry pair."""
+    if proof["erase"] or not (0 <= proof["start"] < proof["steps"]):
+        raise ValueError("expected a nonempty pure period")
+    trees = Trees()
+    nodes = trees.nodes
+    t = trees.build(parse(bits))
+    stack = []
+    for step in range(proof["steps"] + 1):
+        while len(nodes[t]) == 2:
+            t, x = nodes[t]
+            stack.append(x)
+        if not stack:
+            raise ValueError("period needs more arguments")
+        if step == proof["start"]:
+            pair = t, stack[-1]
+            height = len(stack)
+            stack = stack[-1:]
+        if step == proof["steps"]:
+            if pair != (t, stack[-1]) or len(stack) != proof["growth"] + 1:
+                raise ValueError("period did not reproduce its entry")
+            return height, len(stack) - 1
+        t = trees.substitute(nodes[t][0], stack.pop())

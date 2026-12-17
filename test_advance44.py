@@ -69,7 +69,7 @@ class ThreeLayers(unittest.TestCase):
         self.assertEqual(advance44.discover(rows), packet)
         text, counts = advance44.replay(rows, packet)
         self.assertEqual(text, advance44.OPEN.read_text())
-        self.assertEqual(counts, dict(head=1, full=6))
+        self.assertEqual(counts, dict(head=0, full=5))
         packet[BITS]["head"]["proof"]["bound"][1] += 1
         with self.assertRaises(ValueError):
             advance44.replay(rows, packet)
@@ -130,3 +130,18 @@ class Passing(unittest.TestCase):
 
         with self.assertRaises(Done):
             act(act(f, f), f)
+
+
+class IsolatedPeriod(unittest.TestCase):
+    def test_last_weak_head(self):
+        import deep_pump
+
+        b = "01000101101010000110011000000001111100110110"
+        p = deep_pump.prove(b)
+        self.assertEqual((p["start"], p["steps"]), (79458, 115156))
+        self.assertEqual(deep_pump.isolated(b, p), (4338, 2087))
+        self.assertIsNone(deep_pump.replay(b, False, p["steps"] - 1))
+        with self.assertRaises(ValueError):
+            deep_pump.isolated(b, dict(p, steps=p["steps"] - 1))
+        with self.assertRaises(ValueError):
+            deep_pump.isolated(b, dict(p, growth=0))

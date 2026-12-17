@@ -59,3 +59,4 @@ Notes 1–9 count weak-head call-by-name beta steps. Notes 10–16 study full be
 47. [A growing word and a missing equation](47-unary-pump.md) — Infer a second reduction from a blocked call, then prove both reductions survive a twelve-letter insertion.
 48. [Follow the first argument all the way back](48-forcing-chain.md) — A delayed operand is forced by a chain of continuations. Both groupings of self-application diverge.
 49. [A loop in front of another loop](49-erase-cycle.md) — Two independent probes distinguish a demanded cycle from an eager computation that could be erased.
+50. [Every closed 44-bit program has a weak-head verdict](50-complete-head44.md) — An isolated 35,698-step period finishes the census. Five full-normalization questions remain.
