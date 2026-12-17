@@ -67,3 +67,5 @@ Notes 1–9 count weak-head call-by-name beta steps. Notes 10–16 study full be
 55. [Eighty-one copies of fourteen arguments](55-sibling-obligations.md) — Two checks on suspended terms reduce separate lists of three and fifteen arguments to one question apiece.
 56. [A loop that never needs its old stack](56-turn-period.md) — Keep just the common tree pattern across a proposed period. Two symbolic returns prove divergence, one spanning 32,297,348 transitions.
 57. [A sibling that makes a 39,552-bit number of copies](57-rigid-copies.md) — If the final 44-bit program normalizes, normal order takes at least 2^1,066,757,232,088 contractions. One suspended argument suffices for the verdict.
+58. [A copying proof inside a copying proof](58-nested-copies.md) — The fifth argument suffices. Any full normal form of the last 44-bit holdout would have a path too long for 64-bit node indices even with perfect subtree sharing.
+59. [Cutting the last 44-bit case into independent questions](59-rigid-split.md) — A splitter recovers five independent open terms. Divergence of the saved 124-constructor term would settle the case.

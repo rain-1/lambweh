@@ -85,15 +85,18 @@ def graph(code, limit):
 
 
 @cache
-def multiplier(code, limit=500000):
+def statistics(code, limit=500000):
     # Push multiplicities from parents to children. Release a large integer
     # as soon as all its outgoing edges have been counted.
     root, order = graph(code, limit)
-    heights = {}
-    for u, (_, children) in order.items():
+    heights, to_y = {}, {}
+    for u, (head, children) in order.items():
         heights[u] = 1 + max((heights[v] for v in children), default=0)
-    depth = heights[root]
-    del heights
+        # The longest head path ending at Y, inclusive. Zero means absent.
+        below = max((to_y[v] for v in children), default=0)
+        to_y[u] = 1 + below if below or head == Y else 0
+    depth, y_depth = heights[root], to_y[root]
+    del heights, to_y
     weight = {root: 1}
     counts = [0] * 4
     for u in reversed(order):
@@ -102,7 +105,11 @@ def multiplier(code, limit=500000):
         counts[head] += copies
         for v in children:
             weight[v] = weight.get(v, 0) + copies
-    return counts[X], counts[K], counts[Y], len(order), depth
+    return counts[X], counts[K], counts[Y], len(order), depth, y_depth
+
+
+def multiplier(code, limit=500000):
+    return statistics(code, limit)[:5]
 
 
 def inspect(t, heads):
