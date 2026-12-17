@@ -1,6 +1,6 @@
 # Lambweh
 
-**[Complete weak-head census at exactly 44 bits](reports/50-complete-head44.md)** · Of 1,573,331,752 closed programs, **1,571,466,839 halt** and **1,864,913 diverge** at weak head. [Four full beta-normalization questions remain](results/open44.csv). [Original joint frontier](results/frontier44.csv) · [Reproduction](reports/40-survey44.md#replaying-the-evidence)
+**[Complete weak-head census at exactly 44 bits](reports/50-complete-head44.md)** · Of 1,573,331,752 closed programs, **1,571,466,839 halt** and **1,864,913 diverge** at weak head. [Four full beta-normalization questions remain](results/open44.csv). Two reduce to [a question about counting leaves](reports/52-turn-trees.md). [Original joint frontier](results/frontier44.csv) · [Reproduction](reports/40-survey44.md#replaying-the-evidence)
 
 [Composition](reports/42-three-layers.md), [passing a predecessor](reports/43-passing.md), [a restart argument](reports/45-restart.md), [an exponential stack](reports/46-exponent-stack.md), [a growing word](reports/47-unary-pump.md), [a continuation chain](reports/48-forcing-chain.md), [a forced cycle](reports/49-erase-cycle.md), [a long period](reports/50-complete-head44.md) and [an infinite branch](reports/51-rigid-branch.md) resolve ten of the 14 programs left after proof exchange with David Beteta's Limb. Run `python3 advance44.py --discover` to search the original frontier again and replay the new certificates.
 
