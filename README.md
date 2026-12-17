@@ -1,8 +1,8 @@
 # Lambweh
 
-**[Exactly 44 bits](reports/40-survey44.md)** · Of 1,573,331,752 closed programs, **2** lack a weak-head verdict and **7** lack a full beta-normalization verdict. Both also lack a full verdict. [The 7 remaining programs](results/open44.csv) · [Original joint frontier](results/frontier44.csv) · [Reproduction](reports/40-survey44.md#replaying-the-evidence)
+**[Exactly 44 bits](reports/40-survey44.md)** · Of 1,573,331,752 closed programs, **1** lacks a weak-head verdict and **6** lack a full beta-normalization verdict. [The 6 remaining programs](results/open44.csv) · [Original joint frontier](results/frontier44.csv) · [Reproduction](reports/40-survey44.md#replaying-the-evidence)
 
-[Composition](reports/42-three-layers.md), [passing a predecessor](reports/43-passing.md), [a restart argument](reports/45-restart.md), [an exponential stack](reports/46-exponent-stack.md), [a growing word](reports/47-unary-pump.md) and [a continuation chain](reports/48-forcing-chain.md) resolve seven of the 14 programs left after proof exchange with David Beteta's Limb. Run `python3 advance44.py --discover` to search the original frontier again and replay the new certificates.
+[Composition](reports/42-three-layers.md), [passing a predecessor](reports/43-passing.md), [a restart argument](reports/45-restart.md), [an exponential stack](reports/46-exponent-stack.md), [a growing word](reports/47-unary-pump.md), [a continuation chain](reports/48-forcing-chain.md) and [a forced cycle](reports/49-erase-cycle.md) resolve eight of the 14 programs left after proof exchange with David Beteta's Limb. Run `python3 advance44.py --discover` to search the original frontier again and replay the new certificates.
 
 The [five-layer program](reports/44-suffix-orbit.md) reaches a lambda in 27 weak-head steps. [A new induction](reports/45-restart.md) proves that it has no full normal form without deciding how long the fifth layer lasts.
 

@@ -7,6 +7,7 @@ import json
 
 import blc
 import exponent_stack
+import erase_cycle
 import forcing_chain
 import passing
 import restart
@@ -43,7 +44,7 @@ def discover(rows):
                 t = blc.parse("00" + goal)[0] if mode == "full" else blc.parse(goal)
                 proof = three_layers.search(t) or passing.search(t) or forcing_chain.search(t)
                 if not proof:
-                    proof = exponent_stack.search(t) or unary_pump.search(t)
+                    proof = exponent_stack.search(t) or unary_pump.search(t) or erase_cycle.search(t)
                 if not proof and mode == "full":
                     proof = restart.search(t)
                 if proof:
