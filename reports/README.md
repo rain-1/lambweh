@@ -46,6 +46,8 @@ Notes 1–9 count weak-head call-by-name beta steps. Notes 10–16 study full be
 
 ### Exactly 44 bits
 
+[What lives inside 44 bits?](inside-44.md) follows the final holdout from its first contraction to the ternary clock, the eight-copy experiment and the six remaining pairs in one subproblem.
+
 38. [Exponentiation without building the exponent](38-numeral-orbits.md) — Infer a missing entry in a two-class application table and separate the two verdicts on one program.
 39. [The missing unit in a divergence proof](39-delay-rates.md) — One extra unit of slack closes a self-application inequality for a family of weak-head divergers.
 39b. [How much of a divergence proof survives at weak head?](39b-head-invariants.md) — Strict arrow tables, numerical grades, complete developments and a projected recurrence.
