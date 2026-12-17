@@ -56,6 +56,10 @@ struct Machine {
         return nodes.size() - 1;
     }
 
+    // A nonempty observation vector protects the initial portion of the
+    // arena during a symbolic trace. Record only inspected constructors.
+    std::vector<char> inspected;
+
     // F x = x (x (H x)), H x y = x (B y), B y z w = y (z w).
     // Stack order is last source argument first. For a rigidity test stop
     // immediately if crossing an unapplied lambda would be necessary.
@@ -74,6 +78,7 @@ struct Machine {
                 if (probe) return false;
                 throw Limit{};
             }
+            if (x < inspected.size()) inspected[x] = 1;
             if (x == F) {
                 if (probe && stack.empty()) return false;
                 x = get();
@@ -111,26 +116,29 @@ struct Machine {
     // At a branch boundary the next argument is the only live root.
     void collect(Id& root) {
         if (!table.empty()) throw Limit{};
-        std::vector<Node> live(2);
-        std::vector<char> flags{0, 1};
+        Id base = std::max<std::size_t>(2, inspected.size());
+        std::vector<Node> live;
+        std::vector<char> flags;
         auto copy = [&](Id a) -> Id {
-            if (a <= F || a >= B) return a;
+            if (a < base || a >= B) return a;
             auto& old = nodes[a];
             if (old.v != moved) {
                 live.push_back(old);
                 flags.push_back(active[a]);
-                old = {Id(live.size() - 1), moved};
+                old = {Id(base + live.size() - 1), moved};
             }
             return old.u;
         };
         root = copy(root);
-        for (Id i = 2; i < live.size(); ++i) {
+        for (Id i = 0; i < live.size(); ++i) {
             auto [u, v] = live[i];
             Id a = copy(u), b = copy(v);
             live[i] = {a, b};
         }
-        nodes.swap(live);
-        active.swap(flags);
+        nodes.resize(base);
+        active.resize(base);
+        nodes.insert(nodes.end(), live.begin(), live.end());
+        active.insert(active.end(), flags.begin(), flags.end());
     }
 };
 
