@@ -12,13 +12,15 @@ struct Words {
     // Zero is also the empty list. No empty word is used as an operand.
     // In uniform mode K is any normalizing term, Y any endomorphism
     // of normalizing terms. Neither may be discarded by the linear rule.
-    static constexpr Id f = 1, x = 2, opaque = 3, endo = 4, context = UINT32_MAX;
-    vector<Node> cells{{}, {}, {}, {}, {}};
-    vector<Id> table, cut{0, 0, 0, 0, 0};  // pointer to X suffix, or context tag
-    vector<char> active{0, 1, 0, 1, 1}, status{0, 0, 0, 0, 0};
+    static constexpr Id f = 1, x = 2, opaque = 3, endo = 4, probe = 5, context = UINT32_MAX;
+    vector<Node> cells{{}, {}, {}, {}, {}, {}};
+    vector<Id> table, cut{0, 0, 0, 0, 0, 0};  // pointer to X suffix, or context tag
+    vector<char> active{0, 1, 0, 1, 1, 1}, status{0, 0, 0, 0, 0, 0};
     vector<Id> emitted;
     Id mask, rigid, fun, blue, arbitrary, safe;
     bool uniform;
+    bool testing = false;
+    Goals demands;
     std::uint64_t fuel = 5000000000ull;
 
     explicit Words(unsigned power, bool general = false)
@@ -85,7 +87,7 @@ struct Words {
             // B power does so, as does [U X] B^k provided U normalizes.
             auto [head, tail] = cells[b];
             if (head == endo) return cons(x, tail, depth + 1);
-            if (head > endo) {
+            if (head > probe) {
                 Id u = cells[head].u;
                 if (!u || (cut[u] && !cells[cut[u]].v)) {
                     require_word(prefix(u, cut[u], depth));
@@ -93,7 +95,7 @@ struct Words {
                 }
             }
         }
-        if (a > endo && cells[b].u > endo) {
+        if (a > probe && cells[b].u > probe) {
             auto [u, k] = cells[a];
             auto [v, l] = cells[cells[b].u];
             if (k > UINT32_MAX - l) throw Limit{};
@@ -129,7 +131,15 @@ struct Words {
             require_word(y);
             return rigid;
         }
+        if (a == probe) {
+            // The complete call is a condition. Its result may be any
+            // normalizing term. Never use the value of a previous call
+            // in a reported test (checked by spell below).
+            if (y != rigid) demands.insert(y);
+            return arbitrary;
+        }
         if (a == opaque) {
+            if (testing && y != rigid) throw Limit{};
             // A normalizing operator can take an inert operand. Prove
             // inertness by consuming arbitrary normalizing arguments until
             // a rigid head remains. Keep every emitted requirement.
@@ -177,7 +187,8 @@ struct Words {
             }
             Id a = emitted.back();
             emitted.pop_back();
-            if (!active[a] || a == arbitrary || a == safe || status[a] == 2) continue;
+            if (!active[a] || a == arbitrary || a == safe || status[a] == 2 ||
+                (cells[a].u == probe && !cells[a].v)) continue;
             if (!budget || status[a] == 1) {
                 for (Node frame : stack) status[frame.v] = 0;
                 return false;
@@ -189,6 +200,30 @@ struct Words {
             expand(a, true);
         }
         return true;
+    }
+
+    // Export actual words, independent of arena numbering. An opaque
+    // result anywhere in an operand invalidates the whole certificate.
+    void spell(Id w, std::string& out, Id depth = 0) {
+        for (; w; w = cells[w].v) {
+            charge(depth);
+            if (out.size() > 1000000) throw Limit{};
+            Id a = cells[w].u;
+            if (a == f) out += 'F';
+            else if (a == x) out += 'X';
+            else if (a == probe) out += 'Q';
+            else if (a <= probe) throw Limit{};
+            else {
+                auto [u, k] = cells[a];
+                if (u) {
+                    out += '[';
+                    spell(u, out, depth + 1);
+                    out += ']';
+                }
+                if (k > 1000000) throw Limit{};
+                out.append(k, 'B');
+            }
+        }
     }
 };
 
@@ -349,9 +384,112 @@ bool discover(Words& w, const Graph& g) {
     return false;
 }
 
+bool extract_tests() {
+    Words w(24, true);
+    w.testing = true;
+    Graph g(w);
+    g.values[3] = w.cons(Words::probe, 0);
+    g.read(w);
+    // Graph::read evaluates all definitions. An unreachable definition
+    // could add a spurious test. Input K is reserved for opaque results.
+    auto used = g.reachable(g.root());
+    if (used[2] || !used[3]) return false;
+    for (Id i = 4; i <= g.root(); ++i) if (!used[i]) return false;
+    for (Id a : g.goals(g.root())) if (!w.prove(a, 700000)) return false;
+    std::string out;
+    for (Id a : w.demands) {
+        w.spell(a, out);
+        out += '\n';
+    }
+    std::cout << w.finished << '\n' << out;
+    return true;
+}
+
+// A conjunction of normalization goals. Every descendant obtained by
+// expansion is a necessary condition. Use a bounded breadth-first sample
+// of them as hypotheses for a finite proof of the other goals.
+struct Batch {
+    Words w{26, true};
+    vector<Goals> rows;
+
+    explicit Batch(Id count) {
+        if (!count || count > 1000) throw Limit{};
+        for (Id i = 0; i < count; ++i) {
+            Graph g(w);
+            g.read(w);
+            auto used = g.reachable(g.root());
+            if (used[K] || used[Y]) throw Limit{};
+            rows.push_back(g.goals(g.root()));
+        }
+    }
+
+    vector<Id> consequences(Id i, Id bound) {
+        Goals seen;
+        vector<Id> todo;
+        auto add = [&](Id u) {
+            if (w.active[u] && seen.insert(u).second) todo.push_back(u);
+        };
+        for (Id a : rows.at(i)) add(a);
+        for (Id j = 0; j < bound && j < todo.size(); ++j) {
+            w.expand(todo[j]);
+            for (Id u : w.emitted) add(u);
+        }
+        return todo;
+    }
+
+    bool prove_row(Id i, Id budget) {
+        for (Id a : rows[i]) if (!w.prove(a, budget)) return false;
+        return true;
+    }
+
+    Goals shrink() {
+        Goals keep;
+        for (Id i = 0; i < rows.size(); ++i) keep.insert(i);
+        for (Id bound : {300, 2000, 12000}) {
+            vector<vector<Id>> have(rows.size());
+            for (Id i : keep) have[i] = consequences(i, bound);
+            for (auto it = keep.begin(); it != keep.end();) {
+                for (Id j : keep) if (j != *it)
+                    for (Id a : have[j]) w.status[a] = 2;
+                bool ok = prove_row(*it, 3 * bound);
+                // None of these conditional proofs is unconditional.
+                std::fill(w.status.begin(), w.status.end(), 0);
+                if (ok) it = keep.erase(it);
+                else ++it;
+            }
+        }
+        return keep;
+    }
+
+    // Replay directly from the final subset in a new process. Neither
+    // the deletion order nor any search-time lemma is trusted.
+    bool replay(const Goals& keep) {
+        for (Id i : keep) {
+            if (i >= rows.size()) return false;
+            for (Id a : consequences(i, 12000)) w.status[a] = 2;
+        }
+        for (Id i = 0; i < rows.size(); ++i)
+            if (!prove_row(i, 150000)) return false;
+        std::cout << w.finished << '\n';
+        return true;
+    }
+};
+
 int main(int argc, char** argv) try {
     if (argc < 2) return 1;
     std::string mode(argv[1]);
+    if (mode == "demands") return extract_tests() ? 0 : 1;
+    if (argc >= 3 && (mode == "shrink" || mode == "replay")) {
+        Batch batch(std::stoul(argv[2]));
+        if (mode == "shrink") {
+            for (Id i : batch.shrink()) std::cout << i << ' ';
+            std::cout << '\n';
+            return 0;
+        }
+        Goals keep;
+        for (int i = 3; i < argc; ++i) keep.insert(std::stoul(argv[i]));
+        return batch.replay(keep) ? 0 : 1;
+    }
     if (mode == "head") return first_head() ? 0 : 1;
     if (mode == "siblings") return siblings() ? 0 : 1;
     bool large = mode == "uniform" || mode == "large";
