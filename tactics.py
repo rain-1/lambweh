@@ -42,6 +42,7 @@ import pair_stack
 import relay
 import resolve
 import restart
+import rigid_branch
 import shared
 import stack_grade
 import three_layers
@@ -268,6 +269,7 @@ def frontier(mode, t):
     yield attempt(2, unary_pump.search, t)
     full = mode == "full"
     if full:
+        yield attempt(2, rigid_branch.search, t)
         yield attempt(2, restart.search, t)
         yield attempt(2, find_nonerasing.search, t)
     for name in INDUCTIONS:

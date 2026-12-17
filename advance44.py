@@ -13,6 +13,7 @@ import erase_cycle
 import forcing_chain
 import passing
 import restart
+import rigid_branch
 import survey
 import three_layers
 import unary_pump
@@ -62,7 +63,7 @@ def discover(rows):
                 if not proof:
                     proof = exponent_stack.search(t) or unary_pump.search(t) or erase_cycle.search(t)
                 if not proof and mode == "full":
-                    proof = restart.search(t)
+                    proof = restart.search(t) or rigid_branch.search(t)
                 if not proof and not algebra.free(t):
                     proof = deep_pump.extended(goal)
                 if proof:
