@@ -10,7 +10,9 @@ The [five-layer program](reports/44-suffix-orbit.md) reaches a lambda in 27 weak
 
 The last open program takes 16 steps to expose a lambda. After 1,002,616 head contractions it has [129,098 leading lambdas and 15 arguments](reports/41-head-projection.md). Its [first fourteen arguments recur 81 times](reports/55-sibling-obligations.md). [Two nested copying proofs](reports/58-nested-copies.md) and [a split at rigid prefixes](reports/59-rigid-split.md) give nineteen questions. [An automatic comparison reduces these to three](reports/63-three-questions.md), including a [37-constructor subterm](results/core44.blc).
 
-Inside that subterm is a [187-bit test](results/fragile44.blc) where [all 47 single cuts normalize](reports/65-eight-copies.md). The intact test remains open. One cut gives a conditional lower bound for the original program of [more than **2^(3 × 10^174)** normal-order beta steps](reports/66-affine-counts.md) and [a path longer than **2^581** heads](reports/67-marked-height.md), even with subtree sharing.
+Inside that subterm is a [187-bit test](results/fragile44.blc) where [all 47 single cuts normalize](reports/65-eight-copies.md). The intact test remains open. [Cutting just the middle copy](reports/69-middle.md) shows that if the original program normalizes, it takes more than **2^(10^891)** ordinary normal-order beta steps and its answer has height above **2^2961** variable heads even with subtree sharing.
+
+[A short guide to the last 44-bit program](reports/inside-44.md) · [Proofs, saved terms, experiments and two further tests](reports/73-holdout44.md)
 
 Other methods include [a one-unit change in a divergence invariant](reports/39-delay-rates.md) and [halting by closure under exponentiation](reports/38-numeral-orbits.md). Run `python3 finish44.py` to check the 16 proofs answering gaps in the pinned Limb census.
 

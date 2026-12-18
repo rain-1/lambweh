@@ -1,6 +1,6 @@
 # Lambweh research notes
 
-Notes 1–9 count weak-head call-by-name beta steps. Notes 10–16 study full beta-normal forms. Notes 17–37 develop automatic methods and study both questions at 43 bits. Notes 38–41 cover the 44-bit search. Each note states the scope of its claims. A search timeout is always inconclusive.
+Notes 1–9 count weak-head call-by-name beta steps. Notes 10–16 study full beta-normal forms. Notes 17–37 develop automatic methods and study both questions at 43 bits. Notes 38–73 cover the 44-bit search. For the last holdout, start with the [short guide](inside-44.md) or the [proofs, data and experiments](73-holdout44.md). Each note states the scope of its claims. A search timeout is always inconclusive.
 
 At 45 and 46 bits, [proving an iteration without knowing its length](iterate-classes.md) gives 53 new normalization proofs from the archived frontiers.
 
@@ -87,3 +87,4 @@ At 45 and 46 bits, [proving an iteration without knowing its length](iterate-cla
 70. [A normal argument that makes the shortcut diverge](70-counterexample.md) — Two normal functions preserve endomorphisms but fail on closed, ordered normal arguments. A second pair of probes exposes literal Ω.
 71. [Finding the exact calls behind a normalization proof](71-tests.md) — Four trailing B's are necessary and sufficient for preservation. A closed ordered input isolates each length in an infinite family of linear tests.
 72. [Six pairs inside the last 44-bit program](72-six-pairs.md) — A necessary subproblem is equivalent to 90 calls. An independent replay and four weakenings reduce them to twelve.
+73. [The last 44-bit program, from the census to two small tests](73-holdout44.md) — A map of the proofs and experiments, a factor shared by ten rows and a single cut that exposes two explicit calls.

@@ -2,6 +2,8 @@
 
 *A short guide to the last open full-normalization question in the Lambweh 44-bit census, through [note 72](72-six-pairs.md).*
 
+[Note 73](73-holdout44.md) collects the proofs, saved terms, code and search logs, and derives two further tests from the experiments on goblin.
+
     01000110100001100110000111000000111100111010
 
 After 16 steps the evaluator has a function. It could stop there if we
