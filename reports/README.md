@@ -105,3 +105,6 @@ At 45 and 46 bits, [proving an iteration without knowing its length](iterate-cla
 88. [Three self-application tests share one calculation](88-tromp-eight.md) proves two application laws for S and transfers the three tests into eight instances of a common problem.
 89. [The entire outer computation disappears](89-tromp-absorb.md) proves an equivalence for arbitrary parameters, using a symbolic test for inert arguments.
 90. [Six fixed calls inside self-application](90-tromp-common.md) separates the remaining tests for Y Y and proves a seventh fixed call normalizes.
+91. [Two arguments suffice, and one does not](91-tromp-binary.md) proves a domain theorem for F X Q and gives a 38-bit separating function.
+92. [Twelve calls for the smallest test, three tests for the six](92-tromp-twelve.md) extracts exact calls on an unknown function and reduces the fixed part of the Y Y criterion.
+93. [The two inner normal forms and the shared call](93-tromp-specialize.md) proves two necessary subterms normalize and identifies repeated obligations on the actual input β.
