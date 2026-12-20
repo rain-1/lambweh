@@ -42,7 +42,7 @@ class Towers(unittest.TestCase):
                 self.assertEqual(len(rest), count)
                 self.assertEqual(sum(r["head"] == "unknown" for r in rest), heads)
                 for r in rest:
-                    self.assertEqual(db.lookup(r["input"])["full"], "unknown")
+                    self.assertEqual(r["full"], "unknown")
 
     def test_independent_halts(self):
         for row, work in [(4, 1179943), (8, 606431), (31, 1179948)]:

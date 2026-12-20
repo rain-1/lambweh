@@ -69,7 +69,15 @@ class Index:
         # Later proofs extend the archived frontiers without changing their digests.
         self.proofs = {}
         legacy = ("model_flow", "learn_flow")
-        for folder in (*legacy, "grammars", "branches", "fans", "stacks", "towers"):
+        for folder in (
+            *legacy,
+            "grammars",
+            "branches",
+            "fans",
+            "stacks",
+            "towers",
+            "arguments",
+        ):
             path = f"{folder}/proofs.json"
             for r in json.loads((ROOT / "results" / path).read_text()):
                 value = "diverge" if folder in legacy else r["verdict"]

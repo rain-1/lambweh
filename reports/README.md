@@ -134,3 +134,6 @@ At 45 and 46 bits, [proving an iteration without knowing its length](iterate-cla
 115. [An interval of calls that can never return](115-forwarding.md) traps an execution between exponential boundaries and proves five further divergences by tracking which arguments survive.
 116. [An arbitrarily large stack controlled by a finite buffer](116-buffer.md) counts spare slots and proves that a finite traversal always ends at capacity.
 117. [A factorial clock in 46 bits](117-factorial.md) gives the exact gaps between successive stack checkpoints, including a floor of Euler’s number times a factorial.
+118. [Five questions for a stack of arbitrary length](118-fold.md) proves weak-head divergence of 45-bit case 3 by discovering the extra hypotheses needed to extend a stack by two entries.
+119. [How far is a variable from the root?](119-delays.md) derives a weighted path test that proves 45-bit case 12 and transfers to 46-bit case 53.
+120. [Two kinds of argument at every level](120-bridge.md) proves 45-bit case 13 for every positive exponent and tests the rule on 3,873 variations.
