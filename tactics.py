@@ -5,6 +5,7 @@ import signal
 from time import monotonic
 
 import algebra
+import app_grammar
 import arrows
 import beta_types
 import block_halt
@@ -55,8 +56,10 @@ import single_probe
 import stack_grade
 import three_layers
 import tower_halt
+import trace_grammar
 import unary_pump
 import weight
+import word_grammar
 from blc import parse
 from digits import Window
 from refine import beta, bounded, simplify
@@ -298,6 +301,9 @@ def portfolio(mode, b, smt):
     elif closed:
         yield attempt(2, single_probe.prove, t)
         yield attempt(2, probe_order.quick, t)
+    yield attempt(1, app_grammar.search, t)
+    if full:
+        yield attempt(1, word_grammar.search, t)
     yield attempt(4, flows, mode, t, False)
     yield attempt(2, model_flow.search, t, full)
     if full:
@@ -353,6 +359,7 @@ def portfolio(mode, b, smt):
             deep_pump.prove,
         ):
             yield attempt(3, fn, b)
+    yield attempt(12, trace_grammar.search, t, full)
     yield attempt(6, specialize, mode, t)
     if full:
         for fn in (normal_size.trees, normal_size.closures):

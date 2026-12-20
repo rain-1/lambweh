@@ -66,11 +66,12 @@ class Index:
                         (r["head"], r["full"]) if "head" in r else ("halt", "halt")
                     )
         # Later proofs extend the archived frontiers without changing their digests.
-        self.flow_evidence = {}
-        for folder in ("model_flow", "learn_flow"):
+        self.proofs = {}
+        for folder in ("model_flow", "learn_flow", "grammars"):
             path = f"{folder}/proofs.json"
             for r in json.loads((ROOT / "results" / path).read_text()):
-                self.flow_evidence.setdefault(r["input"], {})[r["mode"]] = path
+                value = r["verdict"] if folder == "grammars" else "diverge"
+                self.proofs.setdefault(r["input"], []).append((r["mode"], value, path))
         self.db = None
         if overlay:
             self.db = sqlite3.connect(overlay)
@@ -172,8 +173,8 @@ class Index:
                 row[kind] = v
                 row.setdefault("evidence", {})[kind] = source
 
-        for kind, path in self.flow_evidence.get(b, {}).items():
-            merge(kind, "diverge", path)
+        for kind, value, path in self.proofs.get(b, ()):
+            merge(kind, value, path)
         if self.db:
             for k, v, s in self.db.execute(
                 "SELECT kind,value,source FROM evidence WHERE bits=?", (b,)

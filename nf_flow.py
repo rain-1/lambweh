@@ -11,7 +11,9 @@ def analyze(term, k, limit=5000, mode=0):
     return _saturate(term, k, limit, mode)
 
 
-def _saturate(term, k, limit, mode, partition=None, diagnostic=None, record=None):
+def _saturate(
+    term, k, limit, mode, partition=None, diagnostic=None, record=None, pump=None
+):
     if diagnostic is not None:
         diagnostic.update(status="budget")
     syntax = []
@@ -103,6 +105,8 @@ def _saturate(term, k, limit, mode, partition=None, diagnostic=None, record=None
                 continue
             active.add(site)
             i, e, c = site
+            if pump and i in pump:
+                link((pump[i], e, c), site)
             t = code[i]
             if type(t) == int:
                 link(e[t], site)
@@ -146,6 +150,9 @@ def _saturate(term, k, limit, mode, partition=None, diagnostic=None, record=None
     check(root in need and root not in normal and need <= active and N in values[FRESH])
     for site in active:
         i, e, c = site
+        if pump and i in pump:
+            src = (pump[i], e, c)
+            check(src in active and values[src] <= values[site])
         t = code[i]
         if type(t) == int:
             check(values[e[t]] <= values[site])

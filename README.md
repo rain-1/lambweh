@@ -1,5 +1,7 @@
 # Lambweh
 
+**[Recursive grammars resolve 12 more programs](reports/96-grammar-frontier.md)** · [Six states decide a whole word language](reports/94-word-grammar.md) · [Application becomes exponentiation and addition](reports/95-application-grammar.md) · [17 replayable proofs](results/grammars/proofs.json)
+
 **[Learning tables from failed proofs](reports/91-learn-flow.md)** · [Fourteen more programs resolved and fifteen exact colour minima](reports/92-learn-results.md) · [A two-parameter family with an exponential halting edge](reports/93-power-flow.md) · [Replayable proofs](results/learn_flow/proofs.json)
 
 **[Flow with finite application labels](reports/89-model-flow.md)** · A four-label model that never proves divergence on its own gives a strict separation when combined with flow. [Nine open full-normalization cases resolved at 45–46 bits](reports/90-model-results.md) · [Replayable proofs](results/model_flow/proofs.json) · [Independent decider matrix](reports/87-reach.md)
@@ -19,7 +21,7 @@
     python3 build_church.py ../church-growth
     python3 lookup.py --tail 000101100001101000011010
 
-**[A proposed exact BBλ(43)](reports/score43.md)** · The comparison gives a unique winner among 840,914,719 programs. At 45 and 46 bits, [a new rule for positive iterates](reports/iterate-classes.md) proves 53 further normalizations. After [learning allocation tables](reports/92-learn-results.md), the remaining full frontiers have [42 inputs at 45 bits](results/learn_flow/remaining45.csv) and [105 at 46 bits](results/learn_flow/remaining46.csv).
+**[A proposed exact BBλ(43)](reports/score43.md)** · The comparison gives a unique winner among 840,914,719 programs. At 45 and 46 bits, [a new rule for positive iterates](reports/iterate-classes.md) proves 53 further normalizations. After [the recursive grammar search](reports/96-grammar-frontier.md), the remaining full frontiers have [39 inputs at 45 bits](results/grammars/remaining45.csv) and [96 at 46 bits](results/grammars/remaining46.csv).
 
 **[Complete weak-head census at exactly 44 bits](reports/50-complete-head44.md)** · Of 1,573,331,752 closed programs, **1,571,466,839 halt** and **1,864,913 diverge** at weak head. For full beta-normalization, **1,567,074,167 halt** and **6,257,584 diverge**. [One case remains](results/open44.csv). [Original joint frontier](results/frontier44.csv) · [Reproduction](reports/40-survey44.md#replaying-the-evidence)
 

@@ -42,7 +42,16 @@ import unary_pump
 from blc import encode, parse
 
 HEAD_YES = {"lambda", "head_cost"}
-FULL_YES = {"eager_nf", "iteration", "neutral", "trees", "stack", "closures", "powers"}
+FULL_YES = {
+    "word_halt",
+    "eager_nf",
+    "iteration",
+    "neutral",
+    "trees",
+    "stack",
+    "closures",
+    "powers",
+}
 FULL_NO = {
     "box_cycle",
     "turn_period",
@@ -54,6 +63,8 @@ FULL_NO = {
     "nf_flow",
     "nf_model_flow",
     "nf_learn_flow",
+    "nf_trace_grammar",
+    "word_grammar",
     "demand",
     "packing",
     "pair_stack",
@@ -86,6 +97,7 @@ CLOSED_NO = {
     "model_flow",
     "learn_flow",
     "pump_flow",
+    "trace_grammar",
 } | INDUCTIVE
 
 
@@ -133,7 +145,7 @@ def check(mode, b, p):
     if p is None:
         return "unknown"
     r = p["rule"]
-    if r in CLOSED_NO and algebra.free(t):
+    if (r in CLOSED_NO or (not full and r == "app_grammar")) and algebra.free(t):
         raise ValueError("open goal")
     if (not full and r in (FULL_YES | FULL_NO) - {"powers"}) or (
         full and r in HEAD_YES
@@ -175,6 +187,12 @@ def check(mode, b, p):
         valid = not algebra.free(t) and nf_powers.powers(t) == p
     elif r in ("trees", "stack", "closures"):
         valid = tactics.normalize(t, getattr(normal_size, r), p["nodes"]) == p
+    elif r in ("word_grammar", "word_halt"):
+        valid = tactics.word_grammar.validate(t, p)
+    elif r == "app_grammar":
+        valid = tactics.app_grammar.validate(t, p)
+    elif r in ("trace_grammar", "nf_trace_grammar"):
+        valid = tactics.trace_grammar.validate(t, p)
     elif r == "pump_flow":
         import pump_flow
 
@@ -262,6 +280,7 @@ def verdict(p):
         return "diverge" if p["cycle"] else "halt"
     if p["rule"] in HEAD_YES | FULL_YES | {
         "iterate_classes",
+        "app_grammar",
         "tower_halt",
         "exponent_stack",
         "block_halt",

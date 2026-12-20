@@ -108,3 +108,6 @@ At 45 and 46 bits, [proving an iteration without knowing its length](iterate-cla
 91. [Learning a table from a failed proof](91-learn-flow.md) extracts ground equations from abstract returns and splits conflicting transitions while preserving every previous distinction.
 92. [Fourteen more programs and fifteen exact colour minima](92-learn-results.md) measures the search and independently excludes all smaller tables for the new proofs at histories zero and one.
 93. [An exponential edge and a quadrant of divergence](93-power-flow.md) generalizes a 46-bit holdout to two independent powers and classifies every pair, including exact head times on the terminating boundary.
+94. [Six states decide a language of nested lambdas](94-word-grammar.md) synthesizes a minimal deterministic grammar shared by two 45-bit holdouts and classifies every word, including its terminating exceptions.
+95. [A grammar in which application is exponentiation and addition](95-application-grammar.md) proves three 46-bit programs normalize, derives a tower on Church inputs and counts copies of variables in the result.
+96. [Growing a recursive grammar from a computation](96-grammar-frontier.md) certifies infinitely many finite expansions of seven residuals and accounts for 12 new source verdicts across all three methods.
