@@ -97,3 +97,5 @@ At 45 and 46 bits, [proving an iteration without knowing its length](iterate-cla
 80. [The 68 holdouts and a strict hierarchy of probes](80-probes.md) gives exact minima, a family separating every level and an unbounded saving in labels from one extra probe.
 81. [Five 25-bit divergers outside every finite monotone chain](81-five-at-25.md) gives the sharp minimum, a common proof, two permanent failures and a standalone exhaustive check.
 82. [Testing the other direction on 4,002 divergers](82-chain-barrier.md) finds 403 additional proofs, excludes all finite chains on 3,216 terms and isolates 383 open cases.
+83. [A finite cutoff with no probe budget](83-compression.md) proves decidability for closed abstractions and a class of variable captures by rounding application outputs down.
+84. [The last small square and the first growing square](84-saturation.md) uses two diagonal thresholds to exclude 378 of the remaining 383 cases and leaves five open from 39 bits.
