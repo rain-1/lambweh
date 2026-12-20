@@ -105,3 +105,6 @@ At 45 and 46 bits, [proving an iteration without knowing its length](iterate-cla
 88. [Two probes beat any fixed call history](88-flow-separation.md) proves that one probe transfers to flow, then gives a family where a single two-probe table defeats every fixed depth.
 89. [A table that proves nothing on its own](89-model-flow.md) combines application labels with flow and proves a four-label minimum for a family that escapes every fixed history and every finite monotone chain.
 90. [Nine open programs fall to flow with model labels](90-model-results.md) resolves nine full questions at 45–46 bits, measures 179 further wins on the old matrix and minimizes the model sets used by the new proofs.
+91. [Learning a table from a failed proof](91-learn-flow.md) extracts ground equations from abstract returns and splits conflicting transitions while preserving every previous distinction.
+92. [Fourteen more programs and fifteen exact colour minima](92-learn-results.md) measures the search and independently excludes all smaller tables for the new proofs at histories zero and one.
+93. [An exponential edge and a quadrant of divergence](93-power-flow.md) generalizes a 46-bit holdout to two independent powers and classifies every pair, including exact head times on the terminating boundary.

@@ -11,7 +11,7 @@ def analyze(term, k, limit=5000, mode=0):
     return _saturate(term, k, limit, mode)
 
 
-def _saturate(term, k, limit, mode, partition=None, diagnostic=None):
+def _saturate(term, k, limit, mode, partition=None, diagnostic=None, record=None):
     if diagnostic is not None:
         diagnostic.update(status="budget")
     syntax = []
@@ -63,6 +63,8 @@ def _saturate(term, k, limit, mode, partition=None, diagnostic=None):
             a = e[operand]
         elif partition is not None:
             a = (f, (suffix, partition(syntax[arg[0]], e)))
+            if record is not None:
+                record(a, syntax[arg[0]], e)
         elif mode == 2:
             a = (f, ((i,) + (s[0][1] if s else ()))[:k])
         elif mode == 3:

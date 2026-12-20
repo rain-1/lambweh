@@ -11,7 +11,7 @@ def analyze(t, k=0, budget=10000, mode=0, *, diagnostic=None):
     return _saturate(t, k, budget, mode, diagnostic)
 
 
-def _saturate(t, k, budget, mode, diagnostic, partition=None):
+def _saturate(t, k, budget, mode, diagnostic, partition=None, record=None, pump=None):
     """The partition affects allocation only. All edges still pass check_flow."""
     if diagnostic is not None:
         diagnostic.update(status="budget", work=budget)
@@ -64,6 +64,8 @@ def _saturate(t, k, budget, mode, diagnostic, partition=None):
             # An address must be a pair, distinct from a three-field evaluation site.
             label = partition(syntax[code[i][1]], env)
             address = (f, (suffix, label))
+            if record is not None:
+                record(address, syntax[code[i][1]], env)
         transfers[site, value] = address
         edge((code[i][1], env, ctx), address)
         edge((code[f][0], (address,) + captured, suffix), site)
@@ -79,6 +81,8 @@ def _saturate(t, k, budget, mode, diagnostic, partition=None):
                 continue
             active.add(site)
             i, env, ctx = site
+            if pump and i in pump:
+                edge((pump[i], env, ctx), site)
             term = code[i]
             if isinstance(term, int):
                 edge(env[term], site)
@@ -99,7 +103,7 @@ def _saturate(t, k, budget, mode, diagnostic, partition=None):
             for caller in calls[site]:
                 call(caller, v)
         else:
-            validate(code, k, active, values, transfers)
+            validate(code, k, active, values, transfers, pump)
             if diagnostic is not None:
                 diagnostic.update(status="proved", work=cost)
             return {"rule": "flow", "k": k, "states": len(active), "work": cost}

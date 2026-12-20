@@ -53,6 +53,7 @@ FULL_NO = {
     "nf_table",
     "nf_flow",
     "nf_model_flow",
+    "nf_learn_flow",
     "demand",
     "packing",
     "pair_stack",
@@ -83,6 +84,8 @@ CLOSED_NO = {
     "deep_pump",
     "flow",
     "model_flow",
+    "learn_flow",
+    "pump_flow",
 } | INDUCTIVE
 
 
@@ -172,6 +175,14 @@ def check(mode, b, p):
         valid = not algebra.free(t) and nf_powers.powers(t) == p
     elif r in ("trees", "stack", "closures"):
         valid = tactics.normalize(t, getattr(normal_size, r), p["nodes"]) == p
+    elif r == "pump_flow":
+        import pump_flow
+
+        valid = pump_flow.validate(t, p)
+    elif r in ("learn_flow", "nf_learn_flow"):
+        import learn_flow
+
+        valid = learn_flow.validate(t, p)
     elif r in ("model_flow", "nf_model_flow"):
         import model_flow
 

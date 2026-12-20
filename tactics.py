@@ -31,6 +31,8 @@ import indexed
 import induction
 import iterate_classes
 import iteration
+import learn_exact
+import learn_flow
 import model_flow
 import neutral
 import nf_flow
@@ -43,6 +45,7 @@ import packing
 import pair_stack
 import passing
 import probe_order
+import pump_flow
 import relay
 import resolve
 import restart
@@ -311,6 +314,10 @@ def portfolio(mode, b, smt):
     else:
         yield attempt(3, cost, t, 20000)
         yield attempt(2, guarded_powers, t)
+    if closed:
+        yield attempt(2, pump_flow.search, t)
+    yield attempt(2, learn_flow.split_search, t, full)
+    yield attempt(3, learn_flow.search, t, full)
     yield attempt(2, church_sets.search, t, full)
     if full or closed:
         yield attempt(2, iterate_classes.search, t)
@@ -332,6 +339,8 @@ def portfolio(mode, b, smt):
         yield attempt(2, beta_types.search, t)
     yield attempt(6, flows, mode, t, True)
     yield attempt(4, model_flow.extended, t, full)
+    yield attempt(4, learn_flow.extended, t, full)
+    yield attempt(5, learn_exact.search, t, full)
     if closed:
         for fn in (
             resolve.balance.prove,

@@ -1,7 +1,7 @@
 """Check local closure conditions without relying on the flow worklist."""
 
 
-def validate(code, k, active, values, transfers):
+def validate(code, k, active, values, transfers, pump=None):
     root = (0, (), ())
     if root not in active or values.get(root):
         raise ValueError("missing root or possible WHNF")
@@ -12,6 +12,8 @@ def validate(code, k, active, values, transfers):
 
     for site in active:
         i, env, ctx = site
+        if pump and i in pump:
+            include((pump[i], env, ctx), site)
         node = code[i]
         if isinstance(node, int):
             if not values.get(env[node], set()) <= values.get(site, set()):
