@@ -99,3 +99,5 @@ At 45 and 46 bits, [proving an iteration without knowing its length](iterate-cla
 82. [Testing the other direction on 4,002 divergers](82-chain-barrier.md) finds 403 additional proofs, excludes all finite chains on 3,216 terms and isolates 383 open cases.
 83. [A finite cutoff with no probe budget](83-compression.md) proves decidability for closed abstractions and a class of variable captures by rounding application outputs down.
 84. [The last small square and the first growing square](84-saturation.md) uses two diagonal thresholds to exclude 378 of the remaining 383 cases and leaves five open from 39 bits.
+85. [The five remaining cases and the first place a closure stops growing](85-prefixed.md) closes the ledger with two prefixed-point arguments, including a growing 39-bit computation outside every finite chain after every head prefix.
+86. [Let the operators keep their labels](86-operators.md) proves a probe cutoff for arbitrary captures in operator position, extending the decidable fragment from 2,311 to 4,987 ledger terms.

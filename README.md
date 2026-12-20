@@ -1,6 +1,6 @@
 # Lambweh
 
-**[Five remaining cases in the finite-chain hierarchy](reports/84-saturation.md)** · [A decidable fragment with no probe budget](reports/83-compression.md) · [All 383 outcomes](results/probes/saturation.csv). The new prover excludes every finite chain on 378 of these known weak-head divergers.
+**[Finite-chain membership settled for all 12,000 ledger divergers](reports/85-prefixed.md)** · 8,401 members and 3,599 exclusions. [Counts and last five cases](results/probes/complete.json) · [A broader decidability theorem](reports/86-operators.md) · [The earlier 383 cases](reports/84-saturation.md)
 
 **[Finite-chain proofs of divergence in binary lambda calculus](output/pdf/finite-chains.pdf)** · [Paper source](paper/finite-chains.md) · [Five minimal 25-bit counterexamples](reports/81-five-at-25.md) · [Three probes and the 4,002 holdouts](reports/82-chain-barrier.md)
 
