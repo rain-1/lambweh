@@ -110,3 +110,6 @@ At 45 and 46 bits, [proving an iteration without knowing its length](iterate-cla
 93. [The two inner normal forms and the shared call](93-tromp-specialize.md) proves two necessary subterms normalize and identifies repeated obligations on the actual input β.
 94. [Four tests disappear by cutting a single argument](94-tromp-rows.md) reconstructs the twelve generators as three rows and proves either larger row implies the smallest for arbitrary Q.
 95. [Two applications of one operator](95-tromp-observe.md) checks the 76-call families, reduces the smallest generator to its shared premise and proves that both remaining applications already require that premise.
+96. [The domain of h has a fixed part and a six-test part](96-tromp-domain.md) proves that normalization of h alone forces the shared premise and extracts four tests for h itself.
+97. [Four boxes suffice and three do not](97-tromp-boxes.md) gives sharp depth separations and a 561-call proof reducing the entire smallest row to normalization of h.
+98. [A repeated operation inside the larger argument](98-tromp-arguments.md) reconstructs both parameters, simplifies the larger one and gives a common family of argument tests.
