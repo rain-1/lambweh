@@ -125,3 +125,6 @@ At 45 and 46 bits, [proving an iteration without knowing its length](iterate-cla
 106. [A different 47-bit record question](106-runtime.md) bounds ordinary normal-order steps from below by counting how many times a binder can copy its operand.
 107. [The binomial tree never ends](107-infinite-fan.md) proves full divergence of 45-bit case 22 by discovering eight stack summaries and a growing chain of unary returns.
 108. [A clock that multiplies by about 54 trillion](108-fan-clock.md) derives an exact second-order recurrence for the gaps between checkpoints of the infinite tree.
+109. [When one stack overtakes another](109-stack-induction.md) proves nine divergences by comparing chains of arguments, including a transfer to 46 bits.
+110. [A stack that gains a square every round](110-square-stack.md) proves that a 45-bit function diverges on every argument by counting how many calls a token can forward.
+111. [Why there are 129,098 lambdas](111-triple-stack.md) derives the 44-bit head by arithmetic, extends the calculation to an infinite family and pairs two variables in any full normal form.

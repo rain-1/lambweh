@@ -1,0 +1,187 @@
+[
+  {
+    "input": "010001011000001010000101101000010110011011010",
+    "row": 1,
+    "verdict": "diverge",
+    "rule": "project",
+    "mode": "head",
+    "entry": 1,
+    "f": -4,
+    "h": -3,
+    "seed": -1,
+    "offset": 0,
+    "goals": [
+      1,
+      4,
+      0,
+      4,
+      3
+    ],
+    "advance": 7
+  },
+  {
+    "input": "010001100011000010101101000110000101100010110",
+    "row": 7,
+    "verdict": "diverge",
+    "rule": "unary-0",
+    "mode": "head",
+    "entry": 3,
+    "f": -5,
+    "h": -4,
+    "seed": [
+      -1,
+      [
+        -1,
+        -5
+      ]
+    ],
+    "offset": 0,
+    "goals": [
+      1,
+      5
+    ],
+    "advance": 3
+  },
+  {
+    "input": "010001100011000010110100001010110110000011010",
+    "row": 8,
+    "verdict": "diverge",
+    "rule": "triangle",
+    "mode": "head",
+    "entry": 1,
+    "f": -4,
+    "h": -3,
+    "seed": [
+      -1,
+      -4
+    ],
+    "offset": 0,
+    "goals": [
+      1,
+      7
+    ],
+    "advance": 2
+  },
+  {
+    "input": "010001100011000010110100001100001111001100010",
+    "row": 9,
+    "verdict": "diverge",
+    "rule": "unary-2",
+    "mode": "head",
+    "entry": 3,
+    "f": -6,
+    "h": -5,
+    "seed": [
+      -1,
+      -6
+    ],
+    "offset": 1,
+    "goals": [
+      3,
+      7
+    ],
+    "advance": 3
+  },
+  {
+    "input": "010001100011000010110100001100101100010001110",
+    "row": 10,
+    "verdict": "diverge",
+    "rule": "unary-1",
+    "mode": "head",
+    "entry": 3,
+    "f": -5,
+    "h": -4,
+    "seed": [
+      -1,
+      -5
+    ],
+    "offset": 1,
+    "goals": [
+      2,
+      7
+    ],
+    "advance": 8
+  },
+  {
+    "input": "010001101000011000000101011100011100011110110",
+    "row": 20,
+    "verdict": "diverge",
+    "rule": "open",
+    "mode": "full",
+    "entry": 2,
+    "goals": [
+      4,
+      5
+    ],
+    "advance": 7
+  },
+  {
+    "input": "010001101000011000010101011000110001110001010",
+    "row": 24,
+    "verdict": "diverge",
+    "rule": "cancel",
+    "mode": "head",
+    "entry": 1,
+    "f": -5,
+    "h": -4,
+    "seed": -5,
+    "offset": 0,
+    "goals": [
+      7,
+      13,
+      4,
+      5,
+      2,
+      4,
+      4
+    ],
+    "advance": 2
+  },
+  {
+    "input": "010001101000011000011100000010111010011110110",
+    "row": 26,
+    "verdict": "diverge",
+    "rule": "credit",
+    "entry": 1,
+    "wraps": 1,
+    "surplus": 0,
+    "mode": "full"
+  },
+  {
+    "input": "010001101000011001011000110000101100010001110",
+    "row": 32,
+    "verdict": "diverge",
+    "rule": "unary-2",
+    "mode": "head",
+    "entry": 5,
+    "f": -5,
+    "h": -4,
+    "seed": -5,
+    "offset": 1,
+    "goals": [
+      4,
+      5
+    ],
+    "advance": 5
+  },
+  {
+    "input": "0100011000110000101101000010101101100000110110",
+    "row": 30,
+    "verdict": "diverge",
+    "rule": "unary-0",
+    "mode": "head",
+    "entry": 1,
+    "f": -4,
+    "h": -3,
+    "seed": [
+      -1,
+      -4
+    ],
+    "offset": 0,
+    "goals": [
+      1,
+      7
+    ],
+    "advance": 2
+  }
+]
