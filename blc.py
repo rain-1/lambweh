@@ -52,7 +52,7 @@ class Result(NamedTuple):
     growth: int = 0
 
 
-def run(t, limit=128, nodes=20000):
+def run(t, limit=128, nodes=20000, *, allow_growth=True):
     stack = []
     seen = {}
     try:
@@ -74,7 +74,7 @@ def run(t, limit=128, nodes=20000):
                     return Result("size", step)
             args = tuple(reversed(stack))
             for old, start in seen.get(t, ()):
-                if args[: len(old)] == old:
+                if args[: len(old)] == old and (allow_growth or len(args) == len(old)):
                     growth = len(args) - len(old)
                     return Result("pump" if growth else "loop", step, start, growth)
             seen.setdefault(t, []).append((args, step))

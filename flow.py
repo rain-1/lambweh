@@ -6,7 +6,10 @@ from blc import parse
 from check_flow import validate
 
 
-def analyze(t, k=0, budget=10000, mode=0):
+def analyze(t, k=0, budget=10000, mode=0, *, diagnostic=None):
+    """An optional mapping distinguishes possible abstract returns from exhaustion."""
+    if diagnostic is not None:
+        diagnostic.update(status="budget", work=budget)
     code = []
 
     def compile_term(x):
@@ -55,6 +58,8 @@ def analyze(t, k=0, budget=10000, mode=0):
 
     for cost in range(budget):
         if values[root]:
+            if diagnostic is not None:
+                diagnostic.update(status="possible", work=cost)
             return None
         if todo:
             site = todo.pop()
@@ -83,6 +88,8 @@ def analyze(t, k=0, budget=10000, mode=0):
                 call(caller, v)
         else:
             validate(code, k, active, values, transfers)
+            if diagnostic is not None:
+                diagnostic.update(status="proved", work=cost)
             return {"rule": "flow", "k": k, "states": len(active), "work": cost}
 
 

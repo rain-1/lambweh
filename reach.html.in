@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which proofs travel? · Decider matrix</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1550px;padding:2vw 3vw;background:#f6f5f0;color:#142d34;font:15px/1.45 system-ui,sans-serif}
+header,.filters,.legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+h1{font:500 clamp(26px,3vw,46px) Georgia,serif;margin:0 auto 0 0;letter-spacing:-.03em}
+select,button{font:inherit;color:inherit}select{border:1px solid #aebebe;padding:7px;background:white;border-radius:6px;max-width:90vw}
+label{font-size:13px;font-weight:600}p{margin:9px 0}#summary{font-size:17px}
+#detail{background:#153741;color:#fff;min-height:84px;border-radius:8px;padding:12px 16px}
+#detail b{color:#8de3c5}code{overflow-wrap:anywhere;font-size:13px}
+.legend{font-size:13px;margin:12px 0;gap:10px}i{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:5px;border-radius:2px}
+#matrix{max-height:62vh;overflow:auto;border:1px solid #b8c5c6;background:white}
+table{font:12px ui-monospace,monospace;text-align:right;font-variant-numeric:tabular-nums;border-spacing:1px}
+th{padding:5px;background:#edf1ef;font-weight:500;white-space:nowrap}thead th{position:sticky;top:0;z-index:2;vertical-align:bottom}
+th:first-child{position:sticky;left:0;z-index:1;text-align:left}thead th:first-child{z-index:3}
+th.on{background:#163743;color:white}th span{writing-mode:vertical-rl;transform:rotate(180deg);text-align:left}
+td{padding:0;text-align:center}td button{font:11px ui-monospace,monospace;border:0;background:none;min-width:40px;padding:6px 2px;cursor:pointer}
+td button:hover,td button:focus,td button.mark{outline:2px solid #e06a2b;outline-offset:-2px}
+small{font-size:13px;color:#40585b}details{margin-top:10px}summary{cursor:pointer}
+</style>
+<header><h1>Which proofs travel?</h1>
+<div class="filters"><label>Question <select id="task"></select></label><label>Panel <select id="panel"></select></label></div></header>
+<p id="summary"></p>
+<div id="detail" aria-live="polite"></div>
+<div class="legend"><strong>Row wins missed by column</strong><span><i style="background:#b4e6d5"></i>0 · covered</span>
+<span><i style="background:#fbe2bd"></i>some missed</span><span><i style="background:#b84316"></i>all missed</span>
+<label>Sort by <select id="sort"><option value="hits">Wins</option><option value="unique">Sole wins</option><option value="credit">Split credit</option></select></label>
+<label><input type="checkbox" id="empty"> Show inactive</label></div>
+<div id="matrix"></div>
+<details open><summary>How to read this experiment</summary>
+<small>Click a cell for the overlap and a short witness. A green zero records inclusion on this panel only.
+A star marks one smallest set of columns matching all recorded wins.
+Sole wins count rows solved by exactly one method. Split credit divides each win equally among its solvers.
+The column ? counts external timeouts and resource stops. Those and inapplicable calls earn no wins.
+A normal miss can include an internal work limit. Only the broad WHNF panel uses known halts as negative controls.
+The specialist samples and larger Church panel deliberately include rare historical proof types.
+Pooled counts keep the first observation per term. Church results here use the initial budget only.</small></details>
+<script>
+const data=/*DATA*/;
+const $=s=>document.getElementById(s),fmt=n=>n.toLocaleString('en-US');
+const task=$('task'),panel=$('panel'),box=$('matrix');
+for(const k of Object.keys(data))task.add(new Option(k,k));
+function change(){
+ panel.innerHTML='';
+ for(const k of Object.keys(data[task.value]))panel.add(new Option(k.replaceAll('_',' '),k));
+ panel.value=task.value.startsWith('Church')?'41':'pooled';draw();
+}
+function draw(){
+ const d=data[task.value][panel.value],m=d.methods,rank=$('sort').value;
+ const keys=Object.keys(m).filter(k=>m[k].hits||$('empty').checked).sort((a,b)=>m[b][rank]-m[a][rank]||a.localeCompare(b));
+ $('summary').innerHTML='<b>'+fmt(d.solved)+'</b> of '+fmt(d.rows)+' rows solved · <b>'+d.minimum.length+'</b> of '+Object.keys(m).length+' methods suffice · '+Object.entries(d.truth).map(([k,n])=>fmt(n)+' '+k).join(' / ');
+ const pair=(a,b)=>d.pairs[a+'/'+b]||[0,0,''];
+ let html='<table><thead><tr><th>Method</th><th>Wins</th><th>Sole</th><th>Credit</th><th>?</th>'+keys.map(k=>'<th><span>'+k+'</span></th>').join('')+'</tr></thead><tbody>';
+ for(const [i,a] of keys.entries()){
+  const v=m[a];
+  html+='<tr><th>'+(d.minimum.includes(a)?'★ ':'')+a+'</th><th>'+v.hits+'</th><th>'+v.unique+'</th><th>'+v.credit.toFixed(1)+'</th><th>'+(v.timeouts+v.resource)+'</th>';
+  for(const [j,b] of keys.entries()){
+   const n=pair(a,b)[0],r=n/v.hits;
+   const bg=n?'hsl('+(36-20*r)+' 78% '+(91-50*r)+'%)':'#b4e6d5';
+   html+=i===j||!v.hits?'<td>·</td>':'<td style="background:'+bg+';color:'+(r>.65?'white':'#152b30')+'"><button data-i="'+i+'" data-j="'+j+'" title="'+a+' versus '+b+'">'+n+'</button></td>';
+  }
+  html+='</tr>';
+ }
+ box.innerHTML=html+'</tbody></table>';box.scrollTop=box.scrollLeft=0;
+ function show(btn){
+  box.querySelectorAll('.mark,.on').forEach(el=>el.classList.remove('mark','on'));
+  if(!btn){$('detail').textContent='No active comparison in this slice.';return}
+  btn.classList.add('mark');const i=+btn.dataset.i,j=+btn.dataset.j,a=keys[i],b=keys[j];
+  box.querySelectorAll('thead th')[5+j].classList.add('on');btn.closest('tr').firstChild.classList.add('on');
+  const [n,u,w]=pair(a,b),[q]=pair(b,a);
+  $('detail').innerHTML='<b>'+a+'</b> only '+fmt(n)+' &nbsp; · &nbsp; both '+fmt(m[a].hits-n)+' &nbsp; · &nbsp; <b>'+b+'</b> only '+fmt(q)+'<br>'+
+   (n?(u?fmt(u)+' of these row wins had a column timeout, resource stop or inapplicable call. ':'')+(w?'Shortest ordinary miss <code>'+w+'</code>':''):(q?'Every row win is covered by the column here.':'The two win sets match here.'));
+ }
+ box.onclick=e=>{if(e.target.matches('button'))show(e.target)};
+ show(box.querySelector('button'));
+}
+task.onchange=change;panel.onchange=$('empty').onchange=$('sort').onchange=draw;change();
+</script></html>
