@@ -108,3 +108,5 @@ At 45 and 46 bits, [proving an iteration without knowing its length](iterate-cla
 91. [Two arguments suffice, and one does not](91-tromp-binary.md) proves a domain theorem for F X Q and gives a 38-bit separating function.
 92. [Twelve calls for the smallest test, three tests for the six](92-tromp-twelve.md) extracts exact calls on an unknown function and reduces the fixed part of the Y Y criterion.
 93. [The two inner normal forms and the shared call](93-tromp-specialize.md) proves two necessary subterms normalize and identifies repeated obligations on the actual input β.
+94. [Four tests disappear by cutting a single argument](94-tromp-rows.md) reconstructs the twelve generators as three rows and proves either larger row implies the smallest for arbitrary Q.
+95. [Two applications of one operator](95-tromp-observe.md) checks the 76-call families, reduces the smallest generator to its shared premise and proves that both remaining applications already require that premise.
