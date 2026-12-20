@@ -91,3 +91,5 @@ At 45 and 46 bits, [proving an iteration without knowing its length](iterate-cla
 74. [Closing the weak-head gap at 42 bits](74-head42.md) checks the last 18 cases by recovering weak-head proofs from a full-normalization archive.
 75. [Compiling a divergence proof into three labels](75-chain.md) gives a strict subsumption, a uniform Church tail bound and paired decider measurements.
 76. [An exact, extensible lookup for both censuses](76-lookup.md) describes the compressed indexes, trusted overlays, performance and reproduction.
+77. [Can a self-applicable specializer rediscover pair?](77-mix.md) proves the optimal fixed binder probes and separates every default height. Scheme Specialization Lab generates the deciders.
+78. [The smallest divergence proof in an infinite family of tables](78-single-probe.md) replaces all one-probe tables by a bitset search, computes the exact minimum label count and realizes every finite pattern of successful counters.

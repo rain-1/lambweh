@@ -1,0 +1,252 @@
+{
+  "divergers": 12000,
+  "controls": 1232,
+  "exhaustive_through_20": 1972,
+  "intervals": 15,
+  "small_tables": [
+    {
+      "labels": 3,
+      "tables": 10,
+      "body_checks": 100,
+      "necessary_columns": 12
+    },
+    {
+      "labels": 4,
+      "tables": 490,
+      "body_checks": 17150,
+      "necessary_columns": 1260
+    }
+  ],
+  "sweep": [
+    {
+      "labels": 3,
+      "tables": 6,
+      "zero_checks": 3462,
+      "panel_union": 3456
+    },
+    {
+      "labels": 4,
+      "tables": 36,
+      "zero_checks": 20095,
+      "panel_union": 5740
+    },
+    {
+      "labels": 5,
+      "tables": 170,
+      "zero_checks": 91802,
+      "panel_union": 5871
+    },
+    {
+      "labels": 6,
+      "tables": 750,
+      "zero_checks": 387286,
+      "panel_union": 5877
+    }
+  ],
+  "models": {
+    "h1": {
+      "probes": [
+        1
+      ],
+      "erased": true,
+      "raw_pairs": 127,
+      "final_pairs": 63,
+      "cpu_us": {
+        "build": 410,
+        "interpreter": 8973,
+        "mix": 5335,
+        "cut": 2586,
+        "final": 1356
+      },
+      "proved": 3456,
+      "additional_in_order": 3456,
+      "exclusive": 1946
+    },
+    "h2": {
+      "probes": [
+        2,
+        1
+      ],
+      "erased": false,
+      "raw_pairs": 152,
+      "final_pairs": 152,
+      "cpu_us": {
+        "build": 813,
+        "interpreter": 13653,
+        "mix": 8181,
+        "cut": 4196,
+        "final": 3631
+      },
+      "proved": 1625,
+      "additional_in_order": 143,
+      "exclusive": 12
+    },
+    "h3": {
+      "probes": [
+        3,
+        2,
+        1
+      ],
+      "erased": false,
+      "raw_pairs": 177,
+      "final_pairs": 199,
+      "cpu_us": {
+        "build": 1041,
+        "interpreter": 20486,
+        "mix": 11967,
+        "cut": 6296,
+        "final": 5863
+      },
+      "proved": 1588,
+      "additional_in_order": 4,
+      "exclusive": 0
+    },
+    "h4": {
+      "probes": [
+        4,
+        3,
+        2,
+        1
+      ],
+      "erased": false,
+      "raw_pairs": 202,
+      "final_pairs": 246,
+      "cpu_us": {
+        "build": 1436,
+        "interpreter": 32724,
+        "mix": 18051,
+        "cut": 9944,
+        "final": 9215
+      },
+      "proved": 1588,
+      "additional_in_order": 0,
+      "exclusive": 0
+    },
+    "flat": {
+      "probes": [
+        3
+      ],
+      "erased": true,
+      "raw_pairs": 202,
+      "final_pairs": 103,
+      "cpu_us": {
+        "build": 577,
+        "interpreter": 62848,
+        "mix": 33011,
+        "cut": 3543,
+        "final": 2231
+      },
+      "proved": 148,
+      "additional_in_order": 50,
+      "exclusive": 50
+    },
+    "stairs": {
+      "probes": [
+        4,
+        3,
+        1
+      ],
+      "erased": false,
+      "raw_pairs": 202,
+      "final_pairs": 209,
+      "cpu_us": {
+        "build": 1154,
+        "interpreter": 26207,
+        "mix": 15447,
+        "cut": 5969,
+        "final": 5634
+      },
+      "proved": 57,
+      "additional_in_order": 0,
+      "exclusive": 0
+    },
+    "zero": {
+      "probes": [
+        0
+      ],
+      "erased": true,
+      "raw_pairs": 152,
+      "final_pairs": 83,
+      "cpu_us": {
+        "build": 474,
+        "interpreter": 38538,
+        "mix": 20105,
+        "cut": 2009,
+        "final": 1103
+      },
+      "proved": 0,
+      "additional_in_order": 0,
+      "exclusive": 0
+    }
+  },
+  "setup_us": 5514,
+  "union": 3653,
+  "single_probe": {
+    "size": 12000,
+    "minimum_labels": {
+      "3": 3456,
+      "4": 2284,
+      "5": 131,
+      "6": 6
+    },
+    "pair": 3456,
+    "proved": 5877,
+    "pair_us": 15244,
+    "search_us": 62035,
+    "least_d": {
+      "1": 5678,
+      "2": 198,
+      "3": 1
+    },
+    "examples_beyond_pair": [
+      "010001000110101001001000011010",
+      "010001010010101000010100101010",
+      "010001010010101001001000011010"
+    ],
+    "beyond_seven": 2292,
+    "missed": 68
+  },
+  "single_probe_42": {
+    "size": 4751,
+    "minimum_labels": {
+      "3": 113,
+      "4": 374,
+      "5": 66
+    },
+    "pair": 113,
+    "proved": 553,
+    "pair_us": 6139,
+    "search_us": 23114,
+    "least_d": {
+      "1": 142,
+      "2": 411
+    },
+    "examples_beyond_pair": [
+      "010001000101101010100000010110000110111010",
+      "010001000101101010100000010110110000110110",
+      "010001000101101010100000010111010000110110"
+    ]
+  },
+  "single_probe_mixed": {
+    "size": 2110,
+    "minimum_labels": {
+      "3": 633,
+      "4": 299,
+      "5": 10,
+      "6": 1
+    },
+    "pair": 633,
+    "proved": 943,
+    "pair_us": 2913,
+    "search_us": 13340,
+    "least_d": {
+      "1": 925,
+      "2": 18
+    },
+    "examples_beyond_pair": [
+      "01010001101000010110010010100000011101000011010",
+      "01010001101000011000011000010100101011000011010",
+      "010001101001000101001001101010000101001001101010"
+    ]
+  }
+}

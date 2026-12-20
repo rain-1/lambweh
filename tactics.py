@@ -46,6 +46,7 @@ import resolve
 import restart
 import rigid_branch
 import shared
+import single_probe
 import stack_grade
 import three_layers
 import tower_halt
@@ -289,6 +290,8 @@ def portfolio(mode, b, smt):
         yield {"rule": "lambda"}
     if closed and chain.pair(t) == 0:
         yield {"rule": "chain", "height": 1}
+    elif closed:
+        yield attempt(2, single_probe.prove, t)
     yield attempt(4, flows, mode, t, False)
     if full:
         yield attempt(2, templates, t, 100)

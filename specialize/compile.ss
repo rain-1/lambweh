@@ -1,0 +1,10 @@
+;; scheme --script specialize/compile.ss /path/to/scheme-specialization-lab < table
+(import (chezscheme))
+(define here (current-directory))
+(current-directory (cadr (command-line)))
+(load "lab.ss")
+(current-directory here)
+(load "specialize/compiler.ss")
+(define generate (run (mix mix-source mix-source)))
+(define compile-chain (run (generate (read-one "specialize/chain.scm"))))
+(pretty-print (standalone (compile-chain (plan (read) #t))))
