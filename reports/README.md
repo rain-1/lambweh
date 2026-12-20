@@ -101,3 +101,7 @@ At 45 and 46 bits, [proving an iteration without knowing its length](iterate-cla
 84. [Y U in two calls](84-tromp-relay.md) isolates a composition square, removes a repeated argument and reduces 56 calls to two open tests.
 85. [Both calls close. Y U has a full normal form.](85-tromp-shield.md) proves the two original calls and gives a direct proof using a new rule for partial applications.
 86. [A 548-letter expression that can be removed indefinitely](86-tromp-wrapper.md) proves a four-test invariant for arbitrary arguments and shortens the Y U proof.
+87. [Self-application of Y reduces to three calls](87-tromp-nine.md) gives the nine-input action of Y X, a two-input reduction and a replay from three necessary tests.
+88. [Three self-application tests share one calculation](88-tromp-eight.md) proves two application laws for S and transfers the three tests into eight instances of a common problem.
+89. [The entire outer computation disappears](89-tromp-absorb.md) proves an equivalence for arbitrary parameters, using a symbolic test for inert arguments.
+90. [Six fixed calls inside self-application](90-tromp-common.md) separates the remaining tests for Y Y and proves a seventh fixed call normalizes.
