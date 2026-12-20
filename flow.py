@@ -8,13 +8,21 @@ from check_flow import validate
 
 def analyze(t, k=0, budget=10000, mode=0, *, diagnostic=None):
     """An optional mapping distinguishes possible abstract returns from exhaustion."""
+    return _saturate(t, k, budget, mode, diagnostic)
+
+
+def _saturate(t, k, budget, mode, diagnostic, partition=None):
+    """The partition affects allocation only. All edges still pass check_flow."""
     if diagnostic is not None:
         diagnostic.update(status="budget", work=budget)
+    syntax = []
     code = []
 
     def compile_term(x):
         i = len(code)
         code.append(None)
+        if partition is not None:
+            syntax.append(x)
         code[i] = x if isinstance(x, int) else tuple(map(compile_term, x))
         return i
 
@@ -52,6 +60,10 @@ def analyze(t, k=0, budget=10000, mode=0, *, diagnostic=None):
                     path = tuple(a[1][0] if a[1] else -1 for a in captured + env) + ctx
                 if mode != 1:
                     address = (f, ((i,) + path)[:k])
+        if partition is not None and not (mode and isinstance(operand, int)):
+            # An address must be a pair, distinct from a three-field evaluation site.
+            label = partition(syntax[code[i][1]], env)
+            address = (f, (suffix, label))
         transfers[site, value] = address
         edge((code[i][1], env, ctx), address)
         edge((code[f][0], (address,) + captured, suffix), site)

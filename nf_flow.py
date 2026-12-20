@@ -8,11 +8,20 @@ FRESH = (-1, ())
 
 
 def analyze(term, k, limit=5000, mode=0):
+    return _saturate(term, k, limit, mode)
+
+
+def _saturate(term, k, limit, mode, partition=None, diagnostic=None):
+    if diagnostic is not None:
+        diagnostic.update(status="budget")
+    syntax = []
     code = []
 
     def build(t):
         i = len(code)
         code.append(None)
+        if partition is not None:
+            syntax.append(t)
         code[i] = t if type(t) == int else tuple(map(build, t))
         return i
 
@@ -52,6 +61,8 @@ def analyze(term, k, limit=5000, mode=0):
         a = (f, suffix)
         if mode and type(operand) == int:
             a = e[operand]
+        elif partition is not None:
+            a = (f, (suffix, partition(syntax[arg[0]], e)))
         elif mode == 2:
             a = (f, ((i,) + (s[0][1] if s else ()))[:k])
         elif mode == 3:
@@ -79,6 +90,8 @@ def analyze(term, k, limit=5000, mode=0):
 
     for _ in range(limit):
         if root in normal:
+            if diagnostic is not None:
+                diagnostic.update(status="possible")
             return
         if not pending:
             break
@@ -158,6 +171,8 @@ def analyze(term, k, limit=5000, mode=0):
                 else:
                     b = body_of(v)
                     check(b in need and (b not in normal or site in normal))
+    if diagnostic is not None:
+        diagnostic.update(status="proved")
     return {
         "rule": "nf_flow",
         "k": k,

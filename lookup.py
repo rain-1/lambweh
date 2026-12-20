@@ -65,6 +65,10 @@ class Index:
                     self.extra[r["input"]] = (
                         (r["head"], r["full"]) if "head" in r else ("halt", "halt")
                     )
+        # Later proofs extend the archived frontiers without changing their digests.
+        self.model_flow = {}
+        for r in json.loads((ROOT / "results/model_flow/proofs.json").read_text()):
+            self.model_flow.setdefault(r["input"], set()).add(r["mode"])
         self.db = None
         if overlay:
             self.db = sqlite3.connect(overlay)
@@ -166,6 +170,8 @@ class Index:
                 row[kind] = v
                 row.setdefault("evidence", {})[kind] = source
 
+        for kind in sorted(self.model_flow.get(b, ())):
+            merge(kind, "diverge", "model_flow/proofs.json")
         if self.db:
             for k, v, s in self.db.execute(
                 "SELECT kind,value,source FROM evidence WHERE bits=?", (b,)

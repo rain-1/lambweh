@@ -4,6 +4,7 @@ A probe i is a constant input p[i]. Column i maps operator labels to
 results for the whole interval ending at p[i]. Only synthesis needs Z3.
 """
 
+from contextlib import contextmanager
 from functools import cache
 from itertools import combinations, combinations_with_replacement, pairwise
 
@@ -57,6 +58,13 @@ def certificate(table):
 
 def value(t, table, full=False):
     """Exact interpreter for a checked table. full=True tries every column."""
+    with interpreter(table, full) as visit:
+        return visit(t, ())
+
+
+@contextmanager
+def interpreter(table, full=False, limit=None):
+    """Share a bounded cache across queries on open subterms and label environments."""
     top = len(table) - 1
     qs = range(top + 1) if full else endpoints(table)
 
@@ -71,6 +79,11 @@ def value(t, table, full=False):
 
     @cache
     def evaluate(u, env):
+        nonlocal limit
+        if limit is not None:
+            if limit <= 0:
+                raise OverflowError("model work limit")
+            limit -= 1
         if len(u) == 2:
             f = visit(u[0], env)
             return f if f in (0, top) else table[f][visit(u[1], env)]
@@ -84,7 +97,7 @@ def value(t, table, full=False):
         return f
 
     try:
-        return visit(t, ())
+        yield visit
     finally:
         slots.cache_clear()
         evaluate.cache_clear()

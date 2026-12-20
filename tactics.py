@@ -31,6 +31,7 @@ import indexed
 import induction
 import iterate_classes
 import iteration
+import model_flow
 import neutral
 import nf_flow
 import nf_powers
@@ -295,6 +296,7 @@ def portfolio(mode, b, smt):
         yield attempt(2, single_probe.prove, t)
         yield attempt(2, probe_order.quick, t)
     yield attempt(4, flows, mode, t, False)
+    yield attempt(2, model_flow.search, t, full)
     if full:
         yield attempt(2, templates, t, 100)
     if closed:
@@ -329,6 +331,7 @@ def portfolio(mode, b, smt):
     if closed:
         yield attempt(2, beta_types.search, t)
     yield attempt(6, flows, mode, t, True)
+    yield attempt(4, model_flow.extended, t, full)
     if closed:
         for fn in (
             resolve.balance.prove,

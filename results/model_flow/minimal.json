@@ -1,0 +1,309 @@
+[
+  {
+    "mode": "full",
+    "goal": "0100010110011010100000010110110000101100010110",
+    "proof": {
+      "rule": "nf_model_flow",
+      "k": 0,
+      "mode": 0,
+      "sites": 101,
+      "quotes": 2,
+      "facts": 381,
+      "models": [
+        6
+      ]
+    }
+  },
+  {
+    "mode": "full",
+    "goal": "0100010110011010100000010110110000101100010110",
+    "proof": {
+      "rule": "nf_model_flow",
+      "k": 0,
+      "mode": 0,
+      "sites": 219,
+      "quotes": 2,
+      "facts": 1095,
+      "models": [
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "mode": "full",
+    "goal": "0100010110011010100000010110110000101100010110",
+    "proof": {
+      "rule": "nf_model_flow",
+      "k": 0,
+      "mode": 0,
+      "sites": 219,
+      "quotes": 2,
+      "facts": 1095,
+      "models": [
+        2,
+        4
+      ]
+    }
+  },
+  {
+    "mode": "full",
+    "goal": "0100010110011010100000010110110000101100010110",
+    "proof": {
+      "rule": "nf_model_flow",
+      "k": 0,
+      "mode": 0,
+      "sites": 219,
+      "quotes": 2,
+      "facts": 1095,
+      "models": [
+        2,
+        5
+      ]
+    }
+  },
+  {
+    "mode": "full",
+    "goal": "0100010110101000000110010111000011110011101010",
+    "proof": {
+      "rule": "nf_model_flow",
+      "k": 1,
+      "mode": 1,
+      "sites": 743,
+      "quotes": 6,
+      "facts": 1711,
+      "models": [
+        2
+      ]
+    }
+  },
+  {
+    "mode": "full",
+    "goal": "0100010110101000000110010111000011110011101010",
+    "proof": {
+      "rule": "nf_model_flow",
+      "k": 1,
+      "mode": 1,
+      "sites": 1143,
+      "quotes": 8,
+      "facts": 2615,
+      "models": [
+        3
+      ]
+    }
+  },
+  {
+    "mode": "full",
+    "goal": "0100010110101000000111001011010000101100010110",
+    "proof": {
+      "rule": "nf_model_flow",
+      "k": 0,
+      "mode": 1,
+      "sites": 337,
+      "quotes": 15,
+      "facts": 1459,
+      "models": [
+        0,
+        6
+      ]
+    }
+  },
+  {
+    "mode": "full",
+    "goal": "0100010110101000000111001011010000101100010110",
+    "proof": {
+      "rule": "nf_model_flow",
+      "k": 0,
+      "mode": 1,
+      "sites": 337,
+      "quotes": 15,
+      "facts": 1459,
+      "models": [
+        1,
+        6
+      ]
+    }
+  },
+  {
+    "mode": "full",
+    "goal": "0100010110101000000111001011010000101100010110",
+    "proof": {
+      "rule": "nf_model_flow",
+      "k": 0,
+      "mode": 1,
+      "sites": 343,
+      "quotes": 15,
+      "facts": 1458,
+      "models": [
+        2,
+        6
+      ]
+    }
+  },
+  {
+    "mode": "full",
+    "goal": "0100010110101000000111001011010000101100010110",
+    "proof": {
+      "rule": "nf_model_flow",
+      "k": 0,
+      "mode": 1,
+      "sites": 337,
+      "quotes": 15,
+      "facts": 1459,
+      "models": [
+        4,
+        6
+      ]
+    }
+  },
+  {
+    "mode": "full",
+    "goal": "0100010110101000000111001011010000101100010110",
+    "proof": {
+      "rule": "nf_model_flow",
+      "k": 0,
+      "mode": 1,
+      "sites": 337,
+      "quotes": 15,
+      "facts": 1459,
+      "models": [
+        5,
+        6
+      ]
+    }
+  },
+  {
+    "mode": "full",
+    "goal": "0100010110101000011000000110011110011100111010",
+    "proof": {
+      "rule": "nf_model_flow",
+      "k": 1,
+      "mode": 1,
+      "sites": 4024,
+      "quotes": 14,
+      "facts": 23381,
+      "models": [
+        3
+      ]
+    }
+  },
+  {
+    "mode": "full",
+    "goal": "010001100110011010000110000001100111100111010",
+    "proof": {
+      "rule": "nf_model_flow",
+      "k": 1,
+      "mode": 1,
+      "sites": 698,
+      "quotes": 8,
+      "facts": 2379,
+      "models": [
+        3
+      ]
+    }
+  },
+  {
+    "mode": "full",
+    "goal": "010001100110100001100000011001100101111010110",
+    "proof": {
+      "rule": "nf_model_flow",
+      "k": 0,
+      "mode": 1,
+      "sites": 1162,
+      "quotes": 75,
+      "facts": 3553,
+      "models": [
+        3
+      ]
+    }
+  },
+  {
+    "mode": "full",
+    "goal": "010001101000010001101000000101111010011110110",
+    "proof": {
+      "rule": "nf_model_flow",
+      "k": 1,
+      "mode": 1,
+      "sites": 376,
+      "quotes": 10,
+      "facts": 975,
+      "models": [
+        3
+      ]
+    }
+  },
+  {
+    "mode": "full",
+    "goal": "0100011010000110000001011110000110110011110110",
+    "proof": {
+      "rule": "nf_model_flow",
+      "k": 1,
+      "mode": 1,
+      "sites": 431,
+      "quotes": 14,
+      "facts": 901,
+      "models": [
+        3
+      ]
+    }
+  },
+  {
+    "mode": "head",
+    "goal": "0100010110011010100000010110110000101100010110",
+    "proof": {
+      "rule": "model_flow",
+      "k": 0,
+      "states": 100,
+      "work": 966,
+      "models": [
+        6
+      ],
+      "mode": 0
+    }
+  },
+  {
+    "mode": "head",
+    "goal": "0100010110011010100000010110110000101100010110",
+    "proof": {
+      "rule": "model_flow",
+      "k": 0,
+      "states": 218,
+      "work": 3641,
+      "models": [
+        1,
+        2
+      ],
+      "mode": 0
+    }
+  },
+  {
+    "mode": "head",
+    "goal": "0100010110011010100000010110110000101100010110",
+    "proof": {
+      "rule": "model_flow",
+      "k": 0,
+      "states": 218,
+      "work": 3641,
+      "models": [
+        2,
+        4
+      ],
+      "mode": 0
+    }
+  },
+  {
+    "mode": "head",
+    "goal": "0100010110011010100000010110110000101100010110",
+    "proof": {
+      "rule": "model_flow",
+      "k": 0,
+      "states": 218,
+      "work": 3641,
+      "models": [
+        2,
+        5
+      ],
+      "mode": 0
+    }
+  }
+]

@@ -103,3 +103,5 @@ At 45 and 46 bits, [proving an iteration without knowing its length](iterate-cla
 86. [Let the operators keep their labels](86-operators.md) proves a probe cutoff for arbitrary captures in operator position, extending the decidable fragment from 2,311 to 4,987 ledger terms.
 87. [Which proofs travel?](87-reach.md) measures independent coverage, exact minimum portfolios and the fate of apparent subsumptions on larger panels.
 88. [Two probes beat any fixed call history](88-flow-separation.md) proves that one probe transfers to flow, then gives a family where a single two-probe table defeats every fixed depth.
+89. [A table that proves nothing on its own](89-model-flow.md) combines application labels with flow and proves a four-label minimum for a family that escapes every fixed history and every finite monotone chain.
+90. [Nine open programs fall to flow with model labels](90-model-results.md) resolves nine full questions at 45–46 bits, measures 179 further wins on the old matrix and minimizes the model sets used by the new proofs.

@@ -1,5 +1,7 @@
 # Lambweh
 
+**[Flow with finite application labels](reports/89-model-flow.md)** · A four-label model that never proves divergence on its own gives a strict separation when combined with flow. [Nine open full-normalization cases resolved at 45–46 bits](reports/90-model-results.md) · [Replayable proofs](results/model_flow/proofs.json) · [Independent decider matrix](reports/87-reach.md)
+
 **[Finite-chain membership settled for all 12,000 ledger divergers](reports/85-prefixed.md)** · 8,401 members and 3,599 exclusions. [Counts and last five cases](results/probes/complete.json) · [A broader decidability theorem](reports/86-operators.md) · [The earlier 383 cases](reports/84-saturation.md)
 
 **[Finite-chain proofs of divergence in binary lambda calculus](output/pdf/finite-chains.pdf)** · [Paper source](paper/finite-chains.md) · [Five minimal 25-bit counterexamples](reports/81-five-at-25.md) · [Three probes and the 4,002 holdouts](reports/82-chain-barrier.md)
@@ -15,7 +17,7 @@
     python3 build_church.py ../church-growth
     python3 lookup.py --tail 000101100001101000011010
 
-**[A proposed exact BBλ(43)](reports/score43.md)** · The comparison gives a unique winner among 840,914,719 programs. At 45 and 46 bits, [a new rule for positive iterates](reports/iterate-classes.md) proves 53 further normalizations. The remaining full frontiers have [50 inputs at 45 bits](results/remaining45.csv) and [120 at 46 bits](results/remaining46.csv).
+**[A proposed exact BBλ(43)](reports/score43.md)** · The comparison gives a unique winner among 840,914,719 programs. At 45 and 46 bits, [a new rule for positive iterates](reports/iterate-classes.md) proves 53 further normalizations. After [the model and flow search](reports/90-model-results.md), the remaining full frontiers have [47 inputs at 45 bits](results/model_flow/remaining45.csv) and [114 at 46 bits](results/model_flow/remaining46.csv).
 
 **[Complete weak-head census at exactly 44 bits](reports/50-complete-head44.md)** · Of 1,573,331,752 closed programs, **1,571,466,839 halt** and **1,864,913 diverge** at weak head. For full beta-normalization, **1,567,074,167 halt** and **6,257,584 diverge**. [One case remains](results/open44.csv). [Original joint frontier](results/frontier44.csv) · [Reproduction](reports/40-survey44.md#replaying-the-evidence)
 
