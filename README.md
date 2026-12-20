@@ -1,5 +1,7 @@
 # Lambweh
 
+**Seven new decisions at 46 bits.** [Return bounds with unused arguments](reports/127-optional.md) settle six programs, including weak-head divergence of row 31. [A growing suffix](reports/128-boxes.md) settles row 53. [Row 33](reports/129-diagonal.md) remains open. Numbers refer to the [69-row input](results/arguments/remaining46.csv). [38 full questions](results/optional/remaining46.csv) · [13 weak-head questions](results/optional/head46.csv) · [Proof ledger](results/optional/proofs.json) · Replay with `python3 optional_returns.py`.
+
 **All three 45-bit composition cases resolved.** [Cases 11 and 12 normalize](reports/125-rigid-cuts.md) by splitting words at rigid variables. [Case 13 diverges under full normalization](reports/126-last-letter.md) by a loop that tracks the last letter. The numbers refer to the [14-row input](results/arguments/remaining45.csv). [Six full questions remain at 45 bits](results/composition/remaining45.csv) · [Proof ledger](results/composition/proofs.json) · Replay with `python3 composition_proofs.py`.
 
 **[Five full decisions at 45 bits and 24 at 46](reports/121-returns.md)** · The new calculus discovers bounds on return values and [a four-step grammar proof](reports/123-wrappers.md). Case 8 has a [53-digit output size](reports/122-swap.md). [Nine full questions at 45](results/returns/remaining45.csv) · [45 at 46](results/returns/remaining46.csv) · [Separate 46-bit head list](results/returns/head46.csv) · [Original composition reduction](reports/124-composition-rounds.md) · Replay with `python3 return_bounds.py`.

@@ -63,10 +63,12 @@ class ReturnTests(unittest.TestCase):
                     self.assertTrue(
                         json.loads(json.dumps(rb.prove(t))).items() <= p.items()
                     )
-            later = {
-                p["input"]: p["verdict"]
-                for p in json.loads((rb.ROOT / "composition/proofs.json").read_text())
-            }
+            later = {}
+            for name in ("composition", "optional"):
+                for p in json.loads((rb.ROOT / name / "proofs.json").read_text()):
+                    later[p["input"], p["mode"]] = p["verdict"]
+                    if p["mode"] == "head" and p["verdict"] == "diverge":
+                        later[p["input"], "full"] = "diverge"
             for name, count in (
                 ("remaining45", 9),
                 ("remaining46", 45),
@@ -77,8 +79,10 @@ class ReturnTests(unittest.TestCase):
                 self.assertEqual(len(rows), count)
                 for r in rows:
                     ans = db.lookup(r["input"])
-                    expected = later.get(r["input"], r["full"])
-                    self.assertEqual((ans["head"], ans["full"]), (r["head"], expected))
+                    for mode in ("head", "full"):
+                        self.assertEqual(
+                            ans[mode], later.get((r["input"], mode), r[mode])
+                        )
 
     def test_fault(self):
         program = rb.lift(blc.parse("010001101000011010"))

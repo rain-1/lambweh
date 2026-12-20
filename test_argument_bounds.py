@@ -62,7 +62,7 @@ class Arguments(unittest.TestCase):
             for p in ledger:
                 r = db.lookup(p["input"])
                 self.assertEqual((r["head"], r["full"]), ("diverge", "diverge"))
-            for n, counts in ((45, (45, 16, 0)), (46, (126, 22, 14))):
+            for n, counts in ((45, (45, 16, 0)), (46, (126, 23, 13))):
                 with (ab.ROOT / f"open{n}.csv").open() as f:
                     counts_db = Counter(
                         db.lookup(r["input"])["head"] for r in csv.DictReader(f)
