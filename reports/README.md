@@ -93,3 +93,5 @@ At 45 and 46 bits, [proving an iteration without knowing its length](iterate-cla
 76. [An exact, extensible lookup for both censuses](76-lookup.md) describes the compressed indexes, trusted overlays, performance and reproduction.
 77. [Can a self-applicable specializer rediscover pair?](77-mix.md) proves the optimal fixed binder probes and separates every default height. Scheme Specialization Lab generates the deciders.
 78. [The smallest divergence proof in an infinite family of tables](78-single-probe.md) replaces all one-probe tables by a bitset search, computes the exact minimum label count and realizes every finite pattern of successful counters.
+79. [Eliminating the table from divergence proof search](79-probe-order.md) gives a finite order representation and an exact decision procedure for the existence of a proof at any fixed probe budget.
+80. [The 68 holdouts and a strict hierarchy of probes](80-probes.md) gives exact minima, a family separating every level and an unbounded saving in labels from one extra probe.

@@ -41,6 +41,7 @@ import orbit
 import packing
 import pair_stack
 import passing
+import probe_order
 import relay
 import resolve
 import restart
@@ -292,6 +293,7 @@ def portfolio(mode, b, smt):
         yield {"rule": "chain", "height": 1}
     elif closed:
         yield attempt(2, single_probe.prove, t)
+        yield attempt(2, probe_order.quick, t)
     yield attempt(4, flows, mode, t, False)
     if full:
         yield attempt(2, templates, t, 100)
@@ -349,6 +351,9 @@ def portfolio(mode, b, smt):
     if closed:
         yield attempt(3, arrows.search, t)
     if smt:
+        if closed:
+            for k in (2, 3):
+                yield attempt(4, probe_order.synthesize, t, k, None, 1500)
         yield attempt(90, table, mode, b, t, closed)
 
 

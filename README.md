@@ -1,5 +1,7 @@
 # Lambweh
 
+**[How many probes does a divergence proof need?](reports/80-probes.md)** · [Finite order synthesis](reports/79-probe-order.md) classifies [all 68 witnesses](results/probes/holdouts.csv) and finds 2,121 additional two-probe proofs on the ledger panel. [Generated Scheme policy](results/probes/policy.scm)
+
 **[Rediscovering pair with Scheme Specialization Lab](reports/77-mix.md)** · A generated compiler and [a new divergence prover](reports/78-single-probe.md) that finds the smallest proof across all finite one-probe chains. [Measurements](results/mix/bench.json)
 
 **[Exact closed-term and Church lookup](reports/76-lookup.md)** · The [26 MB index](results/closed.blcdb) covers all 3,392,860,908 closed programs through 44 bits. Weak-head evaluation is decided throughout, including [a new census at 42 bits](reports/74-head42.md). Full normalization has [one open case](results/open44.csv). The optional companion adds the Church-input census through 44 bits and running maximum records through 37. [Decider comparison and a new three-label proof](reports/75-chain.md)

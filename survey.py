@@ -62,6 +62,7 @@ CLOSED_NO = {
     "chain",
     "reduced_chain",
     "single_probe",
+    "probe_order",
     "unary_pump",
     "delay_rates",
     "arrows",
@@ -140,6 +141,10 @@ def check(mode, b, p):
             p["lemma"] in {"two_drops", "cancel", "duplicate", "parity"}
             and nf_stacks.prove(b) == dict(p, rule="stack")
         )
+    elif r == "probe_order":
+        import probe_order
+
+        valid = probe_order.validate(t, p)
     elif r == "single_probe":
         import single_probe
 
