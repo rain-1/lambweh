@@ -97,3 +97,5 @@ At 45 and 46 bits, [proving an iteration without knowing its length](iterate-cla
 80. [The first failure of Tromp's operation can be arbitrarily late](80-tromp-map.md) embeds repeated self-application and constructs a closed normal starting point for every first failure.
 81. [How to remove the fourth child's outer calculation](81-tromp-transfer.md) proves two transfer laws and reduces R to one equivalent open test.
 82. [A normalizing term that must survive self-application](82-tromp-self.md) shows that divergence of (H x) (S x) or (H x) (H x) would settle the 44-bit holdout and proves the reversed cut normalizes.
+83. [U preserves normalization. Y does not.](83-tromp-order.md) gives the domain of U and a 52-bit normal Z such that Z Y normalizes and Y Z diverges.
+84. [Y U in two calls](84-tromp-relay.md) isolates a composition square, removes a repeated argument and reduces 56 calls to two open tests.

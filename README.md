@@ -1,6 +1,6 @@
 # Lambweh
 
-**[Tromp’s question about the 44-bit holdout](reports/77-tromp-size.md)** · The size of S has [11,912 digits](results/tromp-s.txt). [H normalizes](reports/78-tromp-bound.md). R remains open with [one equivalent test](reports/81-tromp-transfer.md) and [a necessary self-application](reports/82-tromp-self.md). The same operation admits [arbitrarily late first failures](reports/80-tromp-map.md). Run `python3 tromp.py` to replay the results.
+**[Tromp’s question about the 44-bit holdout](reports/77-tromp-size.md)** · The size of S has [11,912 digits](results/tromp-s.txt). [H normalizes](reports/78-tromp-bound.md). R remains open with [one equivalent test](reports/81-tromp-transfer.md) and [a necessary self-application](reports/82-tromp-self.md). The same operation admits [arbitrarily late first failures](reports/80-tromp-map.md). The [asymmetry theorem](reports/83-tromp-order.md) separates U and Y. [Two calls suffice for Y U](reports/84-tromp-relay.md). Replay with `python3 tromp.py`, `python3 tromp_order.py` and `python3 tromp_relay.py`.
 
 **[Exact closed-term and Church lookup](reports/76-lookup.md)** · The [26 MB index](results/closed.blcdb) covers all 3,392,860,908 closed programs through 44 bits. Weak-head evaluation is decided throughout, including [a new census at 42 bits](reports/74-head42.md). Full normalization has [one open case](results/open44.csv). The optional companion adds the Church-input census through 44 bits and running maximum records through 37. [Decider comparison and a new three-label proof](reports/75-chain.md)
 
