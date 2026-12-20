@@ -1,5 +1,7 @@
 # Lambweh research notes
 
+**[Automatic prover guide](provers/README.md)** · For a tour organized by algorithm, start here. Fifteen chapters explain how the provers search, why their verdicts follow and where their approaches differ.
+
 Notes 1–9 count weak-head call-by-name beta steps. Notes 10–16 study full beta-normal forms. Notes 17–37 develop automatic methods and study both questions at 43 bits. Notes 38–73 cover the 44-bit search. For the last holdout, start with the [short guide](inside-44.md) or the [proofs, data and experiments](73-holdout44.md). Each note states the scope of its claims. A search timeout is always inconclusive.
 
 At 45 and 46 bits, [proving an iteration without knowing its length](iterate-classes.md) gives 53 new normalization proofs from the archived frontiers.

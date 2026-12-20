@@ -1,5 +1,7 @@
 # Lambweh
 
+**[A guide to Lambweh's automatic provers](reports/provers/README.md)** · Fifteen chapters with worked examples, proof arguments, runnable checks and a comparison of which methods solve which problems.
+
 **[Recursive grammars resolve 12 more programs](reports/96-grammar-frontier.md)** · [Six states decide a whole word language](reports/94-word-grammar.md) · [Application becomes exponentiation and addition](reports/95-application-grammar.md) · [17 replayable proofs](results/grammars/proofs.json)
 
 **[Learning tables from failed proofs](reports/91-learn-flow.md)** · [Fourteen more programs resolved and fifteen exact colour minima](reports/92-learn-results.md) · [A two-parameter family with an exponential halting edge](reports/93-power-flow.md) · [Replayable proofs](results/learn_flow/proofs.json)
