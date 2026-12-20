@@ -12,6 +12,7 @@ from pathlib import Path
 
 import algebra
 import arrows
+import box_cycle
 import check_ctl
 import church_sets
 import closures
@@ -33,11 +34,10 @@ import normal_size
 import resolve
 import restart
 import rigid_branch
-import box_cycle
-import turn_period
 import stack_grade
 import tactics
 import tower_halt
+import turn_period
 import unary_pump
 from blc import encode, parse
 
@@ -58,6 +58,9 @@ FULL_NO = {
 }
 INDUCTIVE = {"inner", "internal", "symbolic", "peel"}
 CLOSED_NO = {
+    "head_stack42",
+    "chain",
+    "reduced_chain",
     "unary_pump",
     "delay_rates",
     "arrows",
@@ -129,7 +132,22 @@ def check(mode, b, p):
         full and r in HEAD_YES
     ):
         raise ValueError("wrong evaluation mode")
-    if r == "lambda":
+    if r == "head_stack42":
+        import nf_stacks
+
+        valid = (
+            p["lemma"] in {"two_drops", "cancel", "duplicate", "parity"}
+            and nf_stacks.prove(b) == dict(p, rule="stack")
+        )
+    elif r == "reduced_chain":
+        import chain
+
+        valid = chain.reduced(t) == p
+    elif r == "chain":
+        import chain
+
+        valid = chain.prove(t) == p
+    elif r == "lambda":
         valid = len(t) == 1
     elif r == "head_cost":
         valid = closures.count_steps(t, p.get("budget", 20000)) == (

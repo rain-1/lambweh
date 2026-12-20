@@ -88,3 +88,6 @@ At 45 and 46 bits, [proving an iteration without knowing its length](iterate-cla
 71. [Finding the exact calls behind a normalization proof](71-tests.md) — Four trailing B's are necessary and sufficient for preservation. A closed ordered input isolates each length in an infinite family of linear tests.
 72. [Six pairs inside the last 44-bit program](72-six-pairs.md) — A necessary subproblem is equivalent to 90 calls. An independent replay and four weakenings reduce them to twelve.
 73. [The last 44-bit program, from the census to two small tests](73-holdout44.md) — A map of the proofs and experiments, a factor shared by ten rows and a single cut that exposes two explicit calls.
+74. [Closing the weak-head gap at 42 bits](74-head42.md) checks the last 18 cases by recovering weak-head proofs from a full-normalization archive.
+75. [Compiling a divergence proof into three labels](75-chain.md) gives a strict subsumption, a uniform Church tail bound and paired decider measurements.
+76. [An exact, extensible lookup for both censuses](76-lookup.md) describes the compressed indexes, trusted overlays, performance and reproduction.

@@ -1,5 +1,12 @@
 # Lambweh
 
+**[Exact closed-term and Church lookup](reports/76-lookup.md)** · The [26 MB index](results/closed.blcdb) covers all 3,392,860,908 closed programs through 44 bits. Weak-head evaluation is decided throughout, including [a new census at 42 bits](reports/74-head42.md). Full normalization has [one open case](results/open44.csv). The optional companion adds the Church-input census through 44 bits and running maximum records through 37. [Decider comparison and a new three-label proof](reports/75-chain.md)
+
+    python3 lookup.py 0010 010001101000011010 00010001101000011010
+    # Optional, with the Church Growth repository alongside Lambweh
+    python3 build_church.py ../church-growth
+    python3 lookup.py --tail 000101100001101000011010
+
 **[A proposed exact BBλ(43)](reports/score43.md)** · The comparison gives a unique winner among 840,914,719 programs. At 45 and 46 bits, [a new rule for positive iterates](reports/iterate-classes.md) proves 53 further normalizations. The remaining full frontiers have [50 inputs at 45 bits](results/remaining45.csv) and [120 at 46 bits](results/remaining46.csv).
 
 **[Complete weak-head census at exactly 44 bits](reports/50-complete-head44.md)** · Of 1,573,331,752 closed programs, **1,571,466,839 halt** and **1,864,913 diverge** at weak head. For full beta-normalization, **1,567,074,167 halt** and **6,257,584 diverge**. [One case remains](results/open44.csv). [Original joint frontier](results/frontier44.csv) · [Reproduction](reports/40-survey44.md#replaying-the-evidence)

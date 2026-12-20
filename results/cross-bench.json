@@ -1,0 +1,850 @@
+{
+  "ledger": {
+    "terms": 12000,
+    "controls": 1232,
+    "new": 5,
+    "example": [
+      "01000110100001000110011100100100011010",
+      "01000110100001100101100011001001100010",
+      "010001101000011000011001000111100011010"
+    ],
+    "methods": {
+      "pump": {
+        "proved": 8670,
+        "cpu_ms": 2577.7,
+        "exclusive": 18,
+        "missed_by_chain": 6199,
+        "covered_by": []
+      },
+      "productive": {
+        "proved": 2925,
+        "cpu_ms": 51.5,
+        "exclusive": 0,
+        "missed_by_chain": 0,
+        "covered_by": [
+          "pair",
+          "reduced",
+          "alias",
+          "pair_reference",
+          "chain",
+          "flow0",
+          "flow1",
+          "union"
+        ]
+      },
+      "pair": {
+        "proved": 3456,
+        "cpu_ms": 33.2,
+        "exclusive": null,
+        "missed_by_chain": 0,
+        "covered_by": [
+          "reduced",
+          "alias",
+          "pair_reference",
+          "chain",
+          "flow0",
+          "flow1",
+          "union"
+        ]
+      },
+      "reduced": {
+        "proved": 9867,
+        "cpu_ms": 788.4,
+        "exclusive": 5,
+        "missed_by_chain": 6264,
+        "covered_by": []
+      },
+      "flow2": {
+        "proved": 11864,
+        "cpu_ms": 2991.3,
+        "exclusive": 33,
+        "missed_by_chain": 8263,
+        "covered_by": []
+      },
+      "alias": {
+        "proved": 11789,
+        "cpu_ms": 1937.4,
+        "exclusive": 29,
+        "missed_by_chain": 8186,
+        "covered_by": []
+      },
+      "weight": {
+        "proved": 2430,
+        "cpu_ms": 133.7,
+        "exclusive": 0,
+        "missed_by_chain": 925,
+        "covered_by": [
+          "reduced",
+          "union"
+        ]
+      },
+      "pair_reference": {
+        "proved": 3456,
+        "cpu_ms": 255.9,
+        "exclusive": null,
+        "missed_by_chain": 0,
+        "covered_by": [
+          "pair",
+          "reduced",
+          "alias",
+          "chain",
+          "flow0",
+          "flow1",
+          "union"
+        ]
+      },
+      "chain2": {
+        "proved": 1625,
+        "cpu_ms": 295.0,
+        "exclusive": null,
+        "missed_by_chain": 0,
+        "covered_by": [
+          "reduced",
+          "alias",
+          "chain",
+          "union"
+        ]
+      },
+      "chain3": {
+        "proved": 1588,
+        "cpu_ms": 447.5,
+        "exclusive": null,
+        "missed_by_chain": 0,
+        "covered_by": [
+          "reduced",
+          "alias",
+          "chain",
+          "union"
+        ]
+      },
+      "identity": {
+        "proved": 0,
+        "cpu_ms": 603.8,
+        "exclusive": null,
+        "missed_by_chain": 0,
+        "covered_by": []
+      },
+      "chain": {
+        "proved": 3603,
+        "cpu_ms": 431.9,
+        "exclusive": 0,
+        "missed_by_chain": 0,
+        "covered_by": [
+          "reduced",
+          "alias",
+          "union"
+        ]
+      },
+      "flow0": {
+        "proved": 10043,
+        "cpu_ms": 1213.5,
+        "exclusive": 0,
+        "missed_by_chain": 6483,
+        "covered_by": [
+          "alias",
+          "flow1"
+        ]
+      },
+      "flow1": {
+        "proved": 11405,
+        "cpu_ms": 2164.1,
+        "exclusive": 0,
+        "missed_by_chain": 7811,
+        "covered_by": [
+          "alias"
+        ]
+      },
+      "union": {
+        "proved": 4528,
+        "cpu_ms": 297.8,
+        "exclusive": null,
+        "missed_by_chain": 925,
+        "covered_by": [
+          "reduced"
+        ]
+      }
+    },
+    "schedule": [
+      {
+        "stages": [
+          [
+            "flow1",
+            11405
+          ],
+          [
+            "flow0",
+            0
+          ],
+          [
+            "pump",
+            347
+          ],
+          [
+            "weight",
+            37
+          ],
+          [
+            "pair",
+            0
+          ],
+          [
+            "reduced",
+            52
+          ],
+          [
+            "chain",
+            0
+          ],
+          [
+            "flow2",
+            117
+          ],
+          [
+            "alias",
+            29
+          ]
+        ],
+        "cpu_ms": 4374.0
+      },
+      {
+        "stages": [
+          [
+            "pair",
+            3456
+          ],
+          [
+            "weight",
+            1053
+          ],
+          [
+            "flow0",
+            5932
+          ],
+          [
+            "flow1",
+            1045
+          ],
+          [
+            "flow2",
+            407
+          ],
+          [
+            "alias",
+            68
+          ],
+          [
+            "pump",
+            21
+          ],
+          [
+            "reduced",
+            5
+          ],
+          [
+            "chain",
+            0
+          ]
+        ],
+        "cpu_ms": 3676.8
+      },
+      {
+        "stages": [
+          [
+            "pair",
+            3456
+          ],
+          [
+            "flow1",
+            7949
+          ],
+          [
+            "weight",
+            81
+          ],
+          [
+            "pump",
+            303
+          ],
+          [
+            "reduced",
+            52
+          ],
+          [
+            "chain",
+            0
+          ],
+          [
+            "flow2",
+            117
+          ],
+          [
+            "alias",
+            29
+          ]
+        ],
+        "cpu_ms": 3850.6
+      }
+    ]
+  },
+  "42": {
+    "terms": 4751,
+    "controls": 148,
+    "new": 52,
+    "example": [
+      "010001010011000101000011000011100111000110",
+      "010001100001110100001001001100110011000110",
+      "010001100001110100001100110011001001000110"
+    ],
+    "methods": {
+      "pump": {
+        "proved": 0,
+        "cpu_ms": 3096.4,
+        "exclusive": 0,
+        "missed_by_chain": 0,
+        "covered_by": []
+      },
+      "productive": {
+        "proved": 0,
+        "cpu_ms": 21.4,
+        "exclusive": 0,
+        "missed_by_chain": 0,
+        "covered_by": []
+      },
+      "pair": {
+        "proved": 113,
+        "cpu_ms": 13.6,
+        "exclusive": null,
+        "missed_by_chain": 0,
+        "covered_by": [
+          "reduced",
+          "flow2",
+          "alias",
+          "pair_reference",
+          "chain",
+          "flow0",
+          "flow1",
+          "union"
+        ]
+      },
+      "reduced": {
+        "proved": 1852,
+        "cpu_ms": 396.4,
+        "exclusive": 52,
+        "missed_by_chain": 1655,
+        "covered_by": []
+      },
+      "flow2": {
+        "proved": 3967,
+        "cpu_ms": 3537.2,
+        "exclusive": 231,
+        "missed_by_chain": 3823,
+        "covered_by": []
+      },
+      "alias": {
+        "proved": 3977,
+        "cpu_ms": 1972.6,
+        "exclusive": 213,
+        "missed_by_chain": 3790,
+        "covered_by": []
+      },
+      "weight": {
+        "proved": 704,
+        "cpu_ms": 56.3,
+        "exclusive": 0,
+        "missed_by_chain": 597,
+        "covered_by": [
+          "reduced",
+          "union"
+        ]
+      },
+      "pair_reference": {
+        "proved": 113,
+        "cpu_ms": 102.5,
+        "exclusive": null,
+        "missed_by_chain": 0,
+        "covered_by": [
+          "pair",
+          "reduced",
+          "flow2",
+          "alias",
+          "chain",
+          "flow0",
+          "flow1",
+          "union"
+        ]
+      },
+      "chain2": {
+        "proved": 85,
+        "cpu_ms": 118.1,
+        "exclusive": null,
+        "missed_by_chain": 0,
+        "covered_by": [
+          "reduced",
+          "chain",
+          "union"
+        ]
+      },
+      "chain3": {
+        "proved": 81,
+        "cpu_ms": 184.1,
+        "exclusive": null,
+        "missed_by_chain": 0,
+        "covered_by": [
+          "reduced",
+          "chain2",
+          "chain",
+          "union"
+        ]
+      },
+      "identity": {
+        "proved": 0,
+        "cpu_ms": 261.5,
+        "exclusive": null,
+        "missed_by_chain": 0,
+        "covered_by": []
+      },
+      "chain": {
+        "proved": 197,
+        "cpu_ms": 262.4,
+        "exclusive": 0,
+        "missed_by_chain": 0,
+        "covered_by": [
+          "reduced",
+          "union"
+        ]
+      },
+      "flow0": {
+        "proved": 1571,
+        "cpu_ms": 511.9,
+        "exclusive": 2,
+        "missed_by_chain": 1438,
+        "covered_by": []
+      },
+      "flow1": {
+        "proved": 2851,
+        "cpu_ms": 1918.4,
+        "exclusive": 2,
+        "missed_by_chain": 2688,
+        "covered_by": []
+      },
+      "union": {
+        "proved": 794,
+        "cpu_ms": 165.7,
+        "exclusive": null,
+        "missed_by_chain": 597,
+        "covered_by": [
+          "reduced"
+        ]
+      }
+    },
+    "schedule": [
+      {
+        "stages": [
+          [
+            "flow1",
+            2851
+          ],
+          [
+            "flow0",
+            3
+          ],
+          [
+            "pump",
+            0
+          ],
+          [
+            "weight",
+            319
+          ],
+          [
+            "pair",
+            0
+          ],
+          [
+            "reduced",
+            540
+          ],
+          [
+            "chain",
+            0
+          ],
+          [
+            "flow2",
+            609
+          ],
+          [
+            "alias",
+            213
+          ]
+        ],
+        "cpu_ms": 5557.6
+      },
+      {
+        "stages": [
+          [
+            "pair",
+            113
+          ],
+          [
+            "weight",
+            676
+          ],
+          [
+            "flow0",
+            1416
+          ],
+          [
+            "flow1",
+            968
+          ],
+          [
+            "flow2",
+            1016
+          ],
+          [
+            "alias",
+            294
+          ],
+          [
+            "pump",
+            0
+          ],
+          [
+            "reduced",
+            52
+          ],
+          [
+            "chain",
+            0
+          ]
+        ],
+        "cpu_ms": 4077.9
+      },
+      {
+        "stages": [
+          [
+            "pair",
+            113
+          ],
+          [
+            "flow1",
+            2738
+          ],
+          [
+            "weight",
+            319
+          ],
+          [
+            "pump",
+            0
+          ],
+          [
+            "reduced",
+            540
+          ],
+          [
+            "chain",
+            0
+          ],
+          [
+            "flow2",
+            610
+          ],
+          [
+            "alias",
+            213
+          ]
+        ],
+        "cpu_ms": 5112.2
+      }
+    ]
+  },
+  "mixed": {
+    "terms": 2110,
+    "controls": 225,
+    "new": 4,
+    "example": [
+      "01000100010110110110000001101100100010001100110001100001110100001000110011000110000111010",
+      "0101000110010101000011010010010101000010001100110001100001110100001100101010000110100100101010",
+      "0101000101000110100100110101000010100100110000001100111010100100010100100110000001100111010100001010001101001001101010"
+    ],
+    "methods": {
+      "pump": {
+        "proved": 749,
+        "cpu_ms": 783.4,
+        "exclusive": 6,
+        "missed_by_chain": 502,
+        "covered_by": []
+      },
+      "productive": {
+        "proved": 600,
+        "cpu_ms": 9.6,
+        "exclusive": 0,
+        "missed_by_chain": 0,
+        "covered_by": [
+          "pair",
+          "reduced",
+          "alias",
+          "pair_reference",
+          "chain",
+          "flow0",
+          "flow1",
+          "union"
+        ]
+      },
+      "pair": {
+        "proved": 633,
+        "cpu_ms": 5.7,
+        "exclusive": null,
+        "missed_by_chain": 0,
+        "covered_by": [
+          "reduced",
+          "alias",
+          "pair_reference",
+          "chain",
+          "flow0",
+          "flow1",
+          "union"
+        ]
+      },
+      "reduced": {
+        "proved": 1605,
+        "cpu_ms": 238.9,
+        "exclusive": 4,
+        "missed_by_chain": 924,
+        "covered_by": []
+      },
+      "flow2": {
+        "proved": 1843,
+        "cpu_ms": 514.5,
+        "exclusive": 15,
+        "missed_by_chain": 1164,
+        "covered_by": []
+      },
+      "alias": {
+        "proved": 1814,
+        "cpu_ms": 342.2,
+        "exclusive": 7,
+        "missed_by_chain": 1133,
+        "covered_by": []
+      },
+      "weight": {
+        "proved": 501,
+        "cpu_ms": 25.0,
+        "exclusive": 0,
+        "missed_by_chain": 151,
+        "covered_by": [
+          "reduced",
+          "union"
+        ]
+      },
+      "pair_reference": {
+        "proved": 633,
+        "cpu_ms": 46.9,
+        "exclusive": null,
+        "missed_by_chain": 0,
+        "covered_by": [
+          "pair",
+          "reduced",
+          "alias",
+          "chain",
+          "flow0",
+          "flow1",
+          "union"
+        ]
+      },
+      "chain2": {
+        "proved": 310,
+        "cpu_ms": 53.2,
+        "exclusive": null,
+        "missed_by_chain": 0,
+        "covered_by": [
+          "reduced",
+          "alias",
+          "chain",
+          "union"
+        ]
+      },
+      "chain3": {
+        "proved": 307,
+        "cpu_ms": 87.1,
+        "exclusive": null,
+        "missed_by_chain": 0,
+        "covered_by": [
+          "reduced",
+          "alias",
+          "weight",
+          "chain",
+          "union"
+        ]
+      },
+      "identity": {
+        "proved": 0,
+        "cpu_ms": 105.0,
+        "exclusive": null,
+        "missed_by_chain": 0,
+        "covered_by": []
+      },
+      "chain": {
+        "proved": 681,
+        "cpu_ms": 76.7,
+        "exclusive": 0,
+        "missed_by_chain": 0,
+        "covered_by": [
+          "reduced",
+          "alias",
+          "union"
+        ]
+      },
+      "flow0": {
+        "proved": 1547,
+        "cpu_ms": 286.0,
+        "exclusive": 0,
+        "missed_by_chain": 881,
+        "covered_by": [
+          "alias",
+          "flow1"
+        ]
+      },
+      "flow1": {
+        "proved": 1745,
+        "cpu_ms": 405.4,
+        "exclusive": 0,
+        "missed_by_chain": 1067,
+        "covered_by": [
+          "alias"
+        ]
+      },
+      "union": {
+        "proved": 832,
+        "cpu_ms": 48.9,
+        "exclusive": null,
+        "missed_by_chain": 151,
+        "covered_by": [
+          "reduced"
+        ]
+      }
+    },
+    "schedule": [
+      {
+        "stages": [
+          [
+            "flow1",
+            1745
+          ],
+          [
+            "flow0",
+            0
+          ],
+          [
+            "pump",
+            54
+          ],
+          [
+            "weight",
+            12
+          ],
+          [
+            "pair",
+            0
+          ],
+          [
+            "reduced",
+            22
+          ],
+          [
+            "chain",
+            0
+          ],
+          [
+            "flow2",
+            32
+          ],
+          [
+            "alias",
+            7
+          ]
+        ],
+        "cpu_ms": 677.2
+      },
+      {
+        "stages": [
+          [
+            "pair",
+            633
+          ],
+          [
+            "weight",
+            193
+          ],
+          [
+            "flow0",
+            795
+          ],
+          [
+            "flow1",
+            141
+          ],
+          [
+            "flow2",
+            87
+          ],
+          [
+            "alias",
+            13
+          ],
+          [
+            "pump",
+            6
+          ],
+          [
+            "reduced",
+            4
+          ],
+          [
+            "chain",
+            0
+          ]
+        ],
+        "cpu_ms": 544.8
+      },
+      {
+        "stages": [
+          [
+            "pair",
+            633
+          ],
+          [
+            "flow1",
+            1112
+          ],
+          [
+            "weight",
+            17
+          ],
+          [
+            "pump",
+            49
+          ],
+          [
+            "reduced",
+            22
+          ],
+          [
+            "chain",
+            0
+          ],
+          [
+            "flow2",
+            32
+          ],
+          [
+            "alias",
+            7
+          ]
+        ],
+        "cpu_ms": 554.8
+      }
+    ]
+  }
+}

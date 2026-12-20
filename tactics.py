@@ -8,6 +8,7 @@ import algebra
 import arrows
 import beta_types
 import block_halt
+import chain
 import church_sets
 import closures
 import composing
@@ -18,18 +19,18 @@ import delay_rates
 import demand
 import doubling
 import eager_nf
+import erase_cycle
 import exponent_stack
 import find_nonerasing
 import finite_actions
 import flow
-import erase_cycle
 import forcing_chain
 import forwarding
 import gain
 import indexed
 import induction
-import iteration
 import iterate_classes
+import iteration
 import neutral
 import nf_flow
 import nf_powers
@@ -37,9 +38,9 @@ import nf_reduce
 import nf_table
 import normal_size
 import orbit
-import passing
 import packing
 import pair_stack
+import passing
 import relay
 import resolve
 import restart
@@ -286,11 +287,15 @@ def portfolio(mode, b, smt):
     closed = not algebra.free(t)
     if not full and len(t) == 1:
         yield {"rule": "lambda"}
+    if closed and chain.pair(t) == 0:
+        yield {"rule": "chain", "height": 1}
     yield attempt(4, flows, mode, t, False)
     if full:
         yield attempt(2, templates, t, 100)
     if closed:
         yield attempt(2, weight.prove, b)
+        yield attempt(2, chain.reduced, t)
+        yield attempt(2, chain.prove, t)
     if full:
         yield attempt(3, templates, t, 4000)
         yield attempt(2, normalize, t, normal_size.trees, 6000)

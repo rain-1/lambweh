@@ -140,6 +140,7 @@ struct Filter : Machine {
     return 1;
   }
 };
+#ifndef LAMBWEH_FILTER_LIBRARY
 int main(int argc, char **argv) {
   bool head = argc == 3 && std::strcmp(argv[2], "--head") == 0;
   bool classified = argc == 3 && std::strcmp(argv[2], "--classified") == 0;
@@ -176,3 +177,4 @@ int main(int argc, char **argv) {
     fprintf(stderr, "%d=%llu ", i, (unsigned long long)counts[i]);
   fprintf(stderr, "max=%d\n", largest);
 }
+#endif
