@@ -120,3 +120,6 @@ At 45 and 46 bits, [proving an iteration without knowing its length](iterate-cla
 101. [Two heads with fifteen arguments](101-neighbours.md) compares the 44-bit holdout to a 45-bit relative and records nine new decisions at 45–46 bits.
 102. [A 47-bit program takes 149 digits of work to print 151 bits](102-deep47.md) reconstructs the output and compares proof size and exact runtime in a sample of 6,321 programs.
 103. [Five different squaring operations hiding in 47 bits](103-fixed-iterate.md) reduces five programs to 256 iterations apiece and counts their full outputs by tracking how far variable references move under binders.
+104. [All 261 children ask the same question](104-all-children.md) isolates a single closed factor equivalent to each argument of the wide head in 45-bit case 22.
+105. [A binomial tree inside 45 bits](105-return-fan.md) finds 256 disjoint paths and verifies a 110-digit number of successive rounds with a reusable graph transformation.
+106. [A different 47-bit record question](106-runtime.md) bounds ordinary normal-order steps from below by counting how many times a binder can copy its operand.

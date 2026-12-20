@@ -2,6 +2,8 @@
 
 *Lambweh note 101 · Comparing the last 44-bit holdout with the next two sizes*
 
+Follow-up on row 22 · [All 261 children ask the same question](104-all-children.md) · [A binomial tree inside 45 bits](105-return-fan.md)
+
 The [44-bit mystery](inside-44.md) has a near neighbour that takes even longer to expose its head. **The 45-bit neighbour has no full β-normal form.** The 44-bit original remains open. This comparison separates two kinds of difficulty that a head trace alone cannot distinguish.
 
 Use $D=\lambda x.xx$. Write $H$ with an extra parameter $x$ for the variable captured inside $F$. Numbers in parentheses refer to one-based data rows of the earlier [45-bit](../results/grammars/remaining45.csv) and [46-bit](../results/grammars/remaining46.csv) frontiers.

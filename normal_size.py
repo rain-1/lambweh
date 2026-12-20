@@ -16,6 +16,33 @@ class Limit(Exception):
     """Out of resources. No conclusion."""
 
 
+def copy_bound(term):
+    """Return v,d such that normal order has at most v*d**k variables at step k.
+
+    Closed de Bruijn syntax only. See note 106 for the binder argument.
+    """
+    stack = []
+    variables, degree = 0, 1
+
+    def visit(t):
+        nonlocal variables, degree
+        if type(t) == int:
+            if not 0 <= t < len(stack):
+                raise ValueError("open term")
+            variables += 1
+            stack[~t] += 1
+        elif len(t) == 1:
+            stack.append(0)
+            visit(t[0])
+            degree = max(degree, stack.pop())
+        else:
+            visit(t[0])
+            visit(t[1])
+
+    visit(term)
+    return variables, degree
+
+
 def trees(term, limit=150000, *, witness_bits=None):
     """Optionally return (Size, normal form) within a specified output bound."""
     nodes = []

@@ -2,6 +2,8 @@
 
 I = (0,)
 D = ((0, 0),)
+# λx.(λy.x y)x. Contracting inside its binder gives D (note 106).
+EXPANDED_D = ((((1, 0),), 0),)
 
 
 def app(t):
@@ -13,7 +15,7 @@ def lam(t):
 
 
 def search(t):
-    if not app(t) or t[0] != D or not lam(t[1]):
+    if not app(t) or t[0] not in (D, EXPANDED_D) or not lam(t[1]):
         return
     a = t[1][0]
     r = 0
