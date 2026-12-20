@@ -95,3 +95,5 @@ At 45 and 46 bits, [proving an iteration without knowing its length](iterate-cla
 78. [The smallest divergence proof in an infinite family of tables](78-single-probe.md) replaces all one-probe tables by a bitset search, computes the exact minimum label count and realizes every finite pattern of successful counters.
 79. [Eliminating the table from divergence proof search](79-probe-order.md) gives a finite order representation and an exact decision procedure for the existence of a proof at any fixed probe budget.
 80. [The 68 holdouts and a strict hierarchy of probes](80-probes.md) gives exact minima, a family separating every level and an unbounded saving in labels from one extra probe.
+81. [Five 25-bit divergers outside every finite monotone chain](81-five-at-25.md) gives the sharp minimum, a common proof, two permanent failures and a standalone exhaustive check.
+82. [Testing the other direction on 4,002 divergers](82-chain-barrier.md) finds 403 additional proofs, excludes all finite chains on 3,216 terms and isolates 383 open cases.

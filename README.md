@@ -1,5 +1,7 @@
 # Lambweh
 
+**[Finite-chain proofs of divergence in binary lambda calculus](output/pdf/finite-chains.pdf)** · [Paper source](paper/finite-chains.md) · [Five minimal 25-bit counterexamples](reports/81-five-at-25.md) · [Three probes and the 4,002 holdouts](reports/82-chain-barrier.md)
+
 **[How many probes does a divergence proof need?](reports/80-probes.md)** · [Finite order synthesis](reports/79-probe-order.md) classifies [all 68 witnesses](results/probes/holdouts.csv) and finds 2,121 additional two-probe proofs on the ledger panel. [Generated Scheme policy](results/probes/policy.scm)
 
 **[Rediscovering pair with Scheme Specialization Lab](reports/77-mix.md)** · A generated compiler and [a new divergence prover](reports/78-single-probe.md) that finds the smallest proof across all finite one-probe chains. [Measurements](results/mix/bench.json)
