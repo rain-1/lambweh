@@ -123,3 +123,5 @@ At 45 and 46 bits, [proving an iteration without knowing its length](iterate-cla
 104. [All 261 children ask the same question](104-all-children.md) isolates a single closed factor equivalent to each argument of the wide head in 45-bit case 22.
 105. [A binomial tree inside 45 bits](105-return-fan.md) finds 256 disjoint paths and verifies a 110-digit number of successive rounds with a reusable graph transformation.
 106. [A different 47-bit record question](106-runtime.md) bounds ordinary normal-order steps from below by counting how many times a binder can copy its operand.
+107. [The binomial tree never ends](107-infinite-fan.md) proves full divergence of 45-bit case 22 by discovering eight stack summaries and a growing chain of unary returns.
+108. [A clock that multiplies by about 54 trillion](108-fan-clock.md) derives an exact second-order recurrence for the gaps between checkpoints of the infinite tree.

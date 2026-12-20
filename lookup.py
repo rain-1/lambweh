@@ -68,11 +68,11 @@ class Index:
                     )
         # Later proofs extend the archived frontiers without changing their digests.
         self.proofs = {}
-        for folder in ("model_flow", "learn_flow", "grammars", "branches"):
+        for folder in ("model_flow", "learn_flow", "grammars", "branches", "fans"):
             path = f"{folder}/proofs.json"
             for r in json.loads((ROOT / "results" / path).read_text()):
                 value = (
-                    r["verdict"] if folder in ("grammars", "branches") else "diverge"
+                    r["verdict"] if folder in ("grammars", "branches", "fans") else "diverge"
                 )
                 self.proofs.setdefault(r["input"], []).append((r["mode"], value, path))
         path = "branches/panel47.jsonl.gz"
