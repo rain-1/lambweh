@@ -1,0 +1,55 @@
+[
+  {
+    "input": "010001101000011000011100000011100111001111010",
+    "row": 11,
+    "mode": "full",
+    "order": [
+      1,
+      1,
+      0
+    ],
+    "power": 1,
+    "rule": "rigid cuts",
+    "verdict": "halt",
+    "goals": 62084,
+    "edges": 266724,
+    "height": 9400,
+    "payloads": 11446,
+    "longest": 3354
+  },
+  {
+    "input": "010001101000011000011100000011110011100111010",
+    "row": 12,
+    "mode": "full",
+    "order": [
+      0,
+      1,
+      1
+    ],
+    "power": 1,
+    "rule": "rigid cuts",
+    "verdict": "halt",
+    "goals": 9469,
+    "edges": 43594,
+    "height": 303,
+    "payloads": 3145,
+    "longest": 69
+  },
+  {
+    "input": "010001101000011000011100111000000111001111010",
+    "row": 13,
+    "mode": "full",
+    "order": [
+      1,
+      0
+    ],
+    "power": 2,
+    "rule": "recurrent factor",
+    "verdict": "diverge",
+    "pairs": [
+      "Qh",
+      "bb",
+      "Qb"
+    ]
+  }
+]

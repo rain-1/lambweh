@@ -141,3 +141,5 @@ At 45 and 46 bits, [proving an iteration without knowing its length](iterate-cla
 122. [A 45-bit program with a 53-digit output size](122-swap.md) proves normalization twice and counts the index shifts in a compact word calculation.
 123. [Let a failed call propose the next lemma](123-wrappers.md) discovers a grammar for case 10 and measures the reach of the head and full application calculi.
 124. [Three open programs become one finite-round problem](124-composition-rounds.md) reduces cases 11–13 to a demand tree and proves termination of an entire class of branches.
+125. [Two rigid variables can hide an arbitrarily large calculation](125-rigid-cuts.md) proves full normalization of cases 11 and 12 by cutting composition words, with proof heights 9,400 and 303.
+126. [An infinite reduction that remembers one letter](126-last-letter.md) proves full divergence of case 13 and an infinite family by following three adjacent pairs.

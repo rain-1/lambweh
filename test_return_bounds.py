@@ -63,6 +63,10 @@ class ReturnTests(unittest.TestCase):
                     self.assertTrue(
                         json.loads(json.dumps(rb.prove(t))).items() <= p.items()
                     )
+            later = {
+                p["input"]: p["verdict"]
+                for p in json.loads((rb.ROOT / "composition/proofs.json").read_text())
+            }
             for name, count in (
                 ("remaining45", 9),
                 ("remaining46", 45),
@@ -73,7 +77,8 @@ class ReturnTests(unittest.TestCase):
                 self.assertEqual(len(rows), count)
                 for r in rows:
                     ans = db.lookup(r["input"])
-                    self.assertEqual((ans["head"], ans["full"]), (r["head"], r["full"]))
+                    expected = later.get(r["input"], r["full"])
+                    self.assertEqual((ans["head"], ans["full"]), (r["head"], expected))
 
     def test_fault(self):
         program = rb.lift(blc.parse("010001101000011010"))
