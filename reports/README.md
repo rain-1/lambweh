@@ -113,3 +113,6 @@ At 45 and 46 bits, [proving an iteration without knowing its length](iterate-cla
 96. [The domain of h has a fixed part and a six-test part](96-tromp-domain.md) proves that normalization of h alone forces the shared premise and extracts four tests for h itself.
 97. [Four boxes suffice and three do not](97-tromp-boxes.md) gives sharp depth separations and a 561-call proof reducing the entire smallest row to normalization of h.
 98. [A repeated operation inside the larger argument](98-tromp-arguments.md) reconstructs both parameters, simplifies the larger one and gives a common family of argument tests.
+99. [What can we reuse when a term appears twice?](99-graph-bank.md) describes the interned closure graph, replayed proof bank and a comparison on 404 archived hard goals.
+100. [When one unknown blocks a loop proof](100-graph-induction.md) derives two growing divergence proofs automatically by finding a common induction on a stack prefix.
+101. [Four nested returns share one 22-parameter pattern](101-graph-returns.md) gives replayable symbolic families of 2, 8, 26 and 80 heads and measures sharing in the 44-bit holdout.
