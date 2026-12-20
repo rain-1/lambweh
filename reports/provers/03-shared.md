@@ -70,3 +70,5 @@ assert shared.search((((0,),), omega), True)["cycle"] == 0
 ```
 
 On the deliberately difficult [specialist head panel](../87-reach.md) this method led with 15 recovered verdicts. Its key advantage over a whole-state loop test is that an enclosing expression may keep growing while a necessary subrequest repeats.
+
+What if we evaluate both sides eagerly? [Application tables](16-calls.md) explain when an active call still proves divergence and how to check the effect of erasure.

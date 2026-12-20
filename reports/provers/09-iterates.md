@@ -63,3 +63,5 @@ print(p)
 ```
 
 On the original 45–46-bit full frontiers this search closed 53 inputs, 29 of them also open at weak head. Of the 53, **42 actually used induction**. The others quantify a separate benefit of choosing a good representation for closures. Nine judgments measure work in this language of proofs. They give no estimate of the number of β-steps.
+
+[Chapter 17](17-closure.md) shows how the fixed-iterate recognizer first proves a law for arguments fixing the identity, then switches to a separate induction when the argument becomes a fresh variable.

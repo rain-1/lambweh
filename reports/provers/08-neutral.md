@@ -63,3 +63,5 @@ assert neutral.calculate(((0,), (0,)))[0] == 4  # I I
 ```
 
 The small first example already needs a shift. In [pilot case 251](../10-bblambda.md) outward-rounded arithmetic established that the size integer has 535,167,167 decimal digits. A separate modular run checked trailing digits. An interval proving a digit count is different evidence from an exact integer. The central benefit here is that the **existence proof** can finish without expanding either one.
+
+For two later examples see [chapter 17](17-closure.md). Its fixed iterates count shifts of unapplied copies, and its swap calculation composes reusable summaries of two neutral payloads.

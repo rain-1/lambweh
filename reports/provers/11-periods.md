@@ -57,3 +57,5 @@ for bits, kind, steps, leaves in [
 ```
 
 This tests the translation and seeds only. Full replay needs C++17 and the large runs described in [note 56](../56-turn-period.md). It rebuilds the pattern from the saved cut and period, bypassing trace discovery. Cut and period are bounded by 200 million and 50 million transitions respectively. These transitions count tree actions, each possibly representing several contractions. Failure to find a suitable period leaves the goal open. The reusable part is the test for an invariant pair over an arbitrary untouched stack.
+
+When a period fails because each visit builds a new argument, try proving what that argument does. [Stack summaries](18-fan.md), [tower cancellation](19-towers.md) and [forwarding](20-forwarding.md) give three ways to do this.

@@ -64,3 +64,5 @@ print(p)
 ## Why this matters for functions
 
 Iterate λa.a F starting from F using any Church numeral. The indices go 0, 1, 2, 4, 16, 65,536, … . The grammar proves totality uniformly. A separate [occurrence count](../95-application-grammar.md#a-connection-to-fast-growing-functions) shows how the normal form grows. The index, output length and evaluation cost are three different quantities. This certificate only needs existence. A failed syntactic search leaves all three questions open.
+
+For a different closure theorem see [positive numerals and stored argument lists](17-closure.md). When a grammar contains both halters and divergers, [composition factors](24-composition.md) can distinguish them.

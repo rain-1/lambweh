@@ -55,3 +55,5 @@ Taking no jumps gives the residual itself. Confluence ensures every reduct of a 
 ## What did the grammar buy?
 
 [Seven sources](../96-grammar-frontier.md) yielded full negative certificates, five also at weak head. **All seven already passed ordinary flow at the chosen prefix.** Prefix search supplied the individual wins. Recursive productions gave an infinite language for each residual. One example admitted 46 jumps while keeping exactly 131 full evaluation sites. This search gives no maximality guarantee and no general map back to equally small source programs. The [word](12-words.md) and [application](13-application.md) grammars are the stronger examples of several original holdouts sharing one proof.
+
+[Chapter 21](21-lemmas.md) takes a different route to a recursive grammar. A failed proof obligation suggests a production, which generates its own new obligation.

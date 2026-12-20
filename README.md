@@ -1,5 +1,7 @@
 # Lambweh
 
+**[A guide to Lambweh's automatic provers](reports/provers/README.md)** · Twenty-four chapters with worked examples, proofs and runnable checks. The nine newer chapters cover [application tables](reports/provers/16-calls.md), [stack induction](reports/provers/19-towers.md), [automatic lemma discovery](reports/provers/21-lemmas.md), [return sets with erasure](reports/provers/23-returns.md) and [composition proofs](reports/provers/24-composition.md), among other methods.
+
 **Seven new decisions at 46 bits.** [Return bounds with unused arguments](reports/127-optional.md) settle six programs, including weak-head divergence of row 31. [A growing suffix](reports/128-boxes.md) settles row 53. [Row 33](reports/129-diagonal.md) remains open. Numbers refer to the [69-row input](results/arguments/remaining46.csv). [38 full questions](results/optional/remaining46.csv) · [13 weak-head questions](results/optional/head46.csv) · [Proof ledger](results/optional/proofs.json) · Replay with `python3 optional_returns.py`.
 
 **All three 45-bit composition cases resolved.** [Cases 11 and 12 normalize](reports/125-rigid-cuts.md) by splitting words at rigid variables. [Case 13 diverges under full normalization](reports/126-last-letter.md) by a loop that tracks the last letter. The numbers refer to the [14-row input](results/arguments/remaining45.csv). [Six full questions remain at 45 bits](results/composition/remaining45.csv) · [Proof ledger](results/composition/proofs.json) · Replay with `python3 composition_proofs.py`.
@@ -21,8 +23,6 @@
 **[149 digits of work for 151 bits of output](reports/102-deep47.md)** · The initial 47-bit scan covers 10,275,069,737 closed programs. A targeted follow-up proves 3,666 full divergences and 37 normalizations in a [sample of 6,321](results/branches/panel47.jsonl.gz). [Five 47-bit programs that act like squaring](reports/103-fixed-iterate.md) · [Exact costs for 30 normalizers](results/branches/costs47.csv) · Run `python3 branch_frontier.py` and `python3 deep47.py` to replay the new evidence.
 
 **[Six ordinal records in 38 bits](reports/97-ordinals.md)** · The first six entries of Tromp’s proposed sequence survive an exhaustive search of 82,811,806 programs. [Replay ledger](results/ordinals.csv)
-
-**[A guide to Lambweh's automatic provers](reports/provers/README.md)** · Fifteen chapters with worked examples, proof arguments, runnable checks and a comparison of which methods solve which problems.
 
 **[Recursive grammars resolve 12 more programs](reports/96-grammar-frontier.md)** · [Six states decide a whole word language](reports/94-word-grammar.md) · [Application becomes exponentiation and addition](reports/95-application-grammar.md) · [17 replayable proofs](results/grammars/proofs.json)
 

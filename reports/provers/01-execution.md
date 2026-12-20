@@ -56,3 +56,11 @@ p = dag.certificate(bits)
 assert dag.validate(bits, p) and len(p["rows"]) == 379
 assert p["steps"] == closures.count_steps(blc.parse(bits))[0] == 125557300843682497
 ```
+
+## Extending the count through a full normal form
+
+The [normal-order counter](../../normal_size.py) has two tasks. Compute the operator's weak head at cost $j$. For a rigid head keep the operand suspended and charge just $j$. For a lambda, close the body with the **unevaluated** operand, obtain the next weak head at cost $k$ and charge $j+1+k$. Looking up a substitution costs zero.
+
+For readback, open a lambda on a fresh variable at zero cost and add the full cost of its body. At a rigid head add the full costs of every operand. Count two bits for each binder and application. At binder depth $d$ a variable introduced at zero-based level $\ell$ takes $d-\ell+1$ bits. Memoize completed requests only. A cache hit contributes the **entire** stored cost each time. This counts unshared normal-order contractions by induction on completed requests, since a permanent variable head forces normalization of each child and a lambda application performs one contraction before entering the body.
+
+The [47-bit example](../102-deep47.md) returns a lambda in nine steps. The [existence proof](16-calls.md) uses 139 application pairs, while the full counter uses 3,377 completed requests to establish a 149-digit number of contractions for an output of just 151 bits. Run `python3 -m unittest test_branches.Branches.test_costs` for a second calculation using explicit substitution. This is a strategy-specific count. [Note 106](../106-runtime.md) gives a larger witness on both runtime and size.

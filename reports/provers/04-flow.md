@@ -70,3 +70,5 @@ assert flow.analyze(t, budget=1, diagnostic=info) is None and info["status"] == 
 ```
 
 The serialized survey result stores a recipe including history and mode. Replaying reconstructs the obligations and runs the closure check. [CTL](05-bounded-stack.md) stores a different, explicit invariant.
+
+[Return sets](23-returns.md) use a different key for an application. They retain tuples of captured argument tags and explicitly distinguish an unforced operand from a rigid return.
