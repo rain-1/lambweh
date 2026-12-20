@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import gzip
 import json
 import sqlite3
 import struct
@@ -67,11 +68,26 @@ class Index:
                     )
         # Later proofs extend the archived frontiers without changing their digests.
         self.proofs = {}
-        for folder in ("model_flow", "learn_flow", "grammars"):
+        for folder in ("model_flow", "learn_flow", "grammars", "branches"):
             path = f"{folder}/proofs.json"
             for r in json.loads((ROOT / "results" / path).read_text()):
-                value = r["verdict"] if folder == "grammars" else "diverge"
+                value = (
+                    r["verdict"] if folder in ("grammars", "branches") else "diverge"
+                )
                 self.proofs.setdefault(r["input"], []).append((r["mode"], value, path))
+        path = "branches/panel47.jsonl.gz"
+        with gzip.open(ROOT / "results" / path, "rt") as f:
+            for b, sig, p in map(json.loads, f):
+                if sig[0] < 0:
+                    raise ValueError(b)
+                self.extra[b] = ("halt", UNKNOWN)
+                if p:
+                    value = {
+                        "finite_calls": "halt",
+                        "cyclic_calls": "diverge",
+                        "branch_words": "diverge",
+                    }[p["rule"]]
+                    self.proofs.setdefault(b, []).append(("full", value, path))
         self.db = None
         if overlay:
             self.db = sqlite3.connect(overlay)

@@ -1,5 +1,9 @@
 # Lambweh
 
+**[Beyond the last 44-bit holdout](reports/101-neighbours.md)** · A 45-bit neighbour takes 1,376,482 head contractions and has a 21-call proof cycle. [Skipped arguments](reports/98-skips.md), [a Padovan sequence](reports/99-padovan.md) and [two uses of an application table](reports/100-call-table.md) resolve nine more programs. Open full questions remain at [45 bits (33)](results/branches/remaining45.csv) and [46 bits (93)](results/branches/remaining46.csv).
+
+**[149 digits of work for 151 bits of output](reports/102-deep47.md)** · The initial 47-bit scan covers 10,275,069,737 closed programs. A targeted follow-up proves 3,666 full divergences and 37 normalizations in a [sample of 6,321](results/branches/panel47.jsonl.gz). [Five 47-bit programs that act like squaring](reports/103-fixed-iterate.md) · [Exact costs for 30 normalizers](results/branches/costs47.csv) · Run `python3 branch_frontier.py` and `python3 deep47.py` to replay the new evidence.
+
 **[Six ordinal records in 38 bits](reports/97-ordinals.md)** · The first six entries of Tromp’s proposed sequence survive an exhaustive search of 82,811,806 programs. [Replay ledger](results/ordinals.csv)
 
 **[A guide to Lambweh's automatic provers](reports/provers/README.md)** · Fifteen chapters with worked examples, proof arguments, runnable checks and a comparison of which methods solve which problems.

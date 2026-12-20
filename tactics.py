@@ -51,6 +51,9 @@ import relay
 import resolve
 import restart
 import rigid_branch
+import branch_words
+import call_table
+import fixed_iterate
 import shared
 import single_probe
 import stack_grade
@@ -288,6 +291,12 @@ def frontier(mode, t):
     if full:
         yield attempt(2, guarded_powers, t, iteration.search)
     yield attempt(5, shared.search, t, full)
+    if not algebra.free(t):
+        yield attempt(2, call_table.search, t, True)
+    if full:
+        yield attempt(2, branch_words.search, t)
+        yield attempt(2, fixed_iterate.search, t)
+        yield attempt(2, call_table.search, t)
 
 
 def portfolio(mode, b, smt):

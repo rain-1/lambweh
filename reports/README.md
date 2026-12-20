@@ -114,3 +114,9 @@ At 45 and 46 bits, [proving an iteration without knowing its length](iterate-cla
 95. [A grammar in which application is exponentiation and addition](95-application-grammar.md) proves three 46-bit programs normalize, derives a tower on Church inputs and counts copies of variables in the result.
 96. [Growing a recursive grammar from a computation](96-grammar-frontier.md) certifies infinitely many finite expansions of seven residuals and accounts for 12 new source verdicts across all three methods.
 97. [Six ordinal records in 38 bits](97-ordinals.md) checks the first six entries of Tromp’s proposed sequence using rigid constructors, identity projection and symbolic bounds on every branch.
+98. [A skipped argument forces an infinite branch](98-skips.md) tracks which argument survives repeated erasure in a 45-bit program.
+99. [A Padovan sequence down the first branch](99-padovan.md) proves divergence at 46 bits and derives the entire arity sequence from nested words.
+100. [One table, two meanings of a cycle](100-call-table.md) proves full normalization by quotation, full divergence by nonerasing cycles and weak-head divergence by consistent equations.
+101. [Two heads with fifteen arguments](101-neighbours.md) compares the 44-bit holdout to a 45-bit relative and records nine new decisions at 45–46 bits.
+102. [A 47-bit program takes 149 digits of work to print 151 bits](102-deep47.md) reconstructs the output and compares proof size and exact runtime in a sample of 6,321 programs.
+103. [Five different squaring operations hiding in 47 bits](103-fixed-iterate.md) reduces five programs to 256 iterations apiece and counts their full outputs by tracking how far variable references move under binders.

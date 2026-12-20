@@ -1,0 +1,180 @@
+[
+  {
+    "input": "000100011010000110000101011100011001110101110",
+    "row": 1,
+    "mode": "full",
+    "goal": "0100011010000110000101011100011001110101110",
+    "proof": {
+      "rule": "branch_words",
+      "cut": 1,
+      "lemma": "skips",
+      "outer": 1,
+      "inner": 1,
+      "pop": 1,
+      "copy": 0,
+      "pads": [
+        0
+      ]
+    },
+    "verdict": "diverge"
+  },
+  {
+    "input": "010001100110100001100000011110000111100110110",
+    "row": 17,
+    "mode": "full",
+    "goal": "010001100110100001100000011110000111100110110",
+    "proof": {
+      "rule": "cyclic_calls",
+      "work": 3786,
+      "closures": 349,
+      "calls": 722,
+      "peak": 190,
+      "guesses": 0,
+      "period": 21
+    },
+    "verdict": "diverge"
+  },
+  {
+    "input": "010001101000010110000001111000011110011011010",
+    "row": 21,
+    "mode": "full",
+    "goal": "010001101000010110000001111000011110011011010",
+    "proof": {
+      "rule": "cyclic_calls",
+      "work": 774,
+      "closures": 91,
+      "calls": 157,
+      "peak": 101,
+      "guesses": 0,
+      "period": 43
+    },
+    "verdict": "diverge"
+  },
+  {
+    "input": "010001101000011000010111000000111001111010110",
+    "row": 30,
+    "mode": "full",
+    "goal": "010001101000011000010111000000111001111010110",
+    "proof": {
+      "rule": "cyclic_calls",
+      "work": 102,
+      "closures": 16,
+      "calls": 20,
+      "peak": 11,
+      "guesses": 0,
+      "period": 6
+    },
+    "verdict": "diverge"
+  },
+  {
+    "input": "010001101000011000010111001110011100011000110",
+    "row": 31,
+    "mode": "head",
+    "goal": "010001101000011000010111001110011100011000110",
+    "proof": {
+      "rule": "bottom_calls",
+      "work": 26079,
+      "closures": 1221,
+      "calls": 3080,
+      "peak": 790,
+      "guesses": 1,
+      "period": 0
+    },
+    "verdict": "diverge"
+  },
+  {
+    "input": "010001101000011000010111001110011100011000110",
+    "row": 31,
+    "mode": "full",
+    "goal": "010001101000011000010111001110011100011000110",
+    "proof": {
+      "rule": "bottom_calls",
+      "work": 26079,
+      "closures": 1221,
+      "calls": 3080,
+      "peak": 790,
+      "guesses": 1,
+      "period": 0
+    },
+    "verdict": "diverge"
+  },
+  {
+    "input": "010001101000011001100000011110000111100110110",
+    "row": 39,
+    "mode": "full",
+    "goal": "010001101000011001100000011110000111100110110",
+    "proof": {
+      "rule": "cyclic_calls",
+      "work": 14143,
+      "closures": 914,
+      "calls": 2242,
+      "peak": 214,
+      "guesses": 0,
+      "period": 21
+    },
+    "verdict": "diverge"
+  },
+  {
+    "input": "0100010101011010101010000001110000111100111010",
+    "row": 3,
+    "mode": "full",
+    "goal": "0100010101011010101010000001110000111100111010",
+    "proof": {
+      "rule": "finite_calls",
+      "work": 41273,
+      "closures": 2658,
+      "calls": 6334,
+      "peak": 1051,
+      "guesses": 0,
+      "period": 0
+    },
+    "verdict": "halt"
+  },
+  {
+    "input": "0100011001101000011000000101111001111000110110",
+    "row": 36,
+    "mode": "head",
+    "goal": "0100011001101000011000000101111001111000110110",
+    "proof": {
+      "rule": "bottom_calls",
+      "work": 6500,
+      "closures": 636,
+      "calls": 1095,
+      "peak": 173,
+      "guesses": 1,
+      "period": 0
+    },
+    "verdict": "diverge"
+  },
+  {
+    "input": "0100011001101000011000000101111001111000110110",
+    "row": 36,
+    "mode": "full",
+    "goal": "0100011001101000011000000101111001111000110110",
+    "proof": {
+      "rule": "bottom_calls",
+      "work": 6500,
+      "closures": 636,
+      "calls": 1095,
+      "peak": 173,
+      "guesses": 1,
+      "period": 0
+    },
+    "verdict": "diverge"
+  },
+  {
+    "input": "0100011010000001011101001110000001110011111010",
+    "row": 47,
+    "mode": "full",
+    "goal": "0100011010000001011101001110000001110011111010",
+    "proof": {
+      "rule": "branch_words",
+      "cut": 1,
+      "copies": 2,
+      "lemma": "padovan",
+      "steps": 2,
+      "extra": 0
+    },
+    "verdict": "diverge"
+  }
+]

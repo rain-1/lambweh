@@ -34,6 +34,9 @@ import normal_size
 import resolve
 import restart
 import rigid_branch
+import branch_words
+import call_table
+import fixed_iterate
 import stack_grade
 import tactics
 import tower_halt
@@ -43,6 +46,8 @@ from blc import encode, parse
 
 HEAD_YES = {"lambda", "head_cost"}
 FULL_YES = {
+    "fixed_iterate",
+    "finite_calls",
     "word_halt",
     "eager_nf",
     "iteration",
@@ -53,9 +58,11 @@ FULL_YES = {
     "powers",
 }
 FULL_NO = {
+    "cyclic_calls",
     "box_cycle",
     "turn_period",
     "rigid_branch",
+    "branch_words",
     "restart",
     "proper_return",
     "nonerasing",
@@ -71,6 +78,7 @@ FULL_NO = {
 }
 INDUCTIVE = {"inner", "internal", "symbolic", "peel"}
 CLOSED_NO = {
+    "bottom_calls",
     "head_stack42",
     "chain",
     "reduced_chain",
@@ -227,6 +235,12 @@ def check(mode, b, p):
         valid = exponent_stack.search(t) == p
     elif r == "unary_pump":
         valid = unary_pump.validate(t, p)
+    elif r in {"bottom_calls", "cyclic_calls", "finite_calls"}:
+        valid = call_table.validate(t, p)
+    elif r == "branch_words":
+        valid = branch_words.search(t) == p
+    elif r == "fixed_iterate":
+        valid = fixed_iterate.search(t) == p
     elif r == "rigid_branch":
         valid = rigid_branch.search(t) == p
     elif r == "turn_period":

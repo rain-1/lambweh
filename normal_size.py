@@ -16,8 +16,8 @@ class Limit(Exception):
     """Out of resources. No conclusion."""
 
 
-def trees(term, limit=150000):
-    """Shared syntax. Head-reduce open terms before normalizing their children."""
+def trees(term, limit=150000, *, witness_bits=None):
+    """Optionally return (Size, normal form) within a specified output bound."""
     nodes = []
     needed = []
 
@@ -75,8 +75,18 @@ def trees(term, limit=150000):
         kids = [size(c) for c in u]
         return Size(2 + sum(a for a, b in kids), k + sum(b for a, b in kids))
 
+    def readback(i):
+        u = nodes[head(i)[0]]
+        return u if type(u) == int else tuple(readback(c) for c in u)
+
     try:
-        return size(intern(term))
+        root = intern(term)
+        answer = size(root)
+        if witness_bits is None:
+            return answer
+        if answer.bits > witness_bits:
+            raise Limit
+        return answer, readback(root)
     finally:
         for fn in [node, shift, sub, head, size]:
             fn.cache_clear()
@@ -143,12 +153,13 @@ def closures(term, limit=400000):
             fn.cache_clear()
 
 
-def stack(term, limit=400000):
+def stack(term, limit=400000, *, profile=False):
     """Closure normalization with explicit continuations and shared neutral spines.
 
     A task (i,-1) returns a head node and the unshared head cost. A task
     (i,d) at d>=0 counts the full normal form of i under d binders. The
     private empty-tuple node denotes a rigid application, never a redex.
+    For closed terms profile=True also extracts the head signature (note 102).
     """
     nodes = []
     memo = {}
@@ -202,7 +213,8 @@ def stack(term, limit=400000):
         return key, request(*key)
 
     try:
-        todo = [start((close(term, ()), 0))]
+        root = close(term, ())
+        todo = [start((root, 0))]
         answer = None
         while todo:
             key, gen = todo[-1]
@@ -219,7 +231,33 @@ def stack(term, limit=400000):
                 answer = memo.get(sub)
                 if answer is None:
                     todo.append(start(sub))
-        return Size(*answer)
+        if not profile:
+            return Size(*answer)
+        # Every head request along the leading lambdas has already been paid
+        # for by full readback. Follow those cache keys with no new reductions.
+        i, weak = memo[root, -1]
+        steps, d, arity = weak, 0, 0
+        f, env = nodes[i]
+        while type(f) == tuple and len(f) == 1:
+            body = close(f[0], (node(d, ()),) + env)
+            i, cost = memo[body, -1]
+            steps += cost
+            d += 1
+            f, env = nodes[i]
+        while f == ():
+            arity += 1
+            f, env = nodes[env[0]]
+        bits, total = answer
+        return dict(
+            weak=weak,
+            head=steps,
+            binders=d,
+            variable=f + 1,
+            arguments=arity,
+            total=total,
+            bits=bits,
+            entries=len(memo),
+        )
     finally:
         node.cache_clear()
         width.cache_clear()
