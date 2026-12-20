@@ -137,3 +137,7 @@ At 45 and 46 bits, [proving an iteration without knowing its length](iterate-cla
 118. [Five questions for a stack of arbitrary length](118-fold.md) proves weak-head divergence of 45-bit case 3 by discovering the extra hypotheses needed to extend a stack by two entries.
 119. [How far is a variable from the root?](119-delays.md) derives a weighted path test that proves 45-bit case 12 and transfers to 46-bit case 53.
 120. [Two kinds of argument at every level](120-bridge.md) proves 45-bit case 13 for every positive exponent and tests the rule on 3,873 variations.
+121. [What could a finite application possibly return?](121-returns.md) generates and checks simultaneous bounds on finite returns, proving 27 full divergences across 45 and 46 bits.
+122. [A 45-bit program with a 53-digit output size](122-swap.md) proves normalization twice and counts the index shifts in a compact word calculation.
+123. [Let a failed call propose the next lemma](123-wrappers.md) discovers a grammar for case 10 and measures the reach of the head and full application calculi.
+124. [Three open programs become one finite-round problem](124-composition-rounds.md) reduces cases 11–13 to a demand tree and proves termination of an entire class of branches.

@@ -77,6 +77,7 @@ class Index:
             "stacks",
             "towers",
             "arguments",
+            "returns",
         ):
             path = f"{folder}/proofs.json"
             for r in json.loads((ROOT / "results" / path).read_text()):
