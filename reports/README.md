@@ -99,3 +99,5 @@ At 45 and 46 bits, [proving an iteration without knowing its length](iterate-cla
 82. [A normalizing term that must survive self-application](82-tromp-self.md) shows that divergence of (H x) (S x) or (H x) (H x) would settle the 44-bit holdout and proves the reversed cut normalizes.
 83. [U preserves normalization. Y does not.](83-tromp-order.md) gives the domain of U and a 52-bit normal Z such that Z Y normalizes and Y Z diverges.
 84. [Y U in two calls](84-tromp-relay.md) isolates a composition square, removes a repeated argument and reduces 56 calls to two open tests.
+85. [Both calls close. Y U has a full normal form.](85-tromp-shield.md) proves the two original calls and gives a direct proof using a new rule for partial applications.
+86. [A 548-letter expression that can be removed indefinitely](86-tromp-wrapper.md) proves a four-test invariant for arbitrary arguments and shortens the Y U proof.
