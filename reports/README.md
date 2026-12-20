@@ -128,3 +128,9 @@ At 45 and 46 bits, [proving an iteration without knowing its length](iterate-cla
 109. [When one stack overtakes another](109-stack-induction.md) proves nine divergences by comparing chains of arguments, including a transfer to 46 bits.
 110. [A stack that gains a square every round](110-square-stack.md) proves that a 45-bit function diverges on every argument by counting how many calls a token can forward.
 111. [Why there are 129,098 lambdas](111-triple-stack.md) derives the 44-bit head by arithmetic, extends the calculation to an infinite family and pairs two variables in any full normal form.
+112. [Two counters hiding in a lambda term](112-towers.md) introduces 28 decisions on the 45- and 46-bit frontiers and explains twelve proofs by synchronized iteration.
+113. [Two programs with the same enormous normal form](113-right-application.md) proves closure under application for a class containing every positive Church numeral and calculates three outputs.
+114. [A comparison that proves its own recurrence](114-skew.md) uses the diagonal of an asymmetric comparison to prove the next row.
+115. [An interval of calls that can never return](115-forwarding.md) traps an execution between exponential boundaries and proves five further divergences by tracking which arguments survive.
+116. [An arbitrarily large stack controlled by a finite buffer](116-buffer.md) counts spare slots and proves that a finite traversal always ends at capacity.
+117. [A factorial clock in 46 bits](117-factorial.md) gives the exact gaps between successive stack checkpoints, including a floor of Euler’s number times a factorial.

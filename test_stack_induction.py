@@ -44,8 +44,8 @@ class StackTests(unittest.TestCase):
                 )
                 self.assertEqual(len(after), total)
                 self.assertEqual(sum(r["head"] == "unknown" for r in after), heads)
-                for row in after:
-                    self.assertEqual(db.lookup(row["input"])["full"], "unknown")
+                # This is an archived frontier. Later proof ledgers can settle it.
+                self.assertTrue(all(row["full"] == "unknown" for row in after))
 
     def test_credit(self):
         f, h, b = -1, -2, -3

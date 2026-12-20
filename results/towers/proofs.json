@@ -1,0 +1,711 @@
+[
+  {
+    "input": "010001011010100000010110110000110011110001110",
+    "row": 1,
+    "rule": "affine",
+    "mode": "head",
+    "entry": 25,
+    "path": [],
+    "left": [
+      1,
+      -4
+    ],
+    "right": [
+      3,
+      -4
+    ],
+    "cost": 10,
+    "verdict": "diverge"
+  },
+  {
+    "input": "010001011010100000010111010000101111000110110",
+    "row": 2,
+    "rule": "affine",
+    "mode": "head",
+    "entry": 103,
+    "path": [],
+    "left": [
+      1,
+      [
+        [
+          -3,
+          -4
+        ],
+        [
+          [
+            -3,
+            -4
+          ],
+          -4
+        ]
+      ]
+    ],
+    "right": [
+      4,
+      [
+        [
+          -3,
+          -4
+        ],
+        [
+          [
+            -3,
+            -4
+          ],
+          -4
+        ]
+      ]
+    ],
+    "cost": 36,
+    "verdict": "diverge"
+  },
+  {
+    "input": "010001101000011000000101111001100010011110110",
+    "row": 15,
+    "rule": "subterm",
+    "entry": 1,
+    "path": [],
+    "mode": "full",
+    "verdict": "diverge"
+  },
+  {
+    "input": "010001101000011000000101111010010111101100010",
+    "row": 16,
+    "rule": "subterm",
+    "entry": 1,
+    "path": [],
+    "mode": "full",
+    "verdict": "diverge"
+  },
+  {
+    "input": "010001101000011000010110001110010111010000010",
+    "row": 18,
+    "rule": "parity",
+    "entry": 1,
+    "path": [],
+    "mode": "head",
+    "verdict": "diverge"
+  },
+  {
+    "input": "010001101000011000011100101011100011000001010",
+    "row": 21,
+    "rule": "interval",
+    "entry": 1,
+    "path": [],
+    "mode": "head",
+    "verdict": "diverge"
+  },
+  {
+    "input": "0001000111001101000011001100000010111101000110",
+    "row": 2,
+    "rule": "buffer",
+    "entry": 0,
+    "path": [
+      [
+        2,
+        0
+      ]
+    ],
+    "mode": "full",
+    "base": 0,
+    "r": 1,
+    "m": 0,
+    "kind": "drop",
+    "verdict": "diverge"
+  },
+  {
+    "input": "0100010101101010100001100001100000011100111010",
+    "row": 4,
+    "rule": "words",
+    "entry": 1,
+    "mode": "full",
+    "verdict": "halt"
+  },
+  {
+    "input": "0100010110001101000000101011010001110000110110",
+    "row": 5,
+    "path": [],
+    "entry": 5,
+    "borrow": false,
+    "rule": "synchronized",
+    "mode": "head",
+    "template": [
+      [
+        [
+          -3
+        ],
+        [
+          -1,
+          -3
+        ],
+        [
+          -1,
+          [
+            -1,
+            -4
+          ]
+        ]
+      ],
+      [
+        [],
+        [
+          -3
+        ],
+        [
+          -3,
+          -4
+        ]
+      ]
+    ],
+    "steps": 8,
+    "returns": [
+      [
+        [
+          -3
+        ],
+        [
+          -3
+        ],
+        null,
+        true,
+        2
+      ]
+    ],
+    "verdict": "diverge"
+  },
+  {
+    "input": "0100010110100000110000001010111010110000110110",
+    "row": 7,
+    "rule": "affine",
+    "mode": "head",
+    "entry": 4,
+    "path": [],
+    "left": [
+      1,
+      -4
+    ],
+    "right": [
+      1,
+      -1
+    ],
+    "cost": 18,
+    "verdict": "diverge"
+  },
+  {
+    "input": "0100010110100001101100001100000011001100111010",
+    "row": 8,
+    "rule": "power",
+    "entry": 12,
+    "p": 2,
+    "index": 7,
+    "mode": "full",
+    "verdict": "halt"
+  },
+  {
+    "input": "0100010110101000000101010110011000110110001010",
+    "row": 12,
+    "mode": "head",
+    "entry": 4,
+    "rule": "comparison",
+    "f": -4,
+    "k": -2,
+    "h": null,
+    "identity": -3,
+    "goals": [
+      0,
+      6,
+      11
+    ],
+    "advance": 2,
+    "verdict": "diverge"
+  },
+  {
+    "input": "0100010110101000000101010110100010000110110110",
+    "row": 13,
+    "path": [],
+    "entry": 2,
+    "borrow": false,
+    "rule": "synchronized",
+    "mode": "head",
+    "template": [
+      [
+        [],
+        [],
+        -4
+      ],
+      [
+        [],
+        [],
+        -2
+      ],
+      [
+        [],
+        [
+          -3
+        ],
+        [
+          -3,
+          -4
+        ]
+      ]
+    ],
+    "steps": 9,
+    "returns": [
+      [
+        [
+          -3
+        ],
+        [
+          -3
+        ],
+        null,
+        true,
+        2
+      ]
+    ],
+    "verdict": "diverge"
+  },
+  {
+    "input": "0100010110101000000101110100001011000110001110",
+    "row": 15,
+    "path": [],
+    "entry": 3,
+    "borrow": false,
+    "rule": "synchronized",
+    "mode": "head",
+    "template": [
+      [
+        [
+          -3
+        ],
+        [
+          -2
+        ],
+        -4
+      ],
+      [
+        [],
+        [
+          -3
+        ],
+        [
+          -3,
+          [
+            -3,
+            -4
+          ]
+        ]
+      ]
+    ],
+    "steps": 13,
+    "returns": [
+      [
+        [
+          -3
+        ],
+        [
+          -3
+        ],
+        -2,
+        true,
+        4
+      ]
+    ],
+    "verdict": "diverge"
+  },
+  {
+    "input": "0100010110101000000111001010110100010000110110",
+    "row": 19,
+    "path": [],
+    "entry": 3,
+    "borrow": false,
+    "rule": "synchronized",
+    "mode": "full",
+    "template": [
+      [
+        [],
+        [],
+        -4
+      ],
+      [
+        [],
+        [],
+        -2
+      ],
+      [
+        [],
+        [
+          -3
+        ],
+        [
+          -3,
+          -4
+        ]
+      ]
+    ],
+    "steps": 9,
+    "returns": [
+      [
+        [
+          -3
+        ],
+        [
+          -3
+        ],
+        null,
+        true,
+        2
+      ]
+    ],
+    "verdict": "diverge"
+  },
+  {
+    "input": "0100010110101000011000011100001011000001111010",
+    "row": 26,
+    "rule": "ladder",
+    "mode": "head",
+    "entry": 1,
+    "path": [],
+    "letters": "",
+    "verdict": "diverge"
+  },
+  {
+    "input": "0100011000110000000010101111011000011011101110",
+    "row": 27,
+    "path": [],
+    "entry": 2,
+    "borrow": true,
+    "rule": "synchronized",
+    "mode": "full",
+    "template": [
+      [
+        [],
+        [],
+        -4
+      ],
+      [
+        [],
+        [],
+        0
+      ],
+      [
+        [],
+        [
+          -3
+        ],
+        [
+          -3,
+          0
+        ]
+      ],
+      [
+        [],
+        [
+          -3
+        ],
+        [
+          -1,
+          -4
+        ]
+      ]
+    ],
+    "steps": 9,
+    "returns": [
+      [
+        [
+          -3
+        ],
+        [
+          -3
+        ],
+        null,
+        false,
+        2
+      ],
+      [
+        [
+          -3
+        ],
+        [
+          -3
+        ],
+        null,
+        false,
+        2
+      ]
+    ],
+    "verdict": "diverge"
+  },
+  {
+    "input": "0100011000110000001010101110100001101101100010",
+    "row": 28,
+    "path": [],
+    "entry": 2,
+    "borrow": false,
+    "rule": "synchronized",
+    "mode": "full",
+    "template": [
+      [
+        [],
+        [],
+        -5
+      ],
+      [
+        [],
+        [],
+        0
+      ],
+      [
+        [],
+        [
+          -3
+        ],
+        [
+          -3,
+          0
+        ]
+      ],
+      [
+        [],
+        [
+          -3
+        ],
+        [
+          -1,
+          -5
+        ]
+      ]
+    ],
+    "steps": 9,
+    "returns": [
+      [
+        [
+          -3
+        ],
+        [
+          -3
+        ],
+        null,
+        false,
+        2
+      ],
+      [
+        [
+          -3
+        ],
+        [
+          -3
+        ],
+        null,
+        false,
+        2
+      ]
+    ],
+    "verdict": "diverge"
+  },
+  {
+    "input": "0100011000110000101100110100001100101101100010",
+    "row": 29,
+    "mode": "head",
+    "entry": 3,
+    "rule": "comparison",
+    "f": -5,
+    "k": -1,
+    "h": -4,
+    "identity": -3,
+    "goals": [
+      1,
+      4,
+      6,
+      17,
+      8,
+      1,
+      2,
+      7,
+      4
+    ],
+    "advance": 3,
+    "verdict": "diverge"
+  },
+  {
+    "input": "0100011001011000101000000101011010110000110110",
+    "row": 30,
+    "path": [
+      [
+        2,
+        1
+      ]
+    ],
+    "entry": 0,
+    "borrow": false,
+    "rule": "synchronized",
+    "mode": "full",
+    "template": [
+      [
+        [],
+        [
+          -3
+        ],
+        -1
+      ],
+      [
+        [],
+        [
+          -3
+        ],
+        -4
+      ]
+    ],
+    "steps": 6,
+    "returns": [
+      [
+        [
+          -3
+        ],
+        [
+          -3
+        ],
+        null,
+        true,
+        2
+      ],
+      [
+        [
+          -3
+        ],
+        [
+          -3
+        ],
+        null,
+        true,
+        2
+      ]
+    ],
+    "verdict": "diverge"
+  },
+  {
+    "input": "0100011001011010100001100001100000011100111010",
+    "row": 31,
+    "rule": "words",
+    "entry": 1,
+    "mode": "full",
+    "verdict": "halt"
+  },
+  {
+    "input": "0100011001101000011000011100001011000001111010",
+    "row": 37,
+    "rule": "ladder",
+    "mode": "head",
+    "entry": 2,
+    "path": [],
+    "letters": "",
+    "verdict": "diverge"
+  },
+  {
+    "input": "0100011001101000011001100000000101111101000110",
+    "row": 38,
+    "rule": "buffer",
+    "entry": 1,
+    "path": [],
+    "mode": "head",
+    "base": 4,
+    "r": 2,
+    "m": 1,
+    "kind": "drop",
+    "verdict": "diverge"
+  },
+  {
+    "input": "0100011010000101100110001000010110000110111010",
+    "row": 62,
+    "path": [],
+    "entry": 34,
+    "borrow": false,
+    "rule": "synchronized",
+    "mode": "head",
+    "template": [
+      [
+        [],
+        [],
+        -2
+      ],
+      [
+        [
+          -4
+        ],
+        [
+          -3
+        ],
+        -2
+      ],
+      [
+        [],
+        [],
+        -5
+      ]
+    ],
+    "steps": 8,
+    "returns": [
+      [
+        [
+          -3
+        ],
+        [
+          -3
+        ],
+        null,
+        true,
+        2
+      ]
+    ],
+    "verdict": "diverge"
+  },
+  {
+    "input": "0100011010000110000001010111101000110011110110",
+    "row": 65,
+    "rule": "shield",
+    "entry": 1,
+    "path": [],
+    "mode": "full",
+    "verdict": "diverge"
+  },
+  {
+    "input": "0100011010000110000101100011000010111101000110",
+    "row": 71,
+    "rule": "skips",
+    "entry": 1,
+    "path": [],
+    "mode": "head",
+    "verdict": "diverge"
+  },
+  {
+    "input": "0100011010000110011000000101111010000110001110",
+    "row": 89,
+    "rule": "buffer",
+    "entry": 1,
+    "path": [],
+    "mode": "head",
+    "base": 0,
+    "r": 1,
+    "m": 0,
+    "kind": "turn",
+    "verdict": "diverge"
+  },
+  {
+    "input": "0101000110100000010101110101100001101100000110",
+    "row": 92,
+    "rule": "affine",
+    "mode": "head",
+    "entry": 4,
+    "path": [],
+    "left": [
+      1,
+      -3
+    ],
+    "right": [
+      1,
+      -4
+    ],
+    "cost": 18,
+    "verdict": "diverge"
+  }
+]
