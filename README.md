@@ -1,5 +1,7 @@
 # Lambweh
 
+**[Tromp’s question about the 44-bit holdout](reports/77-tromp-size.md)** · The size of S has [11,912 digits](results/tromp-s.txt). [H normalizes](reports/78-tromp-bound.md). R remains open with [one equivalent test](reports/81-tromp-transfer.md) and [a necessary self-application](reports/82-tromp-self.md). The same operation admits [arbitrarily late first failures](reports/80-tromp-map.md). Run `python3 tromp.py` to replay the results.
+
 **[Exact closed-term and Church lookup](reports/76-lookup.md)** · The [26 MB index](results/closed.blcdb) covers all 3,392,860,908 closed programs through 44 bits. Weak-head evaluation is decided throughout, including [a new census at 42 bits](reports/74-head42.md). Full normalization has [one open case](results/open44.csv). The optional companion adds the Church-input census through 44 bits and running maximum records through 37. [Decider comparison and a new three-label proof](reports/75-chain.md)
 
     python3 lookup.py 0010 010001101000011010 00010001101000011010

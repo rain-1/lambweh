@@ -91,3 +91,9 @@ At 45 and 46 bits, [proving an iteration without knowing its length](iterate-cla
 74. [Closing the weak-head gap at 42 bits](74-head42.md) checks the last 18 cases by recovering weak-head proofs from a full-normalization archive.
 75. [Compiling a divergence proof into three labels](75-chain.md) gives a strict subsumption, a uniform Church tail bound and paired decider measurements.
 76. [An exact, extensible lookup for both censuses](76-lookup.md) describes the compressed indexes, trusted overlays, performance and reproduction.
+77. [John Tromp's second application of TTA](77-tromp-size.md) computes all 11,912 digits of the normal-form size of S by tracking variable depths.
+78. [An enormous normal form inside a possibly divergent program](78-tromp-bound.md) proves H normalizes and gives a lower bound above 2^(10^1000) on first-parameter uses.
+79. [The seven children of R reduce to one](79-tromp-r.md) isolates the fourth child and proves the last three cut obligations.
+80. [The first failure of Tromp's operation can be arbitrarily late](80-tromp-map.md) embeds repeated self-application and constructs a closed normal starting point for every first failure.
+81. [How to remove the fourth child's outer calculation](81-tromp-transfer.md) proves two transfer laws and reduces R to one equivalent open test.
+82. [A normalizing term that must survive self-application](82-tromp-self.md) shows that divergence of (H x) (S x) or (H x) (H x) would settle the 44-bit holdout and proves the reversed cut normalizes.
