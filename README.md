@@ -1,5 +1,7 @@
 # Lambweh
 
+**[Six ordinal records in 38 bits](reports/97-ordinals.md)** · The first six entries of Tromp’s proposed sequence survive an exhaustive search of 82,811,806 programs. [Replay ledger](results/ordinals.csv)
+
 **[A guide to Lambweh's automatic provers](reports/provers/README.md)** · Fifteen chapters with worked examples, proof arguments, runnable checks and a comparison of which methods solve which problems.
 
 **[Recursive grammars resolve 12 more programs](reports/96-grammar-frontier.md)** · [Six states decide a whole word language](reports/94-word-grammar.md) · [Application becomes exponentiation and addition](reports/95-application-grammar.md) · [17 replayable proofs](results/grammars/proofs.json)

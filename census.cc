@@ -108,7 +108,9 @@ struct Machine {
   };
   // Prefix grammar. The pending stack records lambdas, function holes and
   // completed functions with argument holes. Each application adds one hole.
-  void enumerate(int left, int d, int h, int holes, U code, Frame *frames) {
+  template <class Visitor>
+  void enumerate(int left, int d, int h, int holes, U code, Frame *frames,
+                 Visitor &visitor) {
     if (left < 2 * holes)
       return;
     int saved = pos;
@@ -124,21 +126,22 @@ struct Machine {
       }
       if (!j) {
         assert(bits == 0);
-        run(t, z);
+        visitor.run(t, z);
       } else {
         Frame copy[32];
         std::copy_n(frames, j, copy);
         copy[j - 1].f = t;
-        enumerate(bits, copy[j - 1].depth, j, holes - 1, z, copy);
+        enumerate(bits, copy[j - 1].depth, j, holes - 1, z, copy, visitor);
       }
       pos = saved;
     }
     if (left >= 2 + 2 * holes) {
       frames[h] = {0, d};
-      enumerate(left - 2, d + 1, h + 1, holes, code << 2, frames);
+      enumerate(left - 2, d + 1, h + 1, holes, code << 2, frames, visitor);
       if (left >= 4 + 2 * holes) {
         frames[h] = {-1, d};
-        enumerate(left - 2, d, h + 1, holes + 1, (code << 2) | 1, frames);
+        enumerate(left - 2, d, h + 1, holes + 1, (code << 2) | 1, frames,
+                  visitor);
       }
     }
   }
@@ -169,7 +172,7 @@ int main(int argc, char **argv) {
       }
       m.pos = 65;
       fs[job] = {-1, job};
-      m.enumerate(n - 2 * job - 2, job, job + 1, 2, 1, fs);
+      m.enumerate(n - 2 * job - 2, job, job + 1, 2, 1, fs, m);
     }
     total += m.total;
     hard += m.hard;

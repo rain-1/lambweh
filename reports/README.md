@@ -113,3 +113,4 @@ At 45 and 46 bits, [proving an iteration without knowing its length](iterate-cla
 94. [Six states decide a language of nested lambdas](94-word-grammar.md) synthesizes a minimal deterministic grammar shared by two 45-bit holdouts and classifies every word, including its terminating exceptions.
 95. [A grammar in which application is exponentiation and addition](95-application-grammar.md) proves three 46-bit programs normalize, derives a tower on Church inputs and counts copies of variables in the result.
 96. [Growing a recursive grammar from a computation](96-grammar-frontier.md) certifies infinitely many finite expansions of seven residuals and accounts for 12 new source verdicts across all three methods.
+97. [Six ordinal records in 38 bits](97-ordinals.md) checks the first six entries of Tromp’s proposed sequence using rigid constructors, identity projection and symbolic bounds on every branch.
