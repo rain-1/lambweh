@@ -1,5 +1,7 @@
 # Lambweh research notes
 
+[Jump to the parallel series on Tromp and the 44-bit holdout](#tromp-and-the-44-bit-holdout)
+
 **[Automatic prover guide](provers/README.md)** · For a tour organized by algorithm, start here. Twenty-four chapters explain how the provers search, why their verdicts follow and where their approaches differ. [Chapters 16–24](provers/README.md#reading-the-newer-proofs) cover the newer investigations through note 132.
 
 Notes 1–9 count weak-head call-by-name beta steps. Notes 10–16 study full beta-normal forms. Notes 17–37 develop automatic methods and study both questions at 43 bits. Notes 38–73 cover the 44-bit search. For the last holdout, start with the [short guide](inside-44.md) or the [proofs, data and experiments](73-holdout44.md). Each note states the scope of its claims. A search timeout is always inconclusive.
@@ -149,3 +151,35 @@ At 45 and 46 bits, [proving an iteration without knowing its length](iterate-cla
 130. [Closed programs through 48 bits](130-sweep.md) gives the partition proof, census, proof ledgers, open questions and timings for a bounded sweep of 37,986,944,084 programs.
 131. [A 249-digit wait for the identity](131-reversed-parity.md) proves the exact output of a reversed iterator family by a parity law with two exceptional cases.
 132. [A 259-digit wait, a six-state proof](132-identity-layers.md) proves a cancellation law for layers of mixed exponents and uncovers a 5,100-digit wait.
+
+## Tromp and the 44-bit holdout
+
+These 25 notes developed in parallel with the main series. Both use numbers 77–101. References within the Tromp and graph notes follow the numbering below. The original filenames and links are preserved.
+
+Start with the [44-bit problem in Lean 4](../Holdout44.lean) or the [introductory guide](inside-44.md). The last three notes describe the automatic proof techniques developed during this investigation.
+
+77. [John Tromp's second application of TTA](77-tromp-size.md) computes all 11,912 digits of the normal-form size of S by tracking variable depths.
+78. [An enormous normal form inside a possibly divergent program](78-tromp-bound.md) proves H normalizes and gives a lower bound above 2^(10^1000) on first-parameter uses.
+79. [The seven children of R reduce to one](79-tromp-r.md) isolates the fourth child and proves the last three cut obligations.
+80. [The first failure of Tromp's operation can be arbitrarily late](80-tromp-map.md) embeds repeated self-application and constructs a closed normal starting point for every first failure.
+81. [How to remove the fourth child's outer calculation](81-tromp-transfer.md) proves two transfer laws and reduces R to one equivalent open test.
+82. [A normalizing term that must survive self-application](82-tromp-self.md) shows that divergence of (H x) (S x) or (H x) (H x) would settle the 44-bit holdout and proves the reversed cut normalizes.
+83. [U preserves normalization. Y does not.](83-tromp-order.md) gives the domain of U and a 52-bit normal Z such that Z Y normalizes and Y Z diverges.
+84. [Y U in two calls](84-tromp-relay.md) isolates a composition square, removes a repeated argument and reduces 56 calls to two open tests.
+85. [Both calls close. Y U has a full normal form.](85-tromp-shield.md) proves the two original calls and gives a direct proof using a new rule for partial applications.
+86. [A 548-letter expression that can be removed indefinitely](86-tromp-wrapper.md) proves a four-test invariant for arbitrary arguments and shortens the Y U proof.
+87. [Self-application of Y reduces to three calls](87-tromp-nine.md) gives the nine-input action of Y X, a two-input reduction and a replay from three necessary tests.
+88. [Three self-application tests share one calculation](88-tromp-eight.md) proves two application laws for S and transfers the three tests into eight instances of a common problem.
+89. [The entire outer computation disappears](89-tromp-absorb.md) proves an equivalence for arbitrary parameters, using a symbolic test for inert arguments.
+90. [Six fixed calls inside self-application](90-tromp-common.md) separates the remaining tests for Y Y and proves a seventh fixed call normalizes.
+91. [Two arguments suffice, and one does not](91-tromp-binary.md) proves a domain theorem for F X Q and gives a 38-bit separating function.
+92. [Twelve calls for the smallest test, three tests for the six](92-tromp-twelve.md) extracts exact calls on an unknown function and reduces the fixed part of the Y Y criterion.
+93. [The two inner normal forms and the shared call](93-tromp-specialize.md) proves two necessary subterms normalize and identifies repeated obligations on the actual input β.
+94. [Four tests disappear by cutting a single argument](94-tromp-rows.md) reconstructs the twelve generators as three rows and proves either larger row implies the smallest for arbitrary Q.
+95. [Two applications of one operator](95-tromp-observe.md) checks the 76-call families, reduces the smallest generator to its shared premise and proves that both remaining applications already require that premise.
+96. [The domain of h has a fixed part and a six-test part](96-tromp-domain.md) proves that normalization of h alone forces the shared premise and extracts four tests for h itself.
+97. [Four boxes suffice and three do not](97-tromp-boxes.md) gives sharp depth separations and a 561-call proof reducing the entire smallest row to normalization of h.
+98. [A repeated operation inside the larger argument](98-tromp-arguments.md) reconstructs both parameters, simplifies the larger one and gives a common family of argument tests.
+99. [What can we reuse when a term appears twice?](99-graph-bank.md) describes the interned closure graph, replayed proof bank and a comparison on 404 archived hard goals.
+100. [When one unknown blocks a loop proof](100-graph-induction.md) derives two growing divergence proofs automatically by finding a common induction on a stack prefix.
+101. [Four nested returns share one 22-parameter pattern](101-graph-returns.md) gives replayable symbolic families of 2, 8, 26 and 80 heads and measures sharing in the 44-bit holdout.

@@ -10,15 +10,21 @@ from head_normal import expose
 import word_cover as wc
 
 
-def count_trees(trees, *, bound_weight=1, precision=2048, up=False, paths=False):
+def count_trees(trees, *, bound_weight=1, precision=2048, up=False, paths=False,
+                observe_free=None):
     """Return pairs (m, e) bounding the counts by m * 2**e.
 
     Each rigid leaf weighs 1. Lambda-bound variables weigh bound_weight.
     A precision of None requests exact integers, suitable for small trees.
     With paths=True return exact maximum numbers of Y heads on a path.
+    In free-count mode observe_free(m, e) can inspect lower bounds on the
+    constant part of a completed neutral-input calculation (note 78).
     """
     if bound_weight not in (0, 1) or (precision is not None and precision < 2):
         raise ValueError("bad parameters")
+
+    if observe_free is not None and (bound_weight or up or paths):
+        raise ValueError("observer needs downward free counts")
 
     def rounded(n, e):
         if precision is None or n.bit_length() <= precision:
@@ -143,6 +149,8 @@ def count_trees(trees, *, bound_weight=1, precision=2048, up=False, paths=False)
         key = marker
         result = dict(size(act(w, (absorber(Form({key: unit}), head, head=head),))))
         slope = result.pop(key)  # present by nonerasure
+        if observe_free is not None and 0 in result:
+            observe_free(*result[0])
         return Form(result), slope
 
     @cache

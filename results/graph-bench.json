@@ -1,0 +1,3424 @@
+[
+ {
+  "group": "42",
+  "name": "74",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "85",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "86",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": [
+   "induction",
+   [
+    1,
+    2,
+    -1,
+    2,
+    3,
+    2
+   ]
+  ]
+ },
+ {
+  "group": "42",
+  "name": "101",
+  "graph": "normal",
+  "tree": false,
+  "stack": false,
+  "family": null,
+  "steps": 32347727497615122730,
+  "size": 199311082830222330710,
+  "depth": 349,
+  "beta": 318,
+  "nodes": 866
+ },
+ {
+  "group": "42",
+  "name": "123",
+  "graph": "normal",
+  "tree": true,
+  "stack": true,
+  "family": null,
+  "steps": 23002960,
+  "size": 50620581,
+  "depth": 97,
+  "beta": 80,
+  "nodes": 214
+ },
+ {
+  "group": "42",
+  "name": "124",
+  "graph": "normal",
+  "tree": false,
+  "stack": false,
+  "family": null,
+  "steps": 135571143730,
+  "size": 1037773598594,
+  "depth": 187,
+  "beta": 143,
+  "nodes": 367
+ },
+ {
+  "group": "42",
+  "name": "125",
+  "graph": "normal",
+  "tree": true,
+  "stack": false,
+  "family": null,
+  "steps": 800437511209333,
+  "size": 5134735808764390,
+  "depth": 211,
+  "beta": 161,
+  "nodes": 551
+ },
+ {
+  "group": "42",
+  "name": "131",
+  "graph": "normal",
+  "tree": true,
+  "stack": true,
+  "family": null,
+  "steps": 24888722867,
+  "size": 158,
+  "depth": 22,
+  "beta": 399,
+  "nodes": 650
+ },
+ {
+  "group": "42",
+  "name": "132",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "135",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "141",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "145",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "146",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "147",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "151",
+  "graph": "normal",
+  "tree": false,
+  "stack": false,
+  "family": null,
+  "steps": 518051064568,
+  "size": 13783765990471,
+  "depth": 243,
+  "beta": 110,
+  "nodes": 463
+ },
+ {
+  "group": "42",
+  "name": "152",
+  "graph": "normal",
+  "tree": false,
+  "stack": false,
+  "family": null,
+  "steps": 3198714449318956851804879851236726377714475932899,
+  "size": 37943364476708120643768074914816462321938753682550,
+  "depth": 853,
+  "beta": 516,
+  "nodes": 1531
+ },
+ {
+  "group": "42",
+  "name": "159",
+  "graph": "normal",
+  "tree": true,
+  "stack": true,
+  "family": null,
+  "steps": 250391133855,
+  "size": 1038642716415,
+  "depth": 231,
+  "beta": 126,
+  "nodes": 494
+ },
+ {
+  "group": "42",
+  "name": "160",
+  "graph": "normal",
+  "tree": false,
+  "stack": false,
+  "family": null,
+  "steps": 567152173541725,
+  "size": 4079785383715120,
+  "depth": 277,
+  "beta": 157,
+  "nodes": 502
+ },
+ {
+  "group": "42",
+  "name": "162",
+  "graph": "normal",
+  "tree": true,
+  "stack": true,
+  "family": null,
+  "steps": 16684515,
+  "size": 353118443,
+  "depth": 97,
+  "beta": 56,
+  "nodes": 183
+ },
+ {
+  "group": "42",
+  "name": "164",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "170",
+  "graph": "normal",
+  "tree": true,
+  "stack": true,
+  "family": null,
+  "steps": 315443917272,
+  "size": 57123935302,
+  "depth": 164,
+  "beta": 68,
+  "nodes": 388
+ },
+ {
+  "group": "42",
+  "name": "171",
+  "graph": "normal",
+  "tree": false,
+  "stack": false,
+  "family": null,
+  "steps": 65896454760482238772972994747421492565794784450791497075529386155895874203053047442806942,
+  "size": 142517885025083665167241951138303943454625175372711851511886097235948381635800432311267178,
+  "depth": 970,
+  "beta": 408,
+  "nodes": 2566
+ },
+ {
+  "group": "42",
+  "name": "181",
+  "graph": "normal",
+  "tree": false,
+  "stack": false,
+  "family": null,
+  "steps": 180651551539345326742197515072119648,
+  "size": 2238344688063744453208208787267305493,
+  "depth": 673,
+  "beta": 291,
+  "nodes": 1181
+ },
+ {
+  "group": "42",
+  "name": "182",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "183",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "184",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "191",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "192",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "208",
+  "graph": "normal",
+  "tree": false,
+  "stack": false,
+  "family": null,
+  "steps": 2340732369735545604619127428400827823645,
+  "size": 19301374230059986034961684020139672920423,
+  "depth": 552,
+  "beta": 592,
+  "nodes": 1342
+ },
+ {
+  "group": "42",
+  "name": "214",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": [
+   "induction",
+   [
+    2,
+    2,
+    -1,
+    2,
+    3,
+    2
+   ]
+  ]
+ },
+ {
+  "group": "42",
+  "name": "227",
+  "graph": "normal",
+  "tree": false,
+  "stack": false,
+  "family": null,
+  "steps": 6555136039683294990365061305406171,
+  "size": 65304918280219124898281370145355985,
+  "depth": 568,
+  "beta": 437,
+  "nodes": 1111
+ },
+ {
+  "group": "42",
+  "name": "228",
+  "graph": "normal",
+  "tree": true,
+  "stack": true,
+  "family": null,
+  "steps": 2246187,
+  "size": 38059822,
+  "depth": 99,
+  "beta": 60,
+  "nodes": 220
+ },
+ {
+  "group": "42",
+  "name": "229",
+  "graph": "normal",
+  "tree": true,
+  "stack": true,
+  "family": null,
+  "steps": 10187183582,
+  "size": 47021527502,
+  "depth": 126,
+  "beta": 54,
+  "nodes": 304
+ },
+ {
+  "group": "42",
+  "name": "230",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "231",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "234",
+  "graph": "normal",
+  "tree": true,
+  "stack": true,
+  "family": null,
+  "steps": 82419849,
+  "size": 322294453,
+  "depth": 125,
+  "beta": 75,
+  "nodes": 255
+ },
+ {
+  "group": "42",
+  "name": "235",
+  "graph": "normal",
+  "tree": false,
+  "stack": false,
+  "family": null,
+  "steps": 264475916,
+  "size": 3471486708,
+  "depth": 188,
+  "beta": 69,
+  "nodes": 286
+ },
+ {
+  "group": "42",
+  "name": "237",
+  "graph": "normal",
+  "tree": false,
+  "stack": true,
+  "family": null,
+  "steps": 2222618115,
+  "size": 34434922115,
+  "depth": 189,
+  "beta": 97,
+  "nodes": 401
+ },
+ {
+  "group": "42",
+  "name": "238",
+  "graph": "normal",
+  "tree": false,
+  "stack": false,
+  "family": null,
+  "steps": 64441158180,
+  "size": 1743138368084,
+  "depth": 173,
+  "beta": 98,
+  "nodes": 335
+ },
+ {
+  "group": "42",
+  "name": "239",
+  "graph": "normal",
+  "tree": true,
+  "stack": true,
+  "family": null,
+  "steps": 25706927,
+  "size": 123407994,
+  "depth": 85,
+  "beta": 37,
+  "nodes": 213
+ },
+ {
+  "group": "42",
+  "name": "241",
+  "graph": "normal",
+  "tree": true,
+  "stack": true,
+  "family": null,
+  "steps": 161848823125,
+  "size": 57123935302,
+  "depth": 164,
+  "beta": 63,
+  "nodes": 377
+ },
+ {
+  "group": "42",
+  "name": "242",
+  "graph": "normal",
+  "tree": true,
+  "stack": true,
+  "family": null,
+  "steps": 270953989,
+  "size": 1435840638,
+  "depth": 94,
+  "beta": 40,
+  "nodes": 244
+ },
+ {
+  "group": "42",
+  "name": "244",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "249",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "250",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "251",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "252",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "256",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "258",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "259",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "263",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "269",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "271",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "272",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "279",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "290",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "291",
+  "graph": "normal",
+  "tree": true,
+  "stack": true,
+  "family": null,
+  "steps": 249786810,
+  "size": 2417232379,
+  "depth": 87,
+  "beta": 53,
+  "nodes": 189
+ },
+ {
+  "group": "42",
+  "name": "292",
+  "graph": "normal",
+  "tree": true,
+  "stack": true,
+  "family": null,
+  "steps": 441789078,
+  "size": 1841225575,
+  "depth": 88,
+  "beta": 48,
+  "nodes": 164
+ },
+ {
+  "group": "42",
+  "name": "293",
+  "graph": "normal",
+  "tree": true,
+  "stack": true,
+  "family": null,
+  "steps": 9856465190,
+  "size": 79756998543,
+  "depth": 87,
+  "beta": 62,
+  "nodes": 216
+ },
+ {
+  "group": "42",
+  "name": "294",
+  "graph": "normal",
+  "tree": true,
+  "stack": true,
+  "family": null,
+  "steps": 41431589886,
+  "size": 174017722695,
+  "depth": 101,
+  "beta": 61,
+  "nodes": 204
+ },
+ {
+  "group": "42",
+  "name": "296",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "301",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "302",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "305",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "307",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "308",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "310",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "311",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "313",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "314",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "316",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "318",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "319",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "321",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "323",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "325",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "329",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "330",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "334",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "345",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "346",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "352",
+  "graph": "normal",
+  "tree": true,
+  "stack": true,
+  "family": null,
+  "steps": 1603533,
+  "size": 31884367,
+  "depth": 109,
+  "beta": 38,
+  "nodes": 187
+ },
+ {
+  "group": "42",
+  "name": "353",
+  "graph": "normal",
+  "tree": false,
+  "stack": false,
+  "family": null,
+  "steps": 6703807352328,
+  "size": 94899725500384,
+  "depth": 224,
+  "beta": 69,
+  "nodes": 340
+ },
+ {
+  "group": "42",
+  "name": "354",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "355",
+  "graph": "normal",
+  "tree": true,
+  "stack": true,
+  "family": null,
+  "steps": 8632985,
+  "size": 231325796,
+  "depth": 103,
+  "beta": 38,
+  "nodes": 148
+ },
+ {
+  "group": "42",
+  "name": "356",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "361",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "369",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "371",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "383",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "386",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "387",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "388",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "396",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "402",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "403",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "404",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "405",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "406",
+  "graph": "normal",
+  "tree": false,
+  "stack": false,
+  "family": null,
+  "steps": 22108127752420433275567166731956715503799299,
+  "size": 332237440911072551317577806128053591662875138,
+  "depth": 1678,
+  "beta": 2747,
+  "nodes": 6343
+ },
+ {
+  "group": "42",
+  "name": "407",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "409",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "410",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "411",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "412",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "414",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "416",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "417",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "419",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "420",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "421",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "423",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "424",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "42",
+  "name": "433",
+  "graph": "normal",
+  "tree": false,
+  "stack": false,
+  "family": null,
+  "steps": 42563346249159513775346011905,
+  "size": 319030230199586967405867924626,
+  "depth": 1236,
+  "beta": 440,
+  "nodes": 2691
+ },
+ {
+  "group": "44",
+  "name": "01000001110000111101000011000011100111000110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000001110110000101011000101000011100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000001110110000101100000011110011000111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000001110110000101100001110011100000111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000001110110000101100010011000011100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000001110110000101100110000001110011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000001110110000110000101011001110001011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000001110110000110000101011100110001011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000001110110000110000101100010011100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000001110110000110000101100111000100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000001110110000110000101110011000100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000001110110000110000101110011100011000110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000001110110000110000111000011100111000110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000001110110000110000111001010110001011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000001110110000110000111001011000100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000001110110000110000111001011100000111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000001110110000110000111001110000001111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "010000011101100001100001110011100111000110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000001110110000110010110000001110011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000001110110000110010110001000011100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000001110110000110011000000111100111000110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101010110101000011010100000011100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101010110101010100001100000011100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101011001101000011010100000011100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101011010011010100000011001100110001110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101011010100011000011000000111100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101011010101000010110000001110011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101011010101000011001100000011100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101100010100000010110100001100110001110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101100010100000010111001100110011011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "0100010110001010000001011100110011011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101100010100001100001011100110011011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101100010100001100001110010110011011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101100101101010100001100000011100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101100110000001110011101010000101101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101100110000001110011101010000110011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101100110001010000001011100110011011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101100110011000000111001110101000011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101100110100011000011000000111100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101100110101000000110011100101100010110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101100110101000010110000001110011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101100110101000011001100000011100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101101000100001100001110011100111000110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101101000110000001011100110110000110110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101101000110000001011100111010000110110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101101001100010000001011100110011011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101101001101000000110011100101100010110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101101001101000010110000001110011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101101010000001010111000001110011011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101101010000001011001100010011100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101101010000001011001101100101110001010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "010001011010100000010110100001100110001110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101101010000001011011001110000001101110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101101010000001011100010010110011011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101101010000001011100110011000100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101101010000001011100111000110011000110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101101010000001011101000011100110001110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101101010000001011101000011100111000110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101101010000001011101001011100011000110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101101010000001011101001100000011111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101101010000001100101011000101100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101101010000001100101100010011100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101101010000001110010110001001100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "010001011010100000011100101110011101000110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101101010000101011000101000011100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "0100010110101000010110000001110011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101101010000101100000011110011000111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101101010000101100010011000011100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101101010000101100110000001110011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101101010000110000001011001100011110110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101101010000110000001011110011100011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101101010000110000001011110011101000110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101101010000110000101011000101100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101101010000110000101011001110001011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101101010000110000101011100011101000110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101101010000110000101011100110001011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101101010000110000101100010011100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101101010000110000101100111000100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101101010000110000101110011000100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101101010000110000111001010110001011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101101010000110000111001011000100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101101010000110000111001110000111000110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101101010000110010110000001110011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101101010000110010110001000011100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000101101010000110011001100000011100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "010001011010110000110000111001100111000110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "010001011011001101000011000011100111000110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "010001011100110101000011000011100111000110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "010001011101001101000011000011100111000110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110000001100111100110110000101100011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110000101101101000011000000111100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110000111000000111100111010000110011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110000111010000110000111001011000001010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110010110001010000001011100110011011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110010110100011000011000000111100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110010110100110100000011001100110001110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110010110101000010110000001110011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110010110101000011001100000011100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110011000011011000011000000111100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110011000110000110000111001011000001010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110011001101000010110000001110011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110011001101000011000011100101110001010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110011010000101011000101000011100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "0100011001101000010110000001110011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110011010000101100001110010111000101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110011010000101100010011000011100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110011010000101100110000001110011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110011010000110000001011001100011101110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110011010000110000101011000101100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110011010000110000101011001110001011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110011010000110000101011100011101000110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110011010000110000101011100110001011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110011010000110000101100010011100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110011010000110000101100111000100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110011010000110000101110011000100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110011010000110000101110011100011000110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110011010000110000111001010110001011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110011010000110000111001011000100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110011010000110000111001110000111000110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110011010000110010110000001110011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110011010000110010110001000011100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110011010000110011000011100101110001010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "010001100111001101000011000011100111000110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100000010111010011100001111001111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001000101101101000000111100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001000101110101000000111001111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001010101100000011100111010101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001010101100010100001110011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "010001101000010101100000101000011100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001010110000111001011100010101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001010110001001100001110011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "0100011010000101011000101000011100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001010110001010011000011100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001010110011000000111001110101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001010110011000101000011100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001011000000001100001110011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001011000000001100111001111011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001011000000001101000011100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001011000000001111100110011011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "0100011010000101100000011110011000111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "010001101000010110000010011000011100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001011000010101100010110011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001011000010110001001110011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001011000010110011100010011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001011000010111000100110011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001011000010111001011100010101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001011000011001110010111000101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001011000011100000011100111101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001011000011100101011000101101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001011000011100101100010011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001011000011100101100111000101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001011000011100101110001010011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001011000011100101110001110100010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001011000011100101110011000101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001011000011100111001011000101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001011000100001011001110011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001011000100001011100110011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "010001101000010110001000011001110000111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001011000100001100111001011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001011000100001110010110011011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001011000100001110010110011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001011000100001110011000011110110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001011000100001110011001011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001011000100101100001110011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "0100011010000101100010011000011100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001011000100110011000011100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001011000110000001100101110101110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001011000110000001100101111010110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001011001011000000111001110101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001011001011000100001110011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "010001101000010110011000000001100111101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001011001100000011100111010011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "0100011010000101100110000001110011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001011001100001110011100000111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001011001100010011000011100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001011001100110000001110011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001010110000010110000111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "010001101000011000010101100000101100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "010001101000011000010101100010110000111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001010110001011000011110110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "0100011010000110000101011000101100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001010110011000101100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001010110011001110001011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "0100011010000110000101011001110001011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001010110011100110001011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001010111000111010000011110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "0100011010000110000101011100110001011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001010111001100110001011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001011000001001110000111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "010001101000011000010110001001110000111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001011000100111000011110110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001011000100111001011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "0100011010000110000101100010011100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001011001010111000101011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001011001100010011100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001011001100101110001011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001011001100111000100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "0100011010000110000101100111000100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001011001110011000100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001011100010010110011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001011100010011001011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001011100011100101110100010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001011100101100011000001010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001011100101110000010100010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001011100101110011000101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001011100110000000100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "010001101000011000010111001100000100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001011100110000111000110110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001011100110001001011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "0100011010000110000101110011000100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001011100110011000100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001011100110011001100010110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001011100111000011100011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "0100011010000110000101110011100011000110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001100001011110001001111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001100001111001011000001010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001100101100010010111010110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001110000001011110100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001110000101011000001011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001110000101100000100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001110000101111001100010110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001110000111001011000001010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "010001101000011000011100001110011000001110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001110000111100101100010110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001110000111100110000011110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001110000111100111000001110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001110010101100000001011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "010001101000011000011100101011000001011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001110010101100010011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "0100011010000110000111001010110001011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001110010101100110001011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001110010101110000000101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001110010101110001000111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001110010101110001110001010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001110010110000000011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001110010110000000100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001110010110000010000111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "010001101000011000011100101100000100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001110010110000111000001010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001110010110001001011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "0100011010000110000111001011000100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001110010110011000100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001110010110011001110001010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001110010110011100000001010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "010001101000011000011100101100111000001010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001110010110011100110001010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001110010111000001110000010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "010001101000011000011100101110000011100010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001110010111000011000001010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "010001101000011000011100101110000110001010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001110010111001100000001010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "010001101000011000011100101110011000001010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "010001101000011000011100111001011000001010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001110011100101100110001010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100001110011100110000111000110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100101011000101000011100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "010001101000011001011000000001110011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "0100011010000110010110000001110011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "010001101000011001011000001000011100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "010001101000011001011000011100111000110110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "0100011010000110010110001000011100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100101100010011000011100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100101100110000001110011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100101100110001000011100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100110000000010111010011110110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100110000000011110011100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "010001101000011001100000000111110011110110",
+  "graph": "normal",
+  "tree": false,
+  "stack": false,
+  "family": null,
+  "steps": 22108127752420433275567166731956715503799299,
+  "size": 332237440911072551317577806128053591662875138,
+  "depth": 1678,
+  "beta": 2747,
+  "nodes": 6343
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100110000001011001111010001110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100110000001011110100001111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100110000001110000111100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "010001101000011001100000011100101111010110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100110000101011000101100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100110000101011001110001011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100110000101011100011101000110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100110000101011100110001011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100110000101100010011100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100110000101100111000100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100110000101110011000100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100110000101110011100011000110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100110000111001010110001011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100110000111001011000100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100110000111001110000111000110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100110010110000001110011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100110010110001000011100111010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100110011000000001011111010110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01000110100001100110011000011100101110001010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "010001101000011001110011000011100111000110",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "010100010101011010101010000001110011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "010100010101100110101010000001110011101010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "01010001101000011000011100111001110001100010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ },
+ {
+  "group": "44",
+  "name": "010100011100110100001100001110011100011010",
+  "graph": "unknown",
+  "tree": false,
+  "stack": false,
+  "family": null
+ }
+]

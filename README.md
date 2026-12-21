@@ -4,6 +4,8 @@
 
 **How long can it take to return the identity?** [A parity theorem](reports/131-reversed-parity.md) explains a 249-digit wait. [Six application states](reports/132-identity-layers.md) explain a 5,100-digit one. The [largest weak-head time measured in this sweep](reports/130-sweep.md#timing-the-original-programs) has 19,730 digits.
 
+**[The 44-bit holdout and Tromp’s question](reports/README.md#tromp-and-the-44-bit-holdout)** · [H normalizes](reports/78-tromp-bound.md), as does [Y U](reports/85-tromp-shield.md). The full problem remains open. See the [Lean 4 statement](Holdout44.lean), [shared closure proofs](reports/99-graph-bank.md), [automatic induction](reports/100-graph-induction.md) and [nested return patterns](reports/101-graph-returns.md).
+
 **[A guide to Lambweh's automatic provers](reports/provers/README.md)** · Twenty-four chapters with worked examples, proofs and runnable checks. The nine newer chapters cover [application tables](reports/provers/16-calls.md), [stack induction](reports/provers/19-towers.md), [automatic lemma discovery](reports/provers/21-lemmas.md), [return sets with erasure](reports/provers/23-returns.md) and [composition proofs](reports/provers/24-composition.md), among other methods.
 
 **Seven new decisions at 46 bits.** [Return bounds with unused arguments](reports/127-optional.md) settle six programs, including weak-head divergence of row 31. [A growing suffix](reports/128-boxes.md) settles row 53. [Row 33](reports/129-diagonal.md) remains open. Numbers refer to the [69-row input](results/arguments/remaining46.csv). [38 full questions](results/optional/remaining46.csv) · [13 weak-head questions](results/optional/head46.csv) · [Proof ledger](results/optional/proofs.json) · Replay with `python3 optional_returns.py`.
@@ -41,6 +43,8 @@
 **[How many probes does a divergence proof need?](reports/80-probes.md)** · [Finite order synthesis](reports/79-probe-order.md) classifies [all 68 witnesses](results/probes/holdouts.csv) and finds 2,121 additional two-probe proofs on the ledger panel. [Generated Scheme policy](results/probes/policy.scm)
 
 **[Rediscovering pair with Scheme Specialization Lab](reports/77-mix.md)** · A generated compiler and [a new divergence prover](reports/78-single-probe.md) that finds the smallest proof across all finite one-probe chains. [Measurements](results/mix/bench.json)
+
+**[Tromp’s question about the 44-bit holdout](reports/77-tromp-size.md)** · The size of S has [11,912 digits](results/tromp-s.txt). [H normalizes](reports/78-tromp-bound.md). R remains open with [one equivalent test](reports/81-tromp-transfer.md) and [a necessary self-application](reports/82-tromp-self.md). The same operation admits [arbitrarily late first failures](reports/80-tromp-map.md). The [asymmetry theorem](reports/83-tromp-order.md) separates U and Y. [Two calls suffice for Y U](reports/84-tromp-relay.md). Replay with `python3 tromp.py`, `python3 tromp_order.py` and `python3 tromp_relay.py`.
 
 **[Exact closed-term and Church lookup](reports/76-lookup.md)** · The [26 MB index](results/closed.blcdb) covers all 3,392,860,908 closed programs through 44 bits. Weak-head evaluation is decided throughout, including [a new census at 42 bits](reports/74-head42.md). Full normalization has [one open case](results/open44.csv). The optional companion adds the Church-input census through 44 bits and running maximum records through 37. [Decider comparison and a new three-label proof](reports/75-chain.md)
 
