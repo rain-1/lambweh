@@ -191,3 +191,4 @@ Start with the [44-bit problem in Lean 4](../Holdout44.lean) or the [introductor
 138. [Which suspended arguments can a proof ignore?](138-lazy-flow.md) proves the demand-driven flow rule and explains its independent certificate checker.
 139. [A wrapper hides the doubling lemma](139-eta.md) resolves row 14 of the 38 full questions at 46 bits by transferring a result from 37 bits.
 140. [Two indices turn into their sum](140-doubling-pairs.md) discovers a common divergence induction for 54 inputs from the two most repeated 46-bit goals.
+141. [Three programs, sixteen steps, three different answers](141-neighbours.md) collects all 51 nearest closed neighbours of the 44-bit holdout and ten variants with the same syntax tree shape.
