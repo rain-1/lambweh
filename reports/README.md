@@ -187,3 +187,7 @@ Start with the [44-bit problem in Lean 4](../Holdout44.lean) or the [introductor
 134. [A wait with 2,295,533,577,842 digits](134-fixed-clock.md) proves the exact weak-head clock for two 49-bit programs returning six bits.
 135. [Closed programs at 49 and 50 bits](135-through50.md) records the enumeration of 104,068,210,552 more inputs, the proof counts and 774 additional graph decisions.
 136. [Five copies and an exact score](136-five-copies.md) computes the 48-bit candidate’s output size and proves left association uniquely maximizes it among all 14 bracketings.
+137. [Reducing the 45–50 bit holdouts](137-thin.md) settles 92,774 more programs and distinguishes the two remaining lists at 46 bits.
+138. [Which suspended arguments can a proof ignore?](138-lazy-flow.md) proves the demand-driven flow rule and explains its independent certificate checker.
+139. [A wrapper hides the doubling lemma](139-eta.md) resolves row 14 of the 38 full questions at 46 bits by transferring a result from 37 bits.
+140. [Two indices turn into their sum](140-doubling-pairs.md) discovers a common divergence induction for 54 inputs from the two most repeated 46-bit goals.

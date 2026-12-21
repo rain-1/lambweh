@@ -1,4 +1,4 @@
-// Bounded version of flow.py / nf_flow.py, with context policies 0 and 1.
+// Bounded version of flow.py / nf_flow.py. See also lazy_flow.cc.
 // Read reduced binary goals, one per line. A full goal is closed with an
 // extra binder, exactly as in tactics.analyze. No negative verdict on cutoff.
 #include <algorithm>
@@ -7,6 +7,7 @@
 #include <iostream>
 #include <stdexcept>
 #include <string>
+#include <tuple>
 #include <unordered_map>
 #include <vector>
 
@@ -50,7 +51,7 @@ struct Flow {
     int node, env;
     U history;
     bool active = false, need = false, normal = false;
-    std::vector<int> values, edges, callers, follow;
+    std::vector<int> values, edges, callers, follow, suspensions;
     Cell(int n, int e, U h) : node(n), env(e), history(h) {}
   };
   struct Action {
@@ -65,10 +66,15 @@ struct Flow {
   std::vector<std::pair<int, int>> envs{{0, 0}};
   std::unordered_map<U, int> ids, cons;
   std::vector<Action> pending;
+  // With positive depth, allocate by the suspended operand's environment.
+  int depth, policy;
+  std::unordered_map<U, int> projections;
+  std::vector<std::tuple<int, int, int>> bindings;
 
-  Flow(const Term &t, bool nf, bool policy, int k, int limit)
-      : term(t), full(nf), forward(policy), budget(limit),
-        mask((U(1) << (6 * k)) - 1) {
+  Flow(const Term &t, bool nf, bool pass, int k, int limit, int d = 0,
+       int p = 0)
+      : term(t), full(nf), forward(pass), budget(limit),
+        mask((U(1) << (6 * k)) - 1), depth(d), policy(p) {
     // All cell references remain stable. New sites are rejected at the cap.
     cells.reserve(16384);
     cells.emplace_back(0, 0, 0);
@@ -80,7 +86,8 @@ struct Flow {
   }
   int site(int node, int e, U h) {
     // node 0 with e=f denotes an abstract address, separate from syntax.
-    require(node >= 0 && node < 63 && e >= 0 && e < 65536 && h <= mask);
+    require(node >= 0 && node < 63 && e >= 0 && e < 65536 &&
+            (depth ? h < (U(1) << 42) : h <= mask));
     U key = (h << 22) | (U(e) << 6) | node;
     auto it = ids.find(key);
     if (it != ids.end())
@@ -127,7 +134,7 @@ struct Flow {
   }
   void link(int src, int dst) {
     auto &s = cells[src];
-    if (s.node)
+    if (s.node || (depth && src))
       send(OPEN, src);
     if (!checking) {
       if (has(s.edges, dst))
@@ -154,6 +161,24 @@ struct Flow {
     int body = term.code[fn.node].x;
     implies(site(body, push(0, fn.env), 63 & mask), i, false);
   }
+  int project(int e, int d) {
+    if (!e || !d)
+      return 0;
+    U key = (U(e) << 8) | d;
+    auto it = projections.find(key);
+    if (it != projections.end())
+      return it->second;
+    auto [a, tail] = envs[e];
+    if (a) {
+      auto &b = cells[a];
+      require(!b.node);
+      a = site(0, b.env,
+               (b.history & ~U(65535)) | project(b.history & 65535, d - 1));
+    }
+    int result = push(a, project(tail, d));
+    projections.emplace(key, result);
+    return result;
+  }
   void call(int i, int v) {
     auto &s = cells[i];
     int x = term.code[s.node].x;
@@ -166,13 +191,35 @@ struct Flow {
     auto &fn = cells[v];
     U suffix = ((s.history << 6) | s.node) & mask;
     auto operand = term.code[x];
-    int a = forward && operand.f < 0 ? address(s.env, operand.x)
-                                     : site(0, fn.node, suffix);
-    link(arg, a);
+    int a;
+    if (depth && forward && operand.f < 0) {
+      a = address(s.env, operand.x);
+    } else if (depth) {
+      U label = (U(x) << 16) | project(s.env, depth - 1);
+      a = site(0, policy ? fn.node : 0, label);
+      if (cells[a].active)
+        link(arg, a);
+      else if (!checking)
+        cells[a].suspensions.push_back(arg);
+    } else {
+      a = forward && operand.f < 0 ? address(s.env, operand.x)
+                                   : site(0, fn.node, suffix);
+      link(arg, a);
+    }
+    if (depth && checking)
+      bindings.emplace_back(i, v, a);
     link(site(term.code[fn.node].x, push(a, fn.env), suffix), i);
   }
   void open(int i) {
     auto &s = cells[i];
+    if (!s.node) {
+      // The final check reconstructs these inclusions at the binding sites.
+      require(depth && i);
+      if (!checking)
+        for (int arg : s.suspensions)
+          link(arg, i);
+      return;
+    }
     auto [f, x] = term.code[s.node];
     if (f < 0)
       link(address(s.env, x), i);
@@ -238,6 +285,7 @@ struct Flow {
   }
 };
 
+#ifndef SWEEP_FLOW_LIBRARY
 int main(int argc, char **argv) {
   if (argc != 2)
     return 1;
@@ -268,3 +316,4 @@ int main(int argc, char **argv) {
   }
   return !std::cin.eof() || !std::cout.flush();
 }
+#endif

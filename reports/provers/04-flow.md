@@ -2,6 +2,8 @@
 
 [Guide](README.md) · [Head search](../../flow.py) · [Head checker](../../check_flow.py) · [Full search and checker](../../nf_flow.py)
 
+[Demand-driven flow](../138-lazy-flow.md) extends this method with suspended operands, projected environments and a separate certificate checker.
+
 **Question.** What if the machine keeps building new closures and no exact state repeats? Collect every lambda that *could* arrive at each program point in a finite abstraction. If even that enlarged computation cannot return, the concrete program cannot return.
 
 The control-flow family proved 28,640 of the 31,200 distinct known head divergers in the [broad experiment](../87-reach.md). Of these, 8,795 escaped every other tested family. Simplification followed by depth-one forwarding alone proved 27,280.

@@ -1,5 +1,9 @@
 # Lambweh
 
+**[92,774 more programs settled at 45–50 bits](reports/137-thin.md)** · The combined sweep leaves [41](results/thin/remaining45.csv), [141](results/thin/remaining46.csv), [921](results/thin/remaining47.csv), [1,734](results/thin/remaining48.csv), [3,795](results/thin/remaining49.csv) and [7,674](results/thin/remaining50.csv) programs open. Read about [lazy flow](reports/138-lazy-flow.md) and [two indices that add and double](reports/140-doubling-pairs.md). [Replay the results](replay_thin.sh).
+
+**[A wrapper hides a 37-bit diverger](reports/139-eta.md)** · On the separate intensive 46-bit list, row 14 returns a lambda but has no full normal form. [37 full questions remain](results/thin/specialist46.csv). The [six 45-bit full questions](results/composition/remaining45.csv) and [13 archived 46-bit weak-head questions](results/optional/head46.csv) remain open.
+
 **[Closed programs through 50 bits](reports/135-through50.md)** · The two new sizes add 104,068,210,552 programs. [Closure-family proofs](reports/133-graph-sweep.md) settle 774 more inputs after the baseline pass. Download the remaining questions at [49 bits](results/sweep/remaining49.csv.gz) and [50 bits](results/sweep/remaining50.csv.gz).
 
 **[A wait with 2,295,533,577,842 digits](reports/134-fixed-clock.md)** · Two 49-bit programs take exactly the same number of weak-head steps to return six bits. A recurrence on two coefficients explains the timing.
