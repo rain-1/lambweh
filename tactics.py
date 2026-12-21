@@ -54,6 +54,8 @@ import rigid_branch
 import branch_words
 import call_table
 import fixed_iterate
+import reverse_iterates
+import identity_layers
 import shared
 import single_probe
 import stack_grade
@@ -305,6 +307,9 @@ def portfolio(mode, b, smt):
     closed = not algebra.free(t)
     if not full and len(t) == 1:
         yield {"rule": "lambda"}
+    yield reverse_iterates.search(t)
+    if type(t) == tuple and len(t) == 2:
+        yield identity_layers.search(t)
     if closed and chain.pair(t) == 0:
         yield {"rule": "chain", "height": 1}
     elif closed:

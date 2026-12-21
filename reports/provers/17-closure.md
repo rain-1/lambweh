@@ -69,3 +69,16 @@ The recognizers can miss normalizers. The optional fixed-iterate size pass stops
 ### A different use of the identity
 
 The [ordinal auditor](../../ordinal.py) uses a related test in the opposite direction. A valid notation $t$ exposes a well-founded tree when applied to rigid constructors $L,S,Z$ for limit, successor and zero. Replace all three by $I$. At zero the result is $I$, and a successor $I u$ inherits its child's weak head. At a limit $I f$, the zero branch $f\,\bar 0$ returns by induction, so its operator $f$ must return too. Thus **every left prefix of $t\,I\,I\,I$ must reach weak head**. [Note 97](../97-ordinals.md) uses lookup and flow to reject a candidate when one prefix provably diverges. Passing this test leaves validity open. For instance $t=I$ passes but $I L S Z$ exposes a limit with two arguments.
+
+### What can we forget about a layer?
+
+Two programs from the [48-bit sweep](../130-sweep.md) illustrate different ways of computing an exact normal form without counting the steps. Use $I$ as the base layer and write $y^p x$ for repeated application.
+
+* For $T_p=\lambda x y.y^p x$, the action of layer $i$ on layer $j$ is an index $f(i,j)$. Each recursive application decreases $(\max(i,j),j)$ lexicographically. [Note 131](../131-reversed-parity.md) derives a parity law on a band around the diagonal. The [recognizer](../../reverse_iterates.py) reads $p$ and returns the exact index and bit size, including the small exceptional powers.
+* For $B_p=\lambda x y.x(y^p x)$, a positive layer applied to any layer gives $I$. Induct on the maximum and then the sum of depths. Application to a bare constructor can observe whether the operator has depth one. [Note 132](../132-identity-layers.md) gives the complete six-state table. The [prover](../../identity_layers.py) also tracks the class of a lambda-bound argument through its body. An absent entry stops the inference. Only the identity class issues a verdict.
+
+Both rules are available in the ordinary search and replay path. The second proves identity even for programs whose first lambda takes a 5,100-digit number of steps to expose.
+
+```sh
+python3 -m unittest test_reverse_iterates test_identity_layers
+```

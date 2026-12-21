@@ -6,7 +6,7 @@ If you read just three, start with [control flow](04-flow.md) for the broadest r
 
 ## Reading the newer proofs
 
-Chapters 16–24 bring the guide through [note 129](../129-diagonal.md). Three routes through the later experiments are especially useful.
+Chapters 16–24 bring the guide through [note 132](../132-identity-layers.md). For the proof counts at 48 bits see the [bounded sweep](../130-sweep.md). Three routes through the later experiments are especially useful.
 
 * **How can we certify a huge computation cheaply?** Compare a [finite table](16-calls.md) with a [closure theorem](17-closure.md). Both can prove the same program normalizes. Only one needs to visit its intermediate values.
 * **How can a machine invent the missing lemma?** Follow [the 261-child example](18-fan.md) into [induction on arguments](19-towers.md) and [forwarding](20-forwarding.md). Then see [how two queries grow into five](21-lemmas.md) and how a failed proof suggests a grammar production.

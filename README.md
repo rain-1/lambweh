@@ -1,5 +1,9 @@
 # Lambweh
 
+**[Closed programs through 48 bits](reports/130-sweep.md)** · The bounded sweep covers 37,986,944,084 closed programs at 45–48 bits. It leaves 22,078 missing at least one verdict, including [6,318 at 47](results/sweep/open47.csv) and [12,694 at 48](results/sweep/open48.csv). The older specialist lists below remain separate. [Downloadable ledgers](results/sweep/) · [Restartable census](replay_sweep.sh)
+
+**How long can it take to return the identity?** [A parity theorem](reports/131-reversed-parity.md) explains a 249-digit wait. [Six application states](reports/132-identity-layers.md) explain a 5,100-digit one. The [largest weak-head time measured in this sweep](reports/130-sweep.md#timing-the-original-programs) has 19,730 digits.
+
 **[A guide to Lambweh's automatic provers](reports/provers/README.md)** · Twenty-four chapters with worked examples, proofs and runnable checks. The nine newer chapters cover [application tables](reports/provers/16-calls.md), [stack induction](reports/provers/19-towers.md), [automatic lemma discovery](reports/provers/21-lemmas.md), [return sets with erasure](reports/provers/23-returns.md) and [composition proofs](reports/provers/24-composition.md), among other methods.
 
 **Seven new decisions at 46 bits.** [Return bounds with unused arguments](reports/127-optional.md) settle six programs, including weak-head divergence of row 31. [A growing suffix](reports/128-boxes.md) settles row 53. [Row 33](reports/129-diagonal.md) remains open. Numbers refer to the [69-row input](results/arguments/remaining46.csv). [38 full questions](results/optional/remaining46.csv) · [13 weak-head questions](results/optional/head46.csv) · [Proof ledger](results/optional/proofs.json) · Replay with `python3 optional_returns.py`.

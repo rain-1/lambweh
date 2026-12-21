@@ -1,0 +1,131 @@
+{
+  "full": {
+    "distinct_goals_on_open_rows": 11927,
+    "goals": 725837,
+    "goals_sha256": "be0088efead811a069f739d0646dd58e97b2f78baf55f16274ba3dca70d1020b",
+    "independent": {
+      "diverge": 2105714,
+      "halt": 188404,
+      "unknown": 13122
+    },
+    "rules": {
+      "-": 12914,
+      "branch_words": 2,
+      "cyclic_calls": 116952,
+      "cyclic_calls3000": 708,
+      "deeper00": 101,
+      "deeper01": 2115,
+      "deeper10": 410,
+      "deeper11": 9302,
+      "deeper20": 267,
+      "deeper21": 19855,
+      "deeper30": 169,
+      "deeper31": 6132,
+      "deeper40": 79,
+      "deeper41": 2933,
+      "deeper50": 53,
+      "deeper51": 2039,
+      "delay_rates": 31,
+      "delayed": 15,
+      "finite_calls": 74515,
+      "finite_calls3000": 3422,
+      "fixed_iterate": 2,
+      "flow00": 240395,
+      "flow01": 49518,
+      "flow10": 855,
+      "flow11": 84364,
+      "grade": 1403,
+      "hoist": 441,
+      "index": 79191,
+      "optional": 3995,
+      "pair": 6931,
+      "strict": 1754,
+      "weight": 3797,
+      "words": 365,
+      "wrappers": 812
+    },
+    "sources_sha256": "f3319a052901b10da85153f06facca2d0f4eb89dbb7b66b5db1a678441d1ef4c",
+    "total": {
+      "diverge": 84101350,
+      "halt": 19198734589,
+      "unknown": 12111
+    }
+  },
+  "full_counts": [
+    256950,
+    2307240,
+    35962100,
+    27879364,
+    9405872,
+    0,
+    5046071,
+    2462436,
+    1238782,
+    3752
+  ],
+  "head": {
+    "distinct_goals_on_open_rows": 3515,
+    "goals": 134381,
+    "goals_sha256": "fe05c4456adfc6e5ed6809ca87353a72809de10925db025ba19d84f510c9d394",
+    "independent": {
+      "diverge": 323297,
+      "halt": 13503,
+      "unknown": 3746
+    },
+    "rules": {
+      "-": 3732,
+      "bottom_calls": 52242,
+      "bottom_calls3000": 2774,
+      "closures": 6147,
+      "closures12000": 1432,
+      "deeper01": 394,
+      "deeper10": 280,
+      "deeper11": 2872,
+      "deeper20": 88,
+      "deeper21": 3764,
+      "deeper30": 69,
+      "deeper31": 1130,
+      "deeper40": 16,
+      "deeper41": 541,
+      "deeper50": 16,
+      "deeper51": 462,
+      "delay_rates": 25,
+      "delayed": 13,
+      "flow00": 18897,
+      "flow01": 4396,
+      "flow10": 408,
+      "flow11": 13537,
+      "grade": 508,
+      "index": 9972,
+      "optional": 2365,
+      "pair": 5541,
+      "weight": 2760
+    },
+    "sources_sha256": "9515ec6a64b9ae108a455731020f62f0fc92cb5d41e0f2951f1f47e5b4c4a96d",
+    "total": {
+      "diverge": 22672826,
+      "halt": 19260171695,
+      "unknown": 3529
+    }
+  },
+  "head_counts": [
+    61868740,
+    340546,
+    9521040,
+    9832720,
+    0,
+    0,
+    1968644,
+    1027125,
+    0,
+    0
+  ],
+  "max_completed": 8600,
+  "open_rows": 12694,
+  "residual": 84558815,
+  "total": 19282848050,
+  "transfers": {
+    "full_to_head": 217,
+    "head_to_full": 1011
+  }
+}

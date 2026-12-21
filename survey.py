@@ -241,6 +241,10 @@ def check(mode, b, p):
         valid = branch_words.search(t) == p
     elif r == "fixed_iterate":
         valid = fixed_iterate.search(t) == p
+    elif r == "identity_layers":
+        valid = tactics.identity_layers.search(t) == p
+    elif r == "reverse_iterates":
+        valid = tactics.reverse_iterates.search(t) == p
     elif r == "rigid_branch":
         valid = rigid_branch.search(t) == p
     elif r == "turn_period":
@@ -295,6 +299,8 @@ def verdict(p):
     if p["rule"] in HEAD_YES | FULL_YES | {
         "iterate_classes",
         "app_grammar",
+        "reverse_iterates",
+        "identity_layers",
         "tower_halt",
         "exponent_stack",
         "block_halt",
