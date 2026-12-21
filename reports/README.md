@@ -186,3 +186,4 @@ Start with the [44-bit problem in Lean 4](../Holdout44.lean) or the [introductor
 133. [Does the loop start before the first lambda?](133-graph-sweep.md) replays closure-family proofs on the sweep and distinguishes head loops from divergence under a binder.
 134. [A wait with 2,295,533,577,842 digits](134-fixed-clock.md) proves the exact weak-head clock for two 49-bit programs returning six bits.
 135. [Closed programs at 49 and 50 bits](135-through50.md) records the enumeration of 104,068,210,552 more inputs, the proof counts and 774 additional graph decisions.
+136. [Five copies and an exact score](136-five-copies.md) computes the 48-bit candidate’s output size and proves left association uniquely maximizes it among all 14 bracketings.
