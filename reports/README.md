@@ -116,3 +116,5 @@ At 45 and 46 bits, [proving an iteration without knowing its length](iterate-cla
 99. [What can we reuse when a term appears twice?](99-graph-bank.md) describes the interned closure graph, replayed proof bank and a comparison on 404 archived hard goals.
 100. [When one unknown blocks a loop proof](100-graph-induction.md) derives two growing divergence proofs automatically by finding a common induction on a stack prefix.
 101. [Four nested returns share one 22-parameter pattern](101-graph-returns.md) gives replayable symbolic families of 2, 8, 26 and 80 heads and measures sharing in the 44-bit holdout.
+102. [Why the separators come in threes](102-graph-digits.md) proves a recurrence for arbitrary words of six operators and reconstructs every suspended tail across the 80-head block.
+103. [Child thirteen suffices, then a single middle child](103-thirteenth-child.md) reduces full normalization of the original 44-bit input to one child of a three-argument head by checking repeated sibling formulas.
