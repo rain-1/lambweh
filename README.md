@@ -1,5 +1,9 @@
 # Lambweh
 
+**[Closed programs through 50 bits](reports/135-through50.md)** · The two new sizes add 104,068,210,552 programs. [Closure-family proofs](reports/133-graph-sweep.md) settle 774 more inputs after the baseline pass. Download the remaining questions at [49 bits](results/sweep/remaining49.csv.gz) and [50 bits](results/sweep/remaining50.csv.gz).
+
+**[A wait with 2,295,533,577,842 digits](reports/134-fixed-clock.md)** · Two 49-bit programs take exactly the same number of weak-head steps to return six bits. A recurrence on two coefficients explains the timing.
+
 **[Closed programs through 48 bits](reports/130-sweep.md)** · The bounded sweep covers 37,986,944,084 closed programs at 45–48 bits. It leaves 22,078 missing at least one verdict, including [6,318 at 47](results/sweep/open47.csv) and [12,694 at 48](results/sweep/open48.csv). The older specialist lists below remain separate. [Downloadable ledgers](results/sweep/) · [Restartable census](replay_sweep.sh)
 
 **How long can it take to return the identity?** [A parity theorem](reports/131-reversed-parity.md) explains a 249-digit wait. [Six application states](reports/132-identity-layers.md) explain a 5,100-digit one. The [largest weak-head time measured in this sweep](reports/130-sweep.md#timing-the-original-programs) has 19,730 digits.

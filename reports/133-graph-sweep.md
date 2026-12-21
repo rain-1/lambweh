@@ -40,12 +40,13 @@ We searched every original input in the union of each size's open lists, with a 
 | [47](../results/sweep/graph47.json) | 6,318 | 13 | 46 | 6,269 |
 | [48](../results/sweep/graph48.json) | 12,694 | 31 | 88 | 12,596 |
 | [49](../results/sweep/graph49.json) | 27,335 | 59 | 242 | 27,085 |
+| [50](../results/sweep/graph50.json) | 58,610 | 124 | 504 | 58,086 |
 
 Neither the six specialist 45-bit full cases nor the 38 specialist 46-bit full cases were settled by this experiment. A miss does not exclude a longer or differently shaped proof.
 
 ```sh
 python3 -m unittest test_sweep_graph
-python3 sweep_graph.py 45 46 47 48 49 --export build/after-graph
+python3 sweep_graph.py 45 46 47 48 49 50 --export build/after-graph
 ```
 
 Add `--write` to rerun discovery and replace the certificate files. Default replay checks every saved proof and exports the updated lists when requested. These checks are executable research code, with no formalization in a proof assistant.
