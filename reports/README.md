@@ -192,3 +192,9 @@ Start with the [44-bit problem in Lean 4](../Holdout44.lean) or the [introductor
 139. [A wrapper hides the doubling lemma](139-eta.md) resolves row 14 of the 38 full questions at 46 bits by transferring a result from 37 bits.
 140. [Two indices turn into their sum](140-doubling-pairs.md) discovers a common divergence induction for 54 inputs from the two most repeated 46-bit goals.
 141. [Three programs, sixteen steps, three different answers](141-neighbours.md) collects all 51 nearest closed neighbours of the 44-bit holdout and ten variants with the same syntax tree shape.
+142. [Ask about any closed program through 50 bits](142-lookup50.md) combines bounded native evaluation with compressed residual answers, costs and output sizes.
+143. [One more bit of context and 3,290 fewer holdouts](143-swarm.md) gives Boolean address selection and the updated 45–50 bit lists. [Note 143a](143a-tower-feedback.md) resolves one of six specialist 45-bit questions by an exponential recurrence.
+144. [How difficult is a tiny program?](144-discovery.md) gives a reusable 2,094-question benchmark and a self-contained explorer of the nine independent searches.
+145. [An identity on numerals that cannot normalize](145-numeral-identity.md) explains the exceptional neighbour in a sample of 1,481 closed programs.
+146. [A two-bit edit takes a trillion digits off the clock](146-curiosities.md) explores every nearest neighbour of the 49-bit six-bit-output clock.
+147. [Which provers would we lose by pruning the portfolio?](147-coverage.md) measures all subsets, tests an apparent subsumption on another corpus, and recovers proofs by shortening the stored environment.

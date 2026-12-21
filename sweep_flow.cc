@@ -179,6 +179,10 @@ struct Flow {
     projections.emplace(key, result);
     return result;
   }
+  virtual int suspended(int x, int env, int binder) {
+    U label = (U(x) << 16) | project(env, depth - 1);
+    return site(0, policy ? binder : 0, label);
+  }
   void call(int i, int v) {
     auto &s = cells[i];
     int x = term.code[s.node].x;
@@ -195,8 +199,7 @@ struct Flow {
     if (depth && forward && operand.f < 0) {
       a = address(s.env, operand.x);
     } else if (depth) {
-      U label = (U(x) << 16) | project(s.env, depth - 1);
-      a = site(0, policy ? fn.node : 0, label);
+      a = suspended(x, s.env, fn.node);
       if (cells[a].active)
         link(arg, a);
       else if (!checking)

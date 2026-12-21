@@ -1,0 +1,113 @@
+{
+  "bytes": 51045599,
+  "sizes": {
+    "45": {
+      "prior_open": 890,
+      "verdicts": {
+        "full_diverge": 542,
+        "full_halt": 234,
+        "full_unknown": 28,
+        "head_halt": 17,
+        "head_diverge": 259,
+        "head_unknown": 21
+      },
+      "panel_us": 136.45,
+      "random_count": 5000,
+      "random_full": {
+        "halt": 4983,
+        "diverge": 17
+      },
+      "random_us": 12.28
+    },
+    "46": {
+      "prior_open": 2176,
+      "verdicts": {
+        "full_halt": 621,
+        "full_diverge": 1326,
+        "full_unknown": 115,
+        "head_diverge": 620,
+        "head_halt": 21,
+        "head_unknown": 98
+      },
+      "panel_us": 136.03,
+      "random_count": 5000,
+      "random_full": {
+        "halt": 4985,
+        "diverge": 15
+      },
+      "random_us": 12.27
+    },
+    "47": {
+      "prior_open": 6318,
+      "verdicts": {
+        "full_diverge": 3510,
+        "full_halt": 1610,
+        "full_unknown": 818,
+        "head_halt": 82,
+        "head_unknown": 500,
+        "head_diverge": 1446
+      },
+      "panel_us": 133.69,
+      "random_count": 5000,
+      "random_full": {
+        "halt": 4976,
+        "diverge": 24
+      },
+      "random_us": 12.32
+    },
+    "48": {
+      "prior_open": 12694,
+      "verdicts": {
+        "full_diverge": 6937,
+        "full_halt": 3599,
+        "full_unknown": 1575,
+        "head_diverge": 2514,
+        "head_halt": 206,
+        "head_unknown": 809
+      },
+      "panel_us": 131.78,
+      "random_count": 5000,
+      "random_full": {
+        "halt": 4976,
+        "diverge": 24
+      },
+      "random_us": 12.54
+    },
+    "49": {
+      "prior_open": 27335,
+      "verdicts": {
+        "full_diverge": 15549,
+        "full_halt": 7179,
+        "full_unknown": 3335,
+        "head_diverge": 5106,
+        "head_halt": 273,
+        "head_unknown": 1533
+      },
+      "panel_us": 130.23,
+      "random_count": 5000,
+      "random_full": {
+        "halt": 4972,
+        "diverge": 28
+      },
+      "random_us": 12.76
+    },
+    "50": {
+      "prior_open": 58610,
+      "verdicts": {
+        "full_diverge": 33366,
+        "full_halt": 16262,
+        "full_unknown": 6905,
+        "head_halt": 731,
+        "head_diverge": 10819,
+        "head_unknown": 3275
+      },
+      "panel_us": 131.35,
+      "random_count": 5000,
+      "random_full": {
+        "halt": 4983,
+        "diverge": 17
+      },
+      "random_us": 13.05
+    }
+  }
+}

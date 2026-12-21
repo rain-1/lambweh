@@ -1,5 +1,18 @@
 # Lambweh
 
+**[Ask about any closed program through 50 bits](reports/142-lookup50.md)** · The optional index uses 51 MB in addition to the earlier data. Build once from this checkout, then keep the process open for bulk queries. For a single program, try the [new 45-bit divergence proof](reports/143a-tower-feedback.md).
+
+    python3 build_lookup50.py
+    python3 lookup.py --through50 010001100110100000000111100101111010011110110
+
+**[3,290 more programs settled](reports/143-swarm.md)** · The comparable sweep leaves [38 at 45](results/swarm/remaining45.csv), [123 at 46](results/swarm/remaining46.csv), [686 at 47](results/swarm/remaining47.csv), [1,355 at 48](results/swarm/remaining48.csv), [2,879 at 49](results/swarm/remaining49.csv) and [5,935 at 50](results/swarm/remaining50.csv). The separate intensive lists have [five full questions at 45](results/swarm/specialist45.csv), [36 at 46](results/swarm/specialist46.csv) and [13 archived weak-head questions at 46](results/optional/head46.csv).
+
+**[Explore 2,094 proof challenges](reports/144-discovery.md)** · [Download the interactive explorer](https://github.com/rain-1/lambweh/raw/master/results/discovery/explorer.html) and open it locally. Compare [nine methods](reports/147-coverage.md), try [the tasks](results/discovery/tasks.csv), meet [an identity without a normal form](reports/145-numeral-identity.md), or change [two bits on an extraordinary clock](reports/146-curiosities.md).
+
+**Across the projects** · [Church Growth finds 368 missing inputs](https://github.com/rain-1/church-growth/blob/main/reports/166-through50.md) using the closed index. [Scheme Specialization Lab](https://github.com/rain-1/scheme-specialization-lab/blob/codex/memo-addresses/reports/refinement/ADDRESS.md) uses static facts about cache addresses to remove redundant checks.
+
+## Earlier experiments
+
 **[92,774 more programs settled at 45–50 bits](reports/137-thin.md)** · The combined sweep leaves [41](results/thin/remaining45.csv), [141](results/thin/remaining46.csv), [921](results/thin/remaining47.csv), [1,734](results/thin/remaining48.csv), [3,795](results/thin/remaining49.csv) and [7,674](results/thin/remaining50.csv) programs open. Read about [lazy flow](reports/138-lazy-flow.md) and [two indices that add and double](reports/140-doubling-pairs.md). [Replay the results](replay_thin.sh).
 
 **[A wrapper hides a 37-bit diverger](reports/139-eta.md)** · On the separate intensive 46-bit list, row 14 returns a lambda but has no full normal form. [37 full questions remain](results/thin/specialist46.csv). The [six 45-bit full questions](results/composition/remaining45.csv) and [13 archived 46-bit weak-head questions](results/optional/head46.csv) remain open.

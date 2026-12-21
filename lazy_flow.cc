@@ -21,6 +21,7 @@ void emit(const Flow &f) {
     std::cout << " " << i << " " << v << " " << a;
 }
 
+#ifndef LAZY_FLOW_LIBRARY
 int main(int argc, char **argv) {
   if (argc < 4)
     return 1;
@@ -60,3 +61,4 @@ int main(int argc, char **argv) {
   }
   return !std::cin.eof() || !std::cout.flush();
 }
+#endif

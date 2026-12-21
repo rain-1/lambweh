@@ -1,4 +1,4 @@
-"""Exact BLC lookup and optional local contributions. See report 76."""
+"""Exact BLC lookup and optional local contributions. See reports 76 and 142."""
 
 import argparse
 import csv
@@ -6,6 +6,7 @@ import gzip
 import json
 import sqlite3
 import struct
+import sys
 from bisect import bisect_left, bisect_right
 from functools import lru_cache
 from pathlib import Path
@@ -15,6 +16,7 @@ from lookup_pages import BLOCK, Pages
 
 ROOT = Path(__file__).resolve().parent
 CHURCH = ROOT / "build/church.blcdb"
+SWARM = ROOT / "results/swarm/decisions.csv"
 UNKNOWN = "unknown"
 
 
@@ -53,7 +55,13 @@ def numeral(t):
 
 class Index:
     def __init__(
-        self, church=CHURCH, overlay=None, closed=ROOT / "results/closed.blcdb"
+        self,
+        church=CHURCH,
+        overlay=None,
+        closed=ROOT / "results/closed.blcdb",
+        *,
+        through50=False,
+        swarm=SWARM,
     ):
         self.closed = Pages(closed, "closed")
         self.church = (
@@ -98,6 +106,15 @@ class Index:
                         "branch_words": "diverge",
                     }[p["rule"]]
                     self.proofs.setdefault(b, []).append(("full", value, path))
+        # Opt-in only. Replaying a historical survey should never draw on its
+        # own output, even on a workstation with the new cache installed.
+        self.sweep = None
+        if through50:
+            from lookup50 import Sweep, contributions
+
+            for b, m, value, source in contributions(swarm):
+                self.proofs.setdefault(b, []).append((m, value, source))
+            self.sweep = Sweep()
         self.db = None
         if overlay:
             self.db = sqlite3.connect(overlay)
@@ -109,6 +126,8 @@ class Index:
         return self
 
     def close(self):
+        if self.sweep:
+            self.sweep.close()
         if self.db:
             self.db.close()
         if self.church:
@@ -199,6 +218,12 @@ class Index:
                 row[kind] = v
                 row.setdefault("evidence", {})[kind] = source
 
+        if self.sweep and 45 <= len(b) <= 50:
+            decisions, details = self.sweep.lookup(b)
+            row.update(details)
+            for kind, value in decisions.items():
+                if value != UNKNOWN:
+                    merge(kind, value, details["sweep"][kind])
         for kind, value, path in self.proofs.get(b, ()):
             merge(kind, value, path)
         if self.db:
@@ -277,7 +302,15 @@ class Index:
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("bits", nargs="+")
+    cli.add_argument("bits", nargs="*")
+    cli.add_argument(
+        "--stdin", action="store_true", help="read one binary term per line"
+    )
+    cli.add_argument(
+        "--through50",
+        action="store_true",
+        help="use the 45–50 cache from build_lookup50.py",
+    )
     cli.add_argument("--overlay", type=Path)
     cli.add_argument(
         "--tail",
@@ -286,10 +319,12 @@ if __name__ == "__main__":
     )
     cli.add_argument("--add", nargs=3, metavar=("KIND", "VALUE", "SOURCE"))
     args = cli.parse_args()
+    if bool(args.bits) == args.stdin:
+        cli.error("provide terms or use --stdin")
     if args.add and len(args.bits) != 1:
         cli.error("add one reviewed assertion at a time")
-    with Index(overlay=args.overlay) as index:
-        for b in args.bits:
+    with Index(overlay=args.overlay, through50=args.through50) as index:
+        for b in map(str.strip, sys.stdin) if args.stdin else args.bits:
             if args.add:
                 index.add(b, *args.add)
             row = index.derive(b)
