@@ -4,6 +4,7 @@ import argparse
 import csv
 import gzip
 import json
+from decimal import MAX_EMAX, ROUND_CEILING, ROUND_FLOOR, Decimal, localcontext
 from pathlib import Path
 
 import affine
@@ -11,6 +12,30 @@ import blc
 import closures
 import digits
 import lookup
+
+
+def check_large(t, record):
+    """Replay with directed Decimal arithmetic and a wider modular window."""
+    with localcontext() as ctx:
+        ctx.prec = 100
+        ctx.Emax = MAX_EMAX
+        lo = Decimal(record["lower"]).scaleb(record["exp"])
+        hi = Decimal(record["upper"]).scaleb(record["exp"])
+        ends = []
+        for rounding in (ROUND_FLOOR, ROUND_CEILING):
+            ctx.rounding = rounding
+            result = affine.evaluate(t, scalar=Decimal)
+            ends.append(result["steps"])
+        if not lo <= ends[0] <= ends[1] <= hi:
+            raise ValueError("directed rounding disagreement")
+    old = digits.Window.precision
+    try:
+        digits.Window.precision = 120
+        wide = digits.certify(t)
+    finally:
+        digits.Window.precision = old
+    if any(wide[k] != record[k] for k in ("bits", "digits", "maps", "last20")):
+        raise ValueError("wide window disagreement")
 
 
 def measure(n, folder):
@@ -36,10 +61,12 @@ def measure(n, folder):
             attempts += 1
             r = digits.certify(t)
             if r:
-                # All the intervals found through 48 bits also fit exact arithmetic.
-                exact = affine.evaluate(t)
-                if exact is None or r["exp"] > 600000:
-                    raise ValueError(("exact replay unavailable", b))
+                exact = affine.evaluate(t) if r["exp"] <= 600000 else None
+                if exact is None:
+                    check_large(t, r)
+                    r["replay"] = "decimal"
+                    results.append(r)
+                    continue
                 v = exact["steps"]
                 scale = 10 ** r["exp"]
                 if not (

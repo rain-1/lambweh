@@ -241,6 +241,8 @@ def check(mode, b, p):
         valid = branch_words.search(t) == p
     elif r == "fixed_iterate":
         valid = fixed_iterate.search(t) == p
+    elif r == "fixed_clock":
+        valid = tactics.fixed_clock.search(t) == p
     elif r == "identity_layers":
         valid = tactics.identity_layers.search(t) == p
     elif r == "reverse_iterates":
@@ -301,6 +303,7 @@ def verdict(p):
         "app_grammar",
         "reverse_iterates",
         "identity_layers",
+        "fixed_clock",
         "tower_halt",
         "exponent_stack",
         "block_halt",

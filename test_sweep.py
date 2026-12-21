@@ -11,10 +11,21 @@ from pathlib import Path
 import blc
 import chunk_scan
 import sweep_check
+import sweep_extra_times
 import sweep_finish
 
 
 class Sweep(unittest.TestCase):
+    def test_large_time(self):
+        t = blc.parse("0100010110100000100001011000000111001110011101010")
+        proof = sweep_extra_times.digits.certify(t)
+        self.assertEqual(proof["digits"], 2295533577842)
+        sweep_extra_times.check_large(t, proof)
+        with self.assertRaises(ValueError):
+            sweep_extra_times.check_large(t, dict(proof, last20="0" * 20))
+        with self.assertRaises(ValueError):
+            sweep_extra_times.check_large(t, dict(proof, upper=proof["lower"]))
+
     def test_partition(self):
         for n in range(4, 23):
             prefixes = {w: c for c, w in chunk_scan.prefixes(n)}
@@ -24,7 +35,7 @@ class Sweep(unittest.TestCase):
                 self.assertEqual(len(matches), 1)
                 prefixes[matches[0]] -= 1
             self.assertFalse(any(prefixes.values()))
-        for n in range(45, 49):
+        for n in range(45, 51):
             plan = chunk_scan.chunks(n, 128)
             self.assertEqual(sum(m for m, _ in plan), blc.count("bits", n))
 

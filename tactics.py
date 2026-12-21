@@ -56,6 +56,7 @@ import call_table
 import fixed_iterate
 import reverse_iterates
 import identity_layers
+import fixed_clock
 import shared
 import single_probe
 import stack_grade
@@ -310,6 +311,7 @@ def portfolio(mode, b, smt):
     yield reverse_iterates.search(t)
     if type(t) == tuple and len(t) == 2:
         yield identity_layers.search(t)
+        yield fixed_clock.search(t)
     if closed and chain.pair(t) == 0:
         yield {"rule": "chain", "height": 1}
     elif closed:

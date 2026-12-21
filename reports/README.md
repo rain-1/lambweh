@@ -183,3 +183,5 @@ Start with the [44-bit problem in Lean 4](../Holdout44.lean) or the [introductor
 99. [What can we reuse when a term appears twice?](99-graph-bank.md) describes the interned closure graph, replayed proof bank and a comparison on 404 archived hard goals.
 100. [When one unknown blocks a loop proof](100-graph-induction.md) derives two growing divergence proofs automatically by finding a common induction on a stack prefix.
 101. [Four nested returns share one 22-parameter pattern](101-graph-returns.md) gives replayable symbolic families of 2, 8, 26 and 80 heads and measures sharing in the 44-bit holdout.
+133. [Does the loop start before the first lambda?](133-graph-sweep.md) replays closure-family proofs on the sweep and distinguishes head loops from divergence under a binder.
+134. [A wait with 2,295,533,577,842 digits](134-fixed-clock.md) proves the exact weak-head clock for two 49-bit programs returning six bits.

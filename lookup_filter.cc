@@ -5,7 +5,7 @@ int main(int argc, char **argv) {
   if (argc != 2)
     return 1;
   int n = atoi(argv[1]);
-  if (n < 42 || n > 48)
+  if (n < 42 || n > 50)
     return 1;
   unsigned long long b;
   std::vector<U> terms;
