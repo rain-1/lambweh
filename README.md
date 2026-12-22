@@ -1,5 +1,7 @@
 # Lambweh
 
+**[Rank two, unbounded width](reports/162-width.md)** · A new symbolic induction settles two 48-bit programs and their two 50-bit wrappers. [Width certificates and updated holdouts](results/width/)
+
 **[An induction that forces unbounded intersection rank](reports/160-triangular-rank.md)** · Three more 50-bit programs have no full normal form. [The 44-bit mystery](reports/161-rank-siblings.md) remains open. Any top-free typing needs at least four components in its first domain. [Certificates and remaining holdouts](results/unbounded/)
 
 **[A 47-bit program of minimum intersection rank 131,082](reports/158-rank-iterator.md)** · The [44-bit mystery](reports/157-parameterized.md) is still open. Any top-free typing now needs rank at least ten. [Two inductive divergence rules and a rank search](reports/159-rank-relays.md) settle 33 more programs. [Certificates, exact normal-order costs and remaining holdouts](results/parameterized/)

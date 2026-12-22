@@ -212,3 +212,4 @@ Start with the [44-bit problem in Lean 4](../Holdout44.lean) or the [introductor
 159. [When finishing a countdown creates a larger one](159-rank-relays.md) gives two inductive divergence rules and the 33 new decisions from the rank experiments.
 160. [A countdown whose proof rank grows without bound](160-triangular-rank.md) derives a symbolic stack invariant and proves full divergence for three more 50-bit programs.
 161. [A smallest type that cannot make the call](161-rank-siblings.md) raises the 44-bit first-domain width bound to four and shows exactly how much rank survives in two finite projections.
+162. [Rank two, unbounded width](162-width.md) gives a square-root width law and proves full divergence for four more programs.

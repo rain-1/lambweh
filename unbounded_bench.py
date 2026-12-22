@@ -1,4 +1,4 @@
-"""Run the rank induction on the comparable panel or replay the archive."""
+"""Run the rank or width induction on the comparable panel or replay the archive."""
 
 import argparse
 import json
@@ -6,47 +6,54 @@ from pathlib import Path
 
 from intersection_check import require
 from rank_bench import MYSTERY, read, write
-from unbounded_rank import discover, verify
 
 BEFORE = Path("results/parameterized")
 OUT = Path("results/unbounded")
 
 
-def run(save):
+def run(save, *, width=False):
+    if width:
+        import intersection_width as engine
+
+        before, out, method = OUT, Path("results/width"), "intersection-width"
+    else:
+        import unbounded_rank as engine
+
+        before, out, method = BEFORE, OUT, "triangular-rank"
     controls = {MYSTERY}
     for path in ["ranks/types", "compressed/types", "parameterized/normal"]:
         controls.update(r["input"] for r in read(Path(f"results/{path}.csv")))
     for b in sorted(controls):
-        require(discover(b) is None)
+        require(engine.discover(b) is None)
     if save:
-        OUT.mkdir(exist_ok=True)
-    file = OUT / "induction.json"
+        out.mkdir(exist_ok=True)
+    file = out / "induction.json"
     archived = {} if save else json.loads(file.read_text())
     proofs, decisions = {}, []
     total = left = 0
 
     def table(name, rows):
         if save:
-            write(OUT / name, rows)
+            write(out / name, rows)
         else:
-            require(read(OUT / name) == rows)
+            require(read(out / name) == rows)
 
     for n in range(45, 51):
         remaining = []
-        for row in read(BEFORE / f"remaining{n}.csv"):
+        for row in read(before / f"remaining{n}.csv"):
             b = row["input"]
             if row["full"] == "unknown":
                 total += 1
-                cert = discover(b) if save else archived.get(b)
+                cert = engine.discover(b) if save else archived.get(b)
                 if cert:
-                    require(verify(b, cert))
+                    require(engine.verify(b, cert))
                     proofs[b] = cert
                     decisions.append(
                         {
                             "input": b,
                             "mode": "full",
                             "verdict": "diverge",
-                            "method": "triangular-rank",
+                            "method": method,
                         }
                     )
                     row.update(full="diverge", full_goal="")
@@ -76,4 +83,8 @@ if __name__ == "__main__":
     cli.add_argument(
         "--write", action="store_true", help="rerun search and write archive"
     )
-    run(cli.parse_args().write)
+    cli.add_argument(
+        "--width", action="store_true", help="use the width induction of note 162"
+    )
+    args = cli.parse_args()
+    run(args.write, width=args.width)

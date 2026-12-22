@@ -33,6 +33,13 @@ class Extended(unittest.TestCase):
             self.assertNotIn(field, old.lookup(MYSTERY))
             self.assertEqual(old.lookup(b)["full"], "unknown")
 
+    def test_width(self):
+        b = "010001101000000110010110100101110110000111000110"
+        with lookup.Index(through50=True) as db:
+            self.assertEqual(db.lookup(b)["full"], "diverge")
+        with lookup.Index(through50=True, width=False) as old:
+            self.assertEqual(old.lookup(b)["full"], "unknown")
+
     def test_isolation(self):
         with lookup.Index(through50=True, swarm=None) as now, lookup.Index() as old:
             self.assertEqual(old.lookup(WRAPPER)["full"], "unknown")

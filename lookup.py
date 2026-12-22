@@ -22,6 +22,7 @@ RANKS = ROOT / "results/ranks"
 COMPRESSED = ROOT / "results/compressed"
 PARAMETERIZED = ROOT / "results/parameterized"
 UNBOUNDED = ROOT / "results/unbounded"
+WIDTH = ROOT / "results/width"
 UNKNOWN = "unknown"
 
 
@@ -72,6 +73,7 @@ class Index:
         compressed=True,
         parameterized=True,
         unbounded=True,
+        width=True,
     ):
         self.closed = Pages(closed, "closed")
         self.church = (
@@ -139,6 +141,8 @@ class Index:
                             folders.append(PARAMETERIZED)
                             if unbounded:
                                 folders.append(UNBOUNDED)
+                                if width:
+                                    folders.append(WIDTH)
                                 w = json.loads((UNBOUNDED / "width.json").read_text())
                                 self.width_bounds[w["input"]] = w["lower"]
                             with (PARAMETERIZED / "normal.csv").open() as f:
