@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parent
 CHURCH = ROOT / "build/church.blcdb"
 SWARM = ROOT / "results/swarm/decisions.csv"
 INTERSECTIONS = ROOT / "results/intersections/decisions.csv"
+RANKS = ROOT / "results/ranks"
 UNKNOWN = "unknown"
 
 
@@ -64,6 +65,7 @@ class Index:
         through50=False,
         swarm=SWARM,
         intersections=True,
+        ranks=True,
     ):
         self.closed = Pages(closed, "closed")
         self.church = (
@@ -111,28 +113,40 @@ class Index:
         # Opt-in only. Replaying a historical survey should never draw on its
         # own output, even on a workstation with the new cache installed.
         self.sweep = None
+        self.ranks = {}
         if through50:
             from lookup50 import Sweep, contributions
 
             for b, m, value, source in contributions(swarm):
                 self.proofs.setdefault(b, []).append((m, value, source))
             if intersections and swarm == SWARM:
-                for b, m, value, source in contributions(INTERSECTIONS):
-                    self.proofs.setdefault(b, []).append((m, value, source))
-                    if source.endswith("-strong"):
-                        self.proofs[b].append(("strong_normalization", "yes", source))
-                paths = INTERSECTIONS.with_name("paths.json")
-                if paths.is_file():
-                    from intersection_paths import verify
-
-                    for b, cert in json.loads(paths.read_text()).items():
-                        self.proofs.setdefault(b, []).append(
-                            (
-                                "strong_normalization",
-                                verify(b, cert),
-                                "intersections/paths.json",
+                folders = [INTERSECTIONS.parent]
+                if ranks:
+                    folders.append(RANKS)
+                    if (RANKS / "types.csv").is_file():
+                        with (RANKS / "types.csv").open() as f:
+                            self.ranks = {
+                                r["input"]: int(r["rank"]) for r in csv.DictReader(f)
+                            }
+                for folder in folders:
+                    for b, m, value, source in contributions(folder / "decisions.csv"):
+                        self.proofs.setdefault(b, []).append((m, value, source))
+                        if source.endswith("-strong"):
+                            self.proofs[b].append(
+                                ("strong_normalization", "yes", source)
                             )
-                        )
+                    paths = folder / "paths.json"
+                    if paths.is_file():
+                        from intersection_paths import verify
+
+                        for b, cert in json.loads(paths.read_text()).items():
+                            self.proofs.setdefault(b, []).append(
+                                (
+                                    "strong_normalization",
+                                    verify(b, cert),
+                                    f"{folder.name}/paths.json",
+                                )
+                            )
             self.sweep = Sweep()
         self.db = None
         if overlay:
@@ -247,6 +261,11 @@ class Index:
             if kind == "strong_normalization":
                 row.setdefault(kind, UNKNOWN)
             merge(kind, value, path)
+        if b in self.ranks:
+            row["intersection_rank"] = self.ranks[b]
+            row.setdefault("strong_normalization", UNKNOWN)
+            merge("strong_normalization", "yes", "ranks/types.csv")
+            merge("full", "halt", "ranks/types.csv")
         if self.db:
             for k, v, s in self.db.execute(
                 "SELECT kind,value,source FROM evidence WHERE bits=?", (b,)

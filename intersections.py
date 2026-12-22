@@ -93,8 +93,9 @@ def simple(t, arena):
 
 
 class Arena:
-    def __init__(self, size=5000):
+    def __init__(self, size=5000, *, node_limit=30000):
         self.size = size
+        self.node_limit = node_limit
         self.nodes = []
         self.arrows = []
         self.numbers = {}
@@ -112,7 +113,7 @@ class Arena:
 
     def node(self, *row):
         if row not in self.numbers:
-            if len(self.nodes) >= 30000:
+            if len(self.nodes) >= self.node_limit:
                 raise Budget
             self.numbers[row] = len(self.nodes)
             self.nodes.append(row)

@@ -13,12 +13,15 @@ import lookup_bench
 from lookup50 import DATABASE, MODES
 
 
-def audit(*, swarm=False, intersections=False):
+def audit(*, swarm=False, intersections=False, ranks=False):
     rng = random.Random(2741)
     results = lookup.ROOT / "results"
     record = {"bytes": DATABASE.stat().st_size, "sizes": {}}
+    intersections = intersections or ranks
     swarm = swarm or intersections
     folder = "intersections" if intersections else "swarm" if swarm else "thin"
+    if ranks:
+        folder = "ranks"
     if swarm and not lookup.SWARM.is_file():
         raise FileNotFoundError(lookup.SWARM)
     with lookup.Index(
@@ -26,6 +29,7 @@ def audit(*, swarm=False, intersections=False):
         church=None,
         swarm=lookup.SWARM if swarm else None,
         intersections=intersections,
+        ranks=ranks,
     ) as db:
         for n in range(45, 51):
             with (results / f"{folder}/remaining{n}.csv").open() as f:
@@ -76,4 +80,5 @@ if __name__ == "__main__":
         help="include later discoveries and check against the newer lists",
     )
     cli.add_argument("--intersections", action="store_true", help="include note 148")
+    cli.add_argument("--ranks", action="store_true", help="include notes 151–153")
     print(json.dumps(audit(**vars(cli.parse_args())), indent=2))

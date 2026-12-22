@@ -100,6 +100,15 @@ class Inference(unittest.TestCase):
             if m == 2:
                 self.assertIs(n(layer)(n), x)
 
+                # The 48-bit program in note 152 after its flip reduces to two.
+                def r(a):
+                    return lambda b: b(b(a))
+
+                z = n
+                for _ in range(9):
+                    z = z(z(n))
+                self.assertIs(r(r)(r(n)), z)
+
                 def f(z, n=n):
                     return lambda a: z(n)(a)(a)
 

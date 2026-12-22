@@ -39,11 +39,25 @@ def upgrade(t):
             continue
 
 
+def erase_pass(t):
+    """Contract outermost erasing redexes, including below lambdas (note 153)."""
+    if type(t) is int:
+        return t
+    if lam(t):
+        return (erase_pass(t[0]),)
+    f, a = t
+    if lam(f) and 0 not in free(f[0]):
+        return beta(f[0], a)
+    return erase_pass(f), erase_pass(a)
+
+
 def move(t, op):
     if op in ("0", "1"):
         return t[int(op)]
     if op == "pass":
         return simplify(t)
+    if op == "erase":
+        return erase_pass(t)
     require(op == "head")
     args = []
     while type(t) is tuple and len(t) == 2:
@@ -55,6 +69,41 @@ def move(t, op):
     for arg in reversed(args):
         t = t, arg
     return t
+
+
+def focused_loop(t, limit=5000, depth=65):
+    """Search down operand and erasure edges. Return a replayable context loop."""
+    queue = deque([(t, (), {})])
+    seen = set()
+    while queue and len(seen) < limit:
+        u, path, ancestors = queue.popleft()
+        if u in ancestors:
+            return {"method": "context", "start": ancestors[u], "path": path}
+        if type(u) is int or len(path) >= depth or u in seen:
+            continue
+        seen.add(u)
+        if not free(u):
+            ancestors = {**ancestors, u: len(path)}
+        choices = [("head",)]
+        if len(u) == 2:
+            choices.append(("1",))
+        choices.append(("erase",))
+        h = u
+        n = 0
+        while type(h) is tuple and len(h) == 2:
+            h = h[0]
+            n += 1
+        if n and lam(h):
+            if 0 not in free(h[0]):
+                choices.append(("0",) * (n - 1) + ("1",))
+        else:
+            choices.append(("0",))
+        for ops in choices:
+            v = u
+            for op in ops:
+                v = move(v, op)
+            if v is not None and v != u and bounded(v):
+                queue.append((v, path + ops, ancestors))
 
 
 def loop(t):

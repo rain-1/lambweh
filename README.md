@@ -1,6 +1,8 @@
 # Lambweh
 
-**[195 new full-normalization proofs](reports/148-intersections.md)** · Intersection types and a larger simple-type search settle 195 programs on the comparable 45–50 bit lists. We proved [190 strongly normalize and three admit infinite reductions](reports/150-paths.md). Two strong-normalization questions remain among the 195. Meet [a 47-bit iterator and a 49-bit program with no simply typed reduct](reports/149-return.md). [Updated holdouts and replayable proofs](results/intersections/)
+**[Ten new strong-normalization proofs and 444 minimum ranks](reports/151-ranks.md)** · The [48-bit discovery](reports/152-rank-cost.md) computes nine iterations of an exponential map. Two infinite families separate rank from search cost. [Two hidden infinite paths](reports/153-discarded.md) settle the last strong-normalization questions from the previous 195. [Rank data, certificates and updated holdouts](results/ranks/)
+
+**[195 full-normalization proofs](reports/148-intersections.md)** · Intersection types and a larger simple-type search settle 195 programs on the comparable 45–50 bit lists. [The first follow-up](reports/150-paths.md) proves 190 strongly normalize and finds three infinite reductions. Meet [a 47-bit iterator and a 49-bit program with no simply typed reduct](reports/149-return.md). [Archived holdouts and replayable proofs](results/intersections/)
 
 **[Ask about any closed program through 50 bits](reports/142-lookup50.md)** · The optional index uses 51 MB in addition to the earlier data. Build once from this checkout, then keep the process open for bulk queries. For a single program, try the [new 45-bit divergence proof](reports/143a-tower-feedback.md).
 
