@@ -1,0 +1,19 @@
+family,size,methods,training,test,total
+all,1,bounds,482,63,545
+all,2,bounds power,784,152,936
+all,3,bounds power simple5k,980,214,1194
+all,4,bounds power simple5k lazy,1089,656,1745
+all,5,bounds iter power simple5k lazy,1083,677,1760
+all,6,plain bounds iter power simple5k lazy,1081,677,1758
+types,1,parallel,417,200,617
+types,2,parallel transfer,662,567,1229
+types,3,parallel erasing transfer,668,620,1288
+types,4,parallel strong erasing transfer,653,616,1269
+types,5,parallel strong erasing transfer symbolic,642,609,1251
+types,6,parallel strong islands erasing transfer symbolic,622,608,1230
+other,1,bounds,482,63,545
+other,2,bounds power,784,152,936
+other,3,bounds power simple5k,980,214,1194
+other,4,bounds power simple5k lazy,1089,656,1745
+other,5,bounds iter power simple5k lazy,1083,677,1760
+other,6,plain bounds iter power simple5k lazy,1081,677,1758

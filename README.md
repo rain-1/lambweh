@@ -1,5 +1,7 @@
 # Lambweh
 
+**[Which halting algorithms earn their place?](reports/163-halting-comparison.md)** · 26 configurations, 1,962 known normalizers and 90 negative controls. [Lazy closures and shared reduction](reports/164-lazy-halt.md) settle 177 additional full questions. [Comparison data and updated holdouts](results/halting/)
+
 **[Rank two, unbounded width](reports/162-width.md)** · A new symbolic induction settles two 48-bit programs and their two 50-bit wrappers. [Width certificates and updated holdouts](results/width/)
 
 **[An induction that forces unbounded intersection rank](reports/160-triangular-rank.md)** · Three more 50-bit programs have no full normal form. [The 44-bit mystery](reports/161-rank-siblings.md) remains open. Any top-free typing needs at least four components in its first domain. [Certificates and remaining holdouts](results/unbounded/)

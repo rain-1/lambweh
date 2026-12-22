@@ -23,6 +23,7 @@ COMPRESSED = ROOT / "results/compressed"
 PARAMETERIZED = ROOT / "results/parameterized"
 UNBOUNDED = ROOT / "results/unbounded"
 WIDTH = ROOT / "results/width"
+HALTING = ROOT / "results/halting"
 UNKNOWN = "unknown"
 
 
@@ -74,6 +75,7 @@ class Index:
         parameterized=True,
         unbounded=True,
         width=True,
+        halting=True,
     ):
         self.closed = Pages(closed, "closed")
         self.church = (
@@ -143,6 +145,8 @@ class Index:
                                 folders.append(UNBOUNDED)
                                 if width:
                                     folders.append(WIDTH)
+                                    if halting:
+                                        folders.append(HALTING)
                                 w = json.loads((UNBOUNDED / "width.json").read_text())
                                 self.width_bounds[w["input"]] = w["lower"]
                             with (PARAMETERIZED / "normal.csv").open() as f:
@@ -165,6 +169,18 @@ class Index:
                                 self.rank_bounds[b] = max(
                                     self.rank_bounds.get(b, 0), p["excluded"] + 1
                                 )
+                if HALTING in folders:
+                    with (HALTING / "normal.csv").open() as f:
+                        self.normal_costs.update(
+                            {
+                                r["input"]: (
+                                    int(r["normal_order"]),
+                                    int(r["normal_bits"]),
+                                )
+                                for r in csv.DictReader(f)
+                                if r["normal_order"]
+                            }
+                        )
                 for folder in folders:
                     if (folder / "types.csv").is_file():
                         with (folder / "types.csv").open() as f:

@@ -22,10 +22,12 @@ def audit(
     parameterized=False,
     unbounded=False,
     width=False,
+    halting=False,
 ):
     rng = random.Random(2741)
     results = lookup.ROOT / "results"
     record = {"bytes": DATABASE.stat().st_size, "sizes": {}}
+    width = width or halting
     unbounded = unbounded or width
     parameterized = parameterized or unbounded
     compressed = compressed or parameterized
@@ -41,6 +43,8 @@ def audit(
         folder = "unbounded"
     if width:
         folder = "width"
+    if halting:
+        folder = "halting"
     if swarm and not lookup.SWARM.is_file():
         raise FileNotFoundError(lookup.SWARM)
     with lookup.Index(
@@ -53,6 +57,7 @@ def audit(
         parameterized=parameterized,
         unbounded=unbounded,
         width=width,
+        halting=halting,
     ) as db:
         for n in range(45, 51):
             with (results / f"{folder}/remaining{n}.csv").open() as f:
@@ -110,4 +115,7 @@ if __name__ == "__main__":
     )
     cli.add_argument("--unbounded", action="store_true", help="include note 160")
     cli.add_argument("--width", action="store_true", help="include note 162")
+    cli.add_argument(
+        "--halting", action="store_true", help="include the halting comparison"
+    )
     print(json.dumps(audit(**vars(cli.parse_args())), indent=2))

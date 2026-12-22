@@ -213,3 +213,5 @@ Start with the [44-bit problem in Lean 4](../Holdout44.lean) or the [introductor
 160. [A countdown whose proof rank grows without bound](160-triangular-rank.md) derives a symbolic stack invariant and proves full divergence for three more 50-bit programs.
 161. [A smallest type that cannot make the call](161-rank-siblings.md) raises the 44-bit first-domain width bound to four and shows exactly how much rank survives in two finite projections.
 162. [Rank two, unbounded width](162-width.md) gives a square-root width law and proves full divergence for four more programs.
+163. [Which halting algorithms earn their place?](163-halting-comparison.md) compares 26 configurations on 1,962 distinct normalizers and tests portfolios with equal total CPU budgets.
+164. [How little of the normal form must we keep?](164-lazy-halt.md) explains lazy closure sharing, 177 more full halts and a 541-digit normal-order step count.

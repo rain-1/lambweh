@@ -40,6 +40,16 @@ class Extended(unittest.TestCase):
         with lookup.Index(through50=True, width=False) as old:
             self.assertEqual(old.lookup(b)["full"], "unknown")
 
+    def test_halting_snapshot(self):
+        b = "01000101100000010110011100110110001101000011010"
+        with lookup.Index(through50=True) as db:
+            row = db.lookup(b)
+            self.assertEqual(row["full"], "halt")
+            self.assertEqual(row["normal_order_steps"], 268041805961091197)
+            self.assertEqual(row["nf_bits"], 10)
+        with lookup.Index(through50=True, halting=False) as old:
+            self.assertEqual(old.lookup(b)["full"], "unknown")
+
     def test_isolation(self):
         with lookup.Index(through50=True, swarm=None) as now, lookup.Index() as old:
             self.assertEqual(old.lookup(WRAPPER)["full"], "unknown")

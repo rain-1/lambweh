@@ -1,0 +1,27 @@
+method,hits,exclusive,median_win_us,cpu_s,contained_in
+plain,769,11,584,56.731,
+stack,817,0,363,57.813,
+trees,777,0,376,56.475,lazy
+shared,873,0,522,48.272,cut
+neutral,306,0,324.0,67.977,
+bounds,545,8,2193,21.04,
+iter,547,28,49,8.315,
+power,462,214,91.0,20.529,
+tower,11,5,135,42.983,
+simple,595,0,641,6.212,parallel simple5k eta_simple
+parallel,617,0,1070,24.469,simple5k eta_simple
+strong,435,0,489,29.002,spine
+islands,498,0,1008.0,12.977,
+spine,610,0,777.0,28.969,
+split,473,3,863,11.687,
+rank,206,0,274.5,38.334,plain stack bounds transfer eager lazy cut eta_lazy
+compressed,215,0,121,31.762,bounds erasing eager lazy cut eta_lazy
+erasing,693,0,759,26.76,lazy cut eta_lazy
+transfer,738,0,773.0,55.164,plain
+symbolic,2,2,230.5,0.481,
+simple5k,641,0,721,23.401,
+eager,520,1,4511.5,33.685,
+lazy,917,0,142,48.76,
+cut,918,0,251.5,49.097,
+eta_simple,642,1,746.5,23.161,
+eta_lazy,915,0,154,48.773,
