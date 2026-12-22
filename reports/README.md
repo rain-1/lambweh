@@ -207,3 +207,6 @@ Start with the [44-bit problem in Lean 4](../Holdout44.lean) or the [introductor
 154. [Compressing rank inference without sharing the wrong type](154-compressed.md) settles 167 interrupted programs, including a strong proof of minimum rank 23.
 155. [Thirteen iterations hiding behind a constant](155-compression.md) computes two 47-bit normal forms and proves an exact exponential saving on iterated self-application.
 156. [A loop in the part about to disappear](156-erasing.md) finds 92 full normalizers including 49 with infinite reduction paths.
+157. [Three observations inside the 44-bit mystery](157-parameterized.md) force a minimum rank of at least ten, conditional on typability, and three components at the first binder.
+158. [A 47-bit program of minimum intersection rank 131,082](158-rank-iterator.md) derives an exact rank formula for a family of Church iterators without unfolding their powers.
+159. [When finishing a countdown creates a larger one](159-rank-relays.md) gives two inductive divergence rules and the 33 new decisions from the rank experiments.

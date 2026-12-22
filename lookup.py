@@ -20,6 +20,7 @@ SWARM = ROOT / "results/swarm/decisions.csv"
 INTERSECTIONS = ROOT / "results/intersections/decisions.csv"
 RANKS = ROOT / "results/ranks"
 COMPRESSED = ROOT / "results/compressed"
+PARAMETERIZED = ROOT / "results/parameterized"
 UNKNOWN = "unknown"
 
 
@@ -68,6 +69,7 @@ class Index:
         intersections=True,
         ranks=True,
         compressed=True,
+        parameterized=True,
     ):
         self.closed = Pages(closed, "closed")
         self.church = (
@@ -117,6 +119,8 @@ class Index:
         self.sweep = None
         self.ranks = {}
         self.rank_sources = {}
+        self.rank_bounds = {}
+        self.normal_costs = {}
         if through50:
             from lookup50 import Sweep, contributions
 
@@ -128,6 +132,28 @@ class Index:
                     folders.append(RANKS)
                     if compressed:
                         folders.append(COMPRESSED)
+                        if parameterized:
+                            folders.append(PARAMETERIZED)
+                            with (PARAMETERIZED / "normal.csv").open() as f:
+                                self.normal_costs = {
+                                    r["input"]: (
+                                        int(r["normal_order"]),
+                                        int(r["normal_bits"]),
+                                    )
+                                    for r in csv.DictReader(f)
+                                }
+                            with (PARAMETERIZED / "improvements.csv").open() as f:
+                                self.rank_bounds = {
+                                    r["input"]: int(r["new_lower"])
+                                    for r in csv.DictReader(f)
+                                }
+                            for p in json.loads(
+                                (PARAMETERIZED / "forks.json").read_text()
+                            ):
+                                b = p["input"]
+                                self.rank_bounds[b] = max(
+                                    self.rank_bounds.get(b, 0), p["excluded"] + 1
+                                )
                 for folder in folders:
                     if (folder / "types.csv").is_file():
                         with (folder / "types.csv").open() as f:
@@ -268,6 +294,10 @@ class Index:
             if kind == "strong_normalization":
                 row.setdefault(kind, UNKNOWN)
             merge(kind, value, path)
+        if b in self.normal_costs:
+            row["normal_order_steps"], row["nf_bits"] = self.normal_costs[b]
+        if b in self.rank_bounds and b not in self.ranks:
+            row["intersection_rank_lower_if_typable"] = self.rank_bounds[b]
         if b in self.ranks:
             row["intersection_rank"] = self.ranks[b]
             row.setdefault("strong_normalization", UNKNOWN)
