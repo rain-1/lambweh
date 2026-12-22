@@ -22,6 +22,17 @@ CLOCK = "0101000110100001011000000111001110011101010000010"
 
 @unittest.skipUnless(lookup50.DATABASE.is_file(), "run build_lookup50.py first")
 class Extended(unittest.TestCase):
+    def test_unbounded(self):
+        field = "first_domain_width_lower_if_typable"
+        b = "01000110100001100000010101011110100011001111011010"
+        with lookup.Index(through50=True) as db:
+            self.assertEqual(db.lookup(MYSTERY)[field], 4)
+            self.assertEqual(db.lookup(MYSTERY)["full"], "unknown")
+            self.assertEqual(db.lookup(b)["full"], "diverge")
+        with lookup.Index(through50=True, unbounded=False) as old:
+            self.assertNotIn(field, old.lookup(MYSTERY))
+            self.assertEqual(old.lookup(b)["full"], "unknown")
+
     def test_isolation(self):
         with lookup.Index(through50=True, swarm=None) as now, lookup.Index() as old:
             self.assertEqual(old.lookup(WRAPPER)["full"], "unknown")

@@ -21,6 +21,7 @@ INTERSECTIONS = ROOT / "results/intersections/decisions.csv"
 RANKS = ROOT / "results/ranks"
 COMPRESSED = ROOT / "results/compressed"
 PARAMETERIZED = ROOT / "results/parameterized"
+UNBOUNDED = ROOT / "results/unbounded"
 UNKNOWN = "unknown"
 
 
@@ -70,6 +71,7 @@ class Index:
         ranks=True,
         compressed=True,
         parameterized=True,
+        unbounded=True,
     ):
         self.closed = Pages(closed, "closed")
         self.church = (
@@ -120,6 +122,7 @@ class Index:
         self.ranks = {}
         self.rank_sources = {}
         self.rank_bounds = {}
+        self.width_bounds = {}
         self.normal_costs = {}
         if through50:
             from lookup50 import Sweep, contributions
@@ -134,6 +137,10 @@ class Index:
                         folders.append(COMPRESSED)
                         if parameterized:
                             folders.append(PARAMETERIZED)
+                            if unbounded:
+                                folders.append(UNBOUNDED)
+                                w = json.loads((UNBOUNDED / "width.json").read_text())
+                                self.width_bounds[w["input"]] = w["lower"]
                             with (PARAMETERIZED / "normal.csv").open() as f:
                                 self.normal_costs = {
                                     r["input"]: (
@@ -296,6 +303,8 @@ class Index:
             merge(kind, value, path)
         if b in self.normal_costs:
             row["normal_order_steps"], row["nf_bits"] = self.normal_costs[b]
+        if b in self.width_bounds:
+            row["first_domain_width_lower_if_typable"] = self.width_bounds[b]
         if b in self.rank_bounds and b not in self.ranks:
             row["intersection_rank_lower_if_typable"] = self.rank_bounds[b]
         if b in self.ranks:

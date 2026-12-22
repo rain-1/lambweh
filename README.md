@@ -1,5 +1,7 @@
 # Lambweh
 
+**[An induction that forces unbounded intersection rank](reports/160-triangular-rank.md)** · Three more 50-bit programs have no full normal form. [The 44-bit mystery](reports/161-rank-siblings.md) remains open. Any top-free typing needs at least four components in its first domain. [Certificates and remaining holdouts](results/unbounded/)
+
 **[A 47-bit program of minimum intersection rank 131,082](reports/158-rank-iterator.md)** · The [44-bit mystery](reports/157-parameterized.md) is still open. Any top-free typing now needs rank at least ten. [Two inductive divergence rules and a rank search](reports/159-rank-relays.md) settle 33 more programs. [Certificates, exact normal-order costs and remaining holdouts](results/parameterized/)
 
 **[Compressed rank inference settles 167 of 8,447 holdouts](reports/154-compressed.md)** · 75 strong proofs reach minimum ranks up to 23. [Two 47-bit programs](reports/155-compression.md) perform thirteen iterations of $t\mapsto t^{2^t}$. [The erasing search](reports/156-erasing.md) proves 92 more normalizations, including 49 with an infinite reduction path. [Certificates and updated holdouts](results/compressed/)
