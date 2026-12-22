@@ -51,7 +51,7 @@ def contributions(path):
                     or not method
                 ):
                     raise ValueError(("invalid decision", row))
-                yield b, m, v, "swarm/decisions.csv " + method
+                yield b, m, v, f"{Path(path).parent.name}/{Path(path).name} {method}"
 
 
 def published_clocks():

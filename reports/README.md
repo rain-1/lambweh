@@ -198,3 +198,6 @@ Start with the [44-bit problem in Lean 4](../Holdout44.lean) or the [introductor
 145. [An identity on numerals that cannot normalize](145-numeral-identity.md) explains the exceptional neighbour in a sample of 1,481 closed programs.
 146. [A two-bit edit takes a trillion digits off the clock](146-curiosities.md) explores every nearest neighbour of the 49-bit six-bit-output clock.
 147. [Which provers would we lose by pruning the portfolio?](147-coverage.md) measures all subsets, tests an apparent subsumption on another corpus, and recovers proofs by shortening the stored environment.
+148. [Can intersection types find new halters?](148-intersections.md) develops a small checker, compares five searches with simple typing and settles 195 more programs through 50 bits.
+149. [Two applications bring us back to a numeral](149-return.md) gives the exact 47-bit return map and a 63-node strong proof for a term with no simply typed reduct.
+150. [Infinite paths inside programs with normal forms](150-paths.md) finds three self-reproducing subterms and two more strong proofs by revisiting erasures.

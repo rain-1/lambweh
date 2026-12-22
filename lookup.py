@@ -17,6 +17,7 @@ from lookup_pages import BLOCK, Pages
 ROOT = Path(__file__).resolve().parent
 CHURCH = ROOT / "build/church.blcdb"
 SWARM = ROOT / "results/swarm/decisions.csv"
+INTERSECTIONS = ROOT / "results/intersections/decisions.csv"
 UNKNOWN = "unknown"
 
 
@@ -62,6 +63,7 @@ class Index:
         *,
         through50=False,
         swarm=SWARM,
+        intersections=True,
     ):
         self.closed = Pages(closed, "closed")
         self.church = (
@@ -114,6 +116,23 @@ class Index:
 
             for b, m, value, source in contributions(swarm):
                 self.proofs.setdefault(b, []).append((m, value, source))
+            if intersections and swarm == SWARM:
+                for b, m, value, source in contributions(INTERSECTIONS):
+                    self.proofs.setdefault(b, []).append((m, value, source))
+                    if source.endswith("-strong"):
+                        self.proofs[b].append(("strong_normalization", "yes", source))
+                paths = INTERSECTIONS.with_name("paths.json")
+                if paths.is_file():
+                    from intersection_paths import verify
+
+                    for b, cert in json.loads(paths.read_text()).items():
+                        self.proofs.setdefault(b, []).append(
+                            (
+                                "strong_normalization",
+                                verify(b, cert),
+                                "intersections/paths.json",
+                            )
+                        )
             self.sweep = Sweep()
         self.db = None
         if overlay:
@@ -225,6 +244,8 @@ class Index:
                 if value != UNKNOWN:
                     merge(kind, value, details["sweep"][kind])
         for kind, value, path in self.proofs.get(b, ()):
+            if kind == "strong_normalization":
+                row.setdefault(kind, UNKNOWN)
             merge(kind, value, path)
         if self.db:
             for k, v, s in self.db.execute(
