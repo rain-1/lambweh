@@ -204,3 +204,6 @@ Start with the [44-bit problem in Lean 4](../Holdout44.lean) or the [introductor
 151. [How deep an intersection does a program need?](151-ranks.md) describes rank-bounded inference, the argument for the lower bounds, and ten new strong proofs.
 152. [A cheap high rank and an expensive low rank](152-rank-cost.md) compares 444 minimum ranks, proves two contrasting families, and computes the exact 48-bit return map.
 153. [Two infinite paths hidden by erasure](153-discarded.md) settles the last two strong-normalization questions from note 150 by finding recurring subterms.
+154. [Compressing rank inference without sharing the wrong type](154-compressed.md) settles 167 interrupted programs, including a strong proof of minimum rank 23.
+155. [Thirteen iterations hiding behind a constant](155-compression.md) computes two 47-bit normal forms and proves an exact exponential saving on iterated self-application.
+156. [A loop in the part about to disappear](156-erasing.md) finds 92 full normalizers including 49 with infinite reduction paths.

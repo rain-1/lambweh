@@ -1,5 +1,7 @@
 # Lambweh
 
+**[Compressed rank inference settles 167 of 8,447 holdouts](reports/154-compressed.md)** · 75 strong proofs reach minimum ranks up to 23. [Two 47-bit programs](reports/155-compression.md) perform thirteen iterations of $t\mapsto t^{2^t}$. [The erasing search](reports/156-erasing.md) proves 92 more normalizations, including 49 with an infinite reduction path. [Certificates and updated holdouts](results/compressed/)
+
 **[Ten new strong-normalization proofs and 444 minimum ranks](reports/151-ranks.md)** · The [48-bit discovery](reports/152-rank-cost.md) computes nine iterations of an exponential map. Two infinite families separate rank from search cost. [Two hidden infinite paths](reports/153-discarded.md) settle the last strong-normalization questions from the previous 195. [Rank data, certificates and updated holdouts](results/ranks/)
 
 **[195 full-normalization proofs](reports/148-intersections.md)** · Intersection types and a larger simple-type search settle 195 programs on the comparable 45–50 bit lists. [The first follow-up](reports/150-paths.md) proves 190 strongly normalize and finds three infinite reductions. Meet [a 47-bit iterator and a 49-bit program with no simply typed reduct](reports/149-return.md). [Archived holdouts and replayable proofs](results/intersections/)

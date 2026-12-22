@@ -19,6 +19,7 @@ CHURCH = ROOT / "build/church.blcdb"
 SWARM = ROOT / "results/swarm/decisions.csv"
 INTERSECTIONS = ROOT / "results/intersections/decisions.csv"
 RANKS = ROOT / "results/ranks"
+COMPRESSED = ROOT / "results/compressed"
 UNKNOWN = "unknown"
 
 
@@ -66,6 +67,7 @@ class Index:
         swarm=SWARM,
         intersections=True,
         ranks=True,
+        compressed=True,
     ):
         self.closed = Pages(closed, "closed")
         self.church = (
@@ -114,6 +116,7 @@ class Index:
         # own output, even on a workstation with the new cache installed.
         self.sweep = None
         self.ranks = {}
+        self.rank_sources = {}
         if through50:
             from lookup50 import Sweep, contributions
 
@@ -123,12 +126,16 @@ class Index:
                 folders = [INTERSECTIONS.parent]
                 if ranks:
                     folders.append(RANKS)
-                    if (RANKS / "types.csv").is_file():
-                        with (RANKS / "types.csv").open() as f:
-                            self.ranks = {
-                                r["input"]: int(r["rank"]) for r in csv.DictReader(f)
-                            }
+                    if compressed:
+                        folders.append(COMPRESSED)
                 for folder in folders:
+                    if (folder / "types.csv").is_file():
+                        with (folder / "types.csv").open() as f:
+                            for r in csv.DictReader(f):
+                                b, k = r["input"], int(r["rank"])
+                                if self.ranks.setdefault(b, k) != k:
+                                    raise ValueError(("conflicting ranks", b))
+                                self.rank_sources[b] = f"{folder.name}/types.csv"
                     for b, m, value, source in contributions(folder / "decisions.csv"):
                         self.proofs.setdefault(b, []).append((m, value, source))
                         if source.endswith("-strong"):
@@ -264,8 +271,8 @@ class Index:
         if b in self.ranks:
             row["intersection_rank"] = self.ranks[b]
             row.setdefault("strong_normalization", UNKNOWN)
-            merge("strong_normalization", "yes", "ranks/types.csv")
-            merge("full", "halt", "ranks/types.csv")
+            merge("strong_normalization", "yes", self.rank_sources[b])
+            merge("full", "halt", self.rank_sources[b])
         if self.db:
             for k, v, s in self.db.execute(
                 "SELECT kind,value,source FROM evidence WHERE bits=?", (b,)
