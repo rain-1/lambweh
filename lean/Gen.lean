@@ -3,7 +3,7 @@ open BLC Term
 
 /-! Untrusted search and file generator. Everything it emits is checked by the kernel. -/
 
-def evalFuel := 200
+def evalFuel := 500
 
 /- Guarded copy of chk so the search never builds huge terms. -/
 /-- Nodes left in the budget, or none once the term is larger than it. -/
@@ -110,11 +110,13 @@ def norm (d : Nat) (deep : Bool) : Pat → StateM St Pat
   | .lam b => do if deep then pure (.lam (← abs d b)) else pure (.lam b)
   | p => pure p
 
-partial def explore (d : Nat) (deep : Bool) (L : Lems) (fuel : Nat) (moved : Bool) (p : Pat) : StateM St Bool := do
+partial def explore (sp : Bool) (d : Nat) (deep : Bool) (L : Lems) (fuel : Nat) (moved : Bool) (p : Pat) : StateM St Bool := do
   if fuel == 0 then return false
   if moved then
     let q ← norm d deep p
     if incl (← get).g 8 q (.ref 0) then return true
+    let g := (← get).g
+    if sp && (pspine q).any (fun r => incl g 8 r (.ref 0)) then return true
     if psize q > 80 then return false
     addProd 0 q
     return true
@@ -123,17 +125,17 @@ partial def explore (d : Nat) (deep : Bool) (L : Lems) (fuel : Nat) (moved : Boo
   | some (real, qs) =>
     if qs.length > 20 then return false
     for q in qs do
-      unless ← explore d deep L (fuel-1) real q do return false
+      unless ← explore sp d deep L (fuel-1) real q do return false
     return true
   | none =>
     match p with
     | .ref x =>
       for q in prods s.g x do
-        unless ← explore d deep L (fuel-1) false q do return false
+        unless ← explore sp d deep L (fuel-1) false q do return false
       return true
     | _ => return false
 
-def infer (d : Nat) (deep : Bool) (t : Term) : Option (Gram × Lems) := Id.run do
+def infer (sp : Bool) (d : Nat) (deep : Bool) (t : Term) : Option (Gram × Lems) := Id.run do
   let mut s : St := {}
   let (p, s') := (norm d deep (embed t)).run s
   s := s'
@@ -141,7 +143,7 @@ def infer (d : Nat) (deep : Bool) (t : Term) : Option (Gram × Lems) := Id.run d
   for _ in List.range 25 do
     let before := s.g.length
     for r in prods s.g 0 do
-      let (ok, s2) := (explore d deep (lemmas s.g) 12 false r).run s
+      let (ok, s2) := (explore sp d deep (lemmas s.g) 12 false r).run s
       s := s2
       if !ok || s.g.length > 40 then return none
     if s.g.length == before then
@@ -260,7 +262,8 @@ def valueGrams (X : Term) : List (Gram × Lems) :=
   let v : Pat := .ref 1
   let exts : List (List Pat) :=
     [[], [.lam (.app v (.var 0))], [.lam (.app (.app v (.var 0)) (.lam (.var 0)))],
-     [.app (.lam v) (.lam (.var 0))], [.app (.lam v) (.lam (.lam v))], [.app v (.lam v)]]
+     [.app (.lam v) (.lam (.var 0))], [.app (.lam v) (.lam (.lam v))], [.app v (.lam v)],
+     [.lam (.app (.app v (.var 0)) (.lam (.var 1)))], [.lam (.app v (.var 0)), .lam (.lam (.app v (.var 0))), .app v v]]
   let tops : List (List Pat) := [[.app v v], [.app v v, .app v (.lam v)]]
   let gs := exts.flatMap fun e => tops.map fun s => s.map (Prod.mk 0) ++ (x :: e).map (Prod.mk 1)
   -- second pass: with the lemma that every value evaluates to X itself
@@ -278,18 +281,26 @@ def findSValues (t : Term) : Option (Nat × Gram × Lems) :=
   (spine t).zipIdx.findSome? fun (x, k) =>
     if k == 0 then none else (inferValues x).map fun r => (k, r.1, r.2)
 
+/-- A loop once internal redexes are simplified away, possibly further along the graph. -/
+partial def findSim (n : Nat) (t : Term) : Option (List Nat × Nat) :=
+  match [1, 2, 3].find? (fun d => sloop d 16 [] t) with
+  | some d => some ([], d)
+  | none =>
+    if n == 0 || bigger 40 t then none else
+    (succs t).zipIdx.findSome? fun (u, i) => (findSim (n-1) u).map (fun r => (i :: r.1, r.2))
+
 partial def findCyc (n : Nat) (t : Term) : Option (List Nat) :=
   if cyc 10 [] t then some [] else
   if n == 0 || bigger 40 t then none else
   (succs t).zipIdx.findSome? fun (u, i) => (findCyc (n-1) u).map (i :: ·)
 
-partial def findReg (n : Nat) (t : Term) : Option (List Nat × Gram × Lems) :=
+partial def findReg (sp : Bool) (n : Nat) (t : Term) : Option (List Nat × Gram × Lems) :=
   if tchk 60 t then none else
-  match [2,1,3,23,24,22,25,323,0,302,702,802,303,4,12,13,312,712,11,14,6].findSome? (fun d => (infer d false t).orElse (fun _ => infer d true t)) with
+  match [2,1,3,23,24,22,25,323,0,302,702,802,303,4,12,13,312,712,11,14,6].findSome? (fun d => (infer sp d false t).orElse (fun _ => infer sp d true t)) with
   | some g => some ([], g)
   | none =>
     if n == 0 || bigger 60 t then none else
-    (succs t).zipIdx.findSome? fun (u, i) => (findReg (n-1) u).map (fun r => (i :: r.1, r.2))
+    (succs t).zipIdx.findSome? fun (u, i) => (findReg sp (n-1) u).map (fun r => (i :: r.1, r.2))
 
 inductive GCert where
   | loop (path : List Nat)
@@ -299,10 +310,15 @@ inductive GCert where
   | rcyc (path p r : List Nat)
   | spn (path : List Nat) (k : Nat)
   | sreg (path : List Nat) (k : Nat) (g : Gram) (L : Lems)
+  | sim (path : List Nat) (d : Nat)
+  | hand (path : List Nat) (i : Nat)
   deriving Inhabited
 deriving instance Inhabited for BLC.Term
 
 def search (t : Term) : Option GCert :=
+  -- two hand-proved open families (BLC/Open.lean)
+  if hs t == some (.app (X1 0) (X1 0)) then some (.hand [0] 1) else
+  if hs t == some (.app X2 X2) then some (.hand [0] 2) else
   match findLoop 12 t with
   | some p => some (.loop p)
   | none =>
@@ -315,12 +331,13 @@ def search (t : Term) : Option GCert :=
     if let some r := (hs t).bind (fun u => match u with | .app _ (.lam b) => inferFamily (.app (.lam b) (.lam b)) |>.filter (fun c => incl c.1 20 (embed u) (.ref 0)) | _ => none) then some (.reg [0] r.1 r.2) else
     if let some r := (hs t).bind inferValues then some (.reg [0] r.1 r.2) else
     if let some r := (hs t).bind findSValues then some (.sreg [0] r.1 r.2.1 r.2.2) else
+    if let some r := findSim 4 t then some (.sim r.1 r.2) else
     match findApps 8 t with
     | some r => some (.apps r.1 r.2)
     | none =>
     match findCyc 8 t with
     | some p => some (.cyc p)
-    | none => (findReg 8 t).map (fun r => .reg r.1 r.2.1 r.2.2)
+    | none => ((findReg false 8 t).orElse fun _ => findReg true 4 t).map (fun r => .reg r.1 r.2.1 r.2.2)
 
 partial def gen (n d : Nat) (k : Term → IO Unit) : IO Unit := do
   if 2 ≤ n && n - 2 < d then k (var (n - 2))
@@ -350,6 +367,8 @@ def GCert.print : GCert → String
   | .reg p g L => s!"{lst (p.map toString)} (.reg {lst (g.map fun r => s!"({r.1}, {pt r.2})")} {lst (L.map fun r => s!"({r.1}, {r.2})")} 0)"
   | .cyc p => s!"{lst (p.map toString)} (.cyc 10)"
   | .sreg p k g L => s!"{lst (p.map toString)} (.sreg {k} {lst (g.map fun r => s!"({r.1}, {pt r.2})")} {lst (L.map fun r => s!"({r.1}, {r.2})")} 0)"
+  | .hand p i => s!"{lst (p.map toString)} .open{i}"
+  | .sim p d => s!"{lst (p.map toString)} (.sloop {d} 16)"
   | .spn p k => s!"{lst (p.map toString)} (.spine {k} 30)"
   | .apps p g => s!"{lst (p.map toString)} (.apps {lst (g.map fun r => s!"({r.1}, {pt r.2})")} 0)"
   | .rcyc p q r => s!"{lst (p.map toString)} (.rcyc {lst (q.map toString)} {lst (r.map toString)})"
@@ -443,7 +462,19 @@ partial def app1 (p : Pr) (t : Term) : StateM Out (Option String) := do
   | .pf g m d p => pure (some s!"(of_pf {← goal g m d (.pa t p)})")
 end
 
+partial def decode : List Char → Option (Term × List Char)
+  | '0' :: '0' :: r => (decode r).map fun (b, r) => (lam b, r)
+  | '0' :: '1' :: r => (decode r).bind fun (f, r) => (decode r).map fun (a, r) => (app f a, r)
+  | '1' :: r =>
+    let n := (r.takeWhile (· == '1')).length
+    some (var n, (r.drop n).drop 1)
+  | _ => none
+
 def main (args : List String) : IO Unit := do
+  if let ["one", bits] := args then
+    let some (t, _) := decode bits.toList | return
+    IO.println (match search t with | some c => s!"{bits} {c.print}" | none => s!"{bits} NONE")
+    return
   let B := args[0]!.toNat!
   let openRef ← IO.mkRef (#[] : Array String)
   let ents ← IO.mkRef (#[] : Array (Nat × Term × GCert))

@@ -1,4 +1,5 @@
 import BLC.Decide
+import BLC.Open
 
 /-! Regular invariants: a tree grammar of terms closed under head reduction proves divergence.
 The grammar is found by untrusted search and only checked here. -/
@@ -699,11 +700,17 @@ inductive Base where
   | apps (g : Gram) (x : Nat)
   | rcyc (p r : List Nat)
   | sreg (k : Nat) (g : Gram) (L : Lems) (S : Nat)
+  | sloop (d fuel : Nat)
+  | open1
+  | open2
 
 def Base.check : Base → Term → Bool
   | .loop n, t => hloop n [] t
   | .reg g L S, t => regCheck g L S && incl g 20 (embed t) (.ref S)
   | .cyc n, t => BLC.cyc n [] t
+  | .sloop d n, t => BLC.sloop d n [] t
+  | .open1, t => decide (t = .app (X1 0) (X1 0))
+  | .open2, t => decide (t = .app X2 X2)
   | .rcyc p r, t => !p.isEmpty && decide (walkPath p t = some (ren (renOf r) t))
   | .apps g x, t => appsCheck g x && incl g 20 (embed t) (.app (.ref x) (.ref x))
   | .spine k n, t =>
@@ -719,6 +726,16 @@ theorem Base.sound (b : Base) (t : Term) (h : b.check t = true) : ¬ N t := by
   cases b with
   | loop n => exact hloop_not_N n t h
   | cyc n => exact cyc_sound n t h
+  | open1 =>
+    simp only [Base.check, decide_eq_true_eq] at h
+    subst h; exact open1_not_N
+  | open2 =>
+    simp only [Base.check, decide_eq_true_eq] at h
+    subst h; exact open2_not_N
+  | sloop d n =>
+    intro w
+    obtain ⟨m, hm⟩ := w.head_normalizes
+    exact sloop_sound d n [] t h m hm (by simp)
   | rcyc p r =>
     simp only [Base.check, Bool.and_eq_true, Bool.not_eq_true', List.isEmpty_eq_false_iff, decide_eq_true_eq] at h
     exact rcyc_sound h.1 h.2
