@@ -1,0 +1,10 @@
+name = "blc43"
+defaultTargets = ["BLC"]
+
+[[lean_lib]]
+name = "BLC"
+globs = ["BLC.+"]
+
+[[lean_exe]]
+name = "survey"
+root = "Survey"
