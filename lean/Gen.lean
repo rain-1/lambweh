@@ -316,9 +316,15 @@ inductive GCert where
 deriving instance Inhabited for BLC.Term
 
 def search (t : Term) : Option GCert :=
-  -- two hand-proved open families (BLC/Open.lean)
+  -- hand-proved families (BLC/Open.lean, BLC/Open33.lean)
   if hs t == some (.app (X1 0) (X1 0)) then some (.hand [0] 1) else
   if hs t == some (.app X2 X2) then some (.hand [0] 2) else
+  if hs t == some (.app (X3 0) (X3 0)) then some (.hand [0] 3) else
+  if hs t == some (.app (X4 0) (X4 0)) then some (.hand [0] 4) else
+  if hs t == some (.app X5 X5) then some (.hand [0] 5) else
+  if hs t == some (.app X6 X6) then some (.hand [0] 6) else
+  if hs t == some (.app Z (.app Z Z)) then some (.hand [0] 7) else
+  if hs t == some (.app (.app Z Z) Z) then some (.hand [0] 8) else
   match findLoop 12 t with
   | some p => some (.loop p)
   | none =>
