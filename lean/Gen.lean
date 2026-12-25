@@ -254,6 +254,30 @@ def inferFamily (t : Term) : Option (Gram × Lems) :=
     [family A, family2 A].findSome? fun (g, L) =>
       if regCheck g L 0 && incl g 20 (embed t) (.ref 0) then some (g, L) else none
 
+/-- Value families: two classes, states "value applied to value", values grown by one extra shape. -/
+def valueGrams (X : Term) : List (Gram × Lems) :=
+  let x := embed X
+  let v : Pat := .ref 1
+  let exts : List (List Pat) :=
+    [[], [.lam (.app v (.var 0))], [.lam (.app (.app v (.var 0)) (.lam (.var 0)))],
+     [.app (.lam v) (.lam (.var 0))], [.app (.lam v) (.lam (.lam v))], [.app v (.lam v)]]
+  let tops : List (List Pat) := [[.app v v], [.app v v, .app v (.lam v)]]
+  let gs := exts.flatMap fun e => tops.map fun s => s.map (Prod.mk 0) ++ (x :: e).map (Prod.mk 1)
+  -- second pass: with the lemma that every value evaluates to X itself
+  gs.map (·, []) ++ gs.map fun g => (g ++ [(2, x)], [(1, 2)])
+
+def inferValues (t : Term) : Option (Gram × Lems) :=
+  match t with
+  | .app _ (.lam b) =>
+    (valueGrams (.lam b)).findSome? fun (g, L) =>
+      if incl g 20 (embed t) (.ref 0) && regCheck g L 0 then some (g, L) else none
+  | _ => none
+
+/-- A spine element that lies in a value family. -/
+def findSValues (t : Term) : Option (Nat × Gram × Lems) :=
+  (spine t).zipIdx.findSome? fun (x, k) =>
+    if k == 0 then none else (inferValues x).map fun r => (k, r.1, r.2)
+
 partial def findCyc (n : Nat) (t : Term) : Option (List Nat) :=
   if cyc 10 [] t then some [] else
   if n == 0 || bigger 40 t then none else
@@ -274,6 +298,7 @@ inductive GCert where
   | apps (path : List Nat) (g : Gram)
   | rcyc (path p r : List Nat)
   | spn (path : List Nat) (k : Nat)
+  | sreg (path : List Nat) (k : Nat) (g : Gram) (L : Lems)
   deriving Inhabited
 deriving instance Inhabited for BLC.Term
 
@@ -288,6 +313,8 @@ def search (t : Term) : Option GCert :=
     | some r => some (.rcyc r.1 r.2.1 r.2.2)
     | none =>
     if let some r := (hs t).bind (fun u => match u with | .app _ (.lam b) => inferFamily (.app (.lam b) (.lam b)) |>.filter (fun c => incl c.1 20 (embed u) (.ref 0)) | _ => none) then some (.reg [0] r.1 r.2) else
+    if let some r := (hs t).bind inferValues then some (.reg [0] r.1 r.2) else
+    if let some r := (hs t).bind findSValues then some (.sreg [0] r.1 r.2.1 r.2.2) else
     match findApps 8 t with
     | some r => some (.apps r.1 r.2)
     | none =>
@@ -322,6 +349,7 @@ def GCert.print : GCert → String
   | .loop p => s!"{lst (p.map toString)} (.loop 30)"
   | .reg p g L => s!"{lst (p.map toString)} (.reg {lst (g.map fun r => s!"({r.1}, {pt r.2})")} {lst (L.map fun r => s!"({r.1}, {r.2})")} 0)"
   | .cyc p => s!"{lst (p.map toString)} (.cyc 10)"
+  | .sreg p k g L => s!"{lst (p.map toString)} (.sreg {k} {lst (g.map fun r => s!"({r.1}, {pt r.2})")} {lst (L.map fun r => s!"({r.1}, {r.2})")} 0)"
   | .spn p k => s!"{lst (p.map toString)} (.spine {k} 30)"
   | .apps p g => s!"{lst (p.map toString)} (.apps {lst (g.map fun r => s!"({r.1}, {pt r.2})")} 0)"
   | .rcyc p q r => s!"{lst (p.map toString)} (.rcyc {lst (q.map toString)} {lst (r.map toString)})"
@@ -410,9 +438,9 @@ partial def goal (g n d : Nat) (p : Pr) : StateM Out String := do
 partial def app1 (p : Pr) (t : Term) : StateM Out (Option String) := do
   match p with
   | .good => pure none
-  | .pl p => app1 p (lam t)
-  | .pa f p => if shrinks f t then pure none else app1 p (app f t)
-  | .pf g m d p => pure (some (← goal g m d (.pa t p)))
+  | .pl p => pure ((← app1 p (lam t)).map fun nm => s!"(of_pl {nm})")
+  | .pa f p => if shrinks f t then pure none else pure ((← app1 p (app f t)).map fun nm => s!"(of_pa {nm})")
+  | .pf g m d p => pure (some s!"(of_pf {← goal g m d (.pa t p)})")
 end
 
 def main (args : List String) : IO Unit := do

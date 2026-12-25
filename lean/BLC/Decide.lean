@@ -459,6 +459,11 @@ noncomputable def pf (g m d : Nat) (p : Term → Bool) : Term → Bool :=
   fun f => all g m d (fun a => kshr f a || p (app f a))
 noncomputable def pa (f : Term) (p : Term → Bool) : Term → Bool := fun a => kshr f a || p (app f a)
 
+/- Named unfoldings, so the elaborator never has to run the enumerator to match a goal. -/
+theorem of_pl {p : Term → Bool} {t} (h : p (lam t) = true) : pl p t = true := h
+theorem of_pf {g m d p t} (h : all g m d (pa t p) = true) : pf g m d p t = true := h
+theorem of_pa {f p t} (h : p (app f t) = true) : pa f p t = true := by simp [pa, h]
+
 theorem all_split (g n d : Nat) (p : Term → Bool) (h4 : 4 ≤ n)
     (hv : n - 2 < d → p (var (n - 2)) = true)
     (hl : all g (n - 2) (d+1) (pl p) = true)

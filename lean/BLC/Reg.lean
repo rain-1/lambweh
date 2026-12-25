@@ -478,21 +478,23 @@ theorem run_sound {g L S} (c : closedG g = true) (ok : LemOK g L (fun _ => True)
             | ref mr mt => exact ih _ _ (List.all_eq_true.mp h _ (mem_prods.mpr mr)) t mt.inst' m hm le lt
         · cases h
 
-theorem reg_diverges {g L S} (h : regCheck g L S = true) : ∀ t, Mem g (.ref S) t → ¬ N t := by
+/-- Members of a checked grammar have no head normal form. -/
+theorem reg_no_hnf {g L S} (h : regCheck g L S = true) : ∀ K t, Mem g (.ref S) t → H K t → False := by
   simp only [regCheck, Bool.and_eq_true] at h
   have ok := lem_sound h.1.1 h.1.2
-  have main : ∀ K t, Mem g (.ref S) t → H K t → False := by
-    intro K
-    induction K using Nat.strongRecOn with
-    | ind K IH =>
-      intro t mt hk
-      cases mt with
-      | ref mr mt =>
-        have := List.all_eq_true.mp h.2 _ (mem_prods.mpr mr)
-        exact run_sound h.1.1 ok K IH _ _ _ this t mt.inst' K hk (Nat.le_refl _) (fun e => by cases e)
+  intro K
+  induction K using Nat.strongRecOn with
+  | ind K IH =>
+    intro t mt hk
+    cases mt with
+    | ref mr mt =>
+      have := List.all_eq_true.mp h.2 _ (mem_prods.mpr mr)
+      exact run_sound h.1.1 ok K IH _ _ _ this t mt.inst' K hk (Nat.le_refl _) (fun e => by cases e)
+
+theorem reg_diverges {g L S} (h : regCheck g L S = true) : ∀ t, Mem g (.ref S) t → ¬ N t := by
   intro t mt k
   obtain ⟨n, hn⟩ := k.head_normalizes
-  exact main n t mt hn
+  exact reg_no_hnf h n t mt hn
 
 def embed : Term → Pat
   | var i => .var i
@@ -696,6 +698,7 @@ inductive Base where
   | spine (k fuel : Nat)
   | apps (g : Gram) (x : Nat)
   | rcyc (p r : List Nat)
+  | sreg (k : Nat) (g : Gram) (L : Lems) (S : Nat)
 
 def Base.check : Base → Term → Bool
   | .loop n, t => hloop n [] t
@@ -706,6 +709,10 @@ def Base.check : Base → Term → Bool
   | .spine k n, t =>
     match (BLC.spine t)[k]? with
     | some x => hloop n [] x
+    | none => false
+  | .sreg k g L S, t =>
+    match (BLC.spine t)[k]? with
+    | some x => regCheck g L S && incl g 20 (embed x) (.ref S)
     | none => false
 
 theorem Base.sound (b : Base) (t : Term) (h : b.check t = true) : ¬ N t := by
@@ -726,6 +733,16 @@ theorem Base.sound (b : Base) (t : Term) (h : b.check t = true) : ¬ N t := by
       obtain ⟨m, hm⟩ := w.head_normalizes
       obtain ⟨j, _, hj⟩ := spine_le t x (List.mem_of_getElem? e) m hm
       exact hloop_sound n [] x h j hj (by simp)
+    · cases h
+  | sreg k g L S =>
+    simp only [Base.check] at h
+    split at h
+    · rename_i x e
+      simp only [Bool.and_eq_true] at h
+      intro w
+      obtain ⟨m, hm⟩ := w.head_normalizes
+      obtain ⟨j, _, hj⟩ := spine_le t x (List.mem_of_getElem? e) m hm
+      exact reg_no_hnf h.1 j x (incl_sound g _ _ _ h.2 x (mem_embed g x)) hj
     · cases h
   | reg g L S =>
     simp only [Base.check, Bool.and_eq_true] at h
