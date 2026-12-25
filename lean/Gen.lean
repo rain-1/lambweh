@@ -43,6 +43,14 @@ def key (d : Nat) (q : Pat) : Pat := let d := d % 100; if d < 10 then trunc d q 
 /-- From mode 100 on, tiny closed terms such as identities stay concrete. -/
 def keeps (d : Nat) (q : Pat) : Bool := pfv q != 0 || (100 ≤ d && psize q ≤ d / 100 && noRef q)
 
+/-- Modes 20 and up look through holes: shape of the first member of each class. -/
+partial def shape (g : Gram) : Nat → Pat → Pat
+  | 0, _ => .var 0
+  | _+1, .var i => .var i
+  | d+1, .lam b => .lam (shape g d b)
+  | d+1, .app f a => .app (shape g d f) (shape g d a)
+  | d+1, .ref x => match prods g x with | p :: _ => shape g (d+1) p | [] => .var 0
+
 structure St where
   g : Gram := []
   keys : List (Pat × Nat) := []
@@ -81,11 +89,13 @@ def abs (d : Nat) : Pat → StateM St Pat
   | .lam b => do
     let q := Pat.lam (← abs d b)
     if keeps d q then pure q else
-      let c ← classOf (key d q); addProd c q; pure (.ref c)
+      let gg := (← get).g
+      let c ← classOf (if 20 ≤ d % 100 then shape gg (d % 100 - 20) q else key d q); addProd c q; pure (.ref c)
   | .app f a => do
     let q := Pat.app (← abs d f) (← abs d a)
     if keeps d q then pure q else
-      let c ← classOf (key d q); addProd c q; pure (.ref c)
+      let gg := (← get).g
+      let c ← classOf (if 20 ≤ d % 100 then shape gg (d % 100 - 20) q else key d q); addProd c q; pure (.ref c)
 
 /-- Abstract a state: keep its head spine. -/
 def norm (d : Nat) (deep : Bool) : Pat → StateM St Pat
@@ -144,6 +154,99 @@ partial def findSpine (n : Nat) (t : Term) : Option (List Nat × Nat) :=
     if n == 0 || bigger 60 t then none else
     (succs t).zipIdx.findSome? fun (u, i) => (findSpine (n-1) u).map (fun r => (i :: r.1, r.2))
 
+/-- Free variable correspondence turning a into b, if b looks like a renaming of a. -/
+def matchRen : Nat → Term → Term → List (Nat × Nat) → Option (List (Nat × Nat))
+  | k, var i, var j, m =>
+    if i < k then (if i == j then some m else none)
+    else if j < k then none
+    else match m.find? (·.1 == i - k) with
+      | some x => if x.2 == j - k then some m else none
+      | none => some ((i - k, j - k) :: m)
+  | k, lam a, lam b, m => matchRen (k+1) a b m
+  | k, app f a, app g b, m => (matchRen k f g m).bind (matchRen k a b)
+  | _, _, _, _ => none
+
+def renList (m : List (Nat × Nat)) : List Nat :=
+  let top := m.foldl (fun a x => max a (x.1 + 1)) 0
+  (List.range top).map fun i => ((m.find? (·.1 == i)).map (·.2)).getD i
+
+/-- Walk the graph looking for a node that renames one of its ancestors. -/
+partial def findRcyc (depth : Nat) (hist : List (Term × List Nat)) (path : List Nat) (t : Term) (budget : Nat) : Option (List Nat × List Nat × List Nat) × Nat := Id.run do
+  if budget == 0 || bigger 60 t then return (none, budget)
+  -- hist holds ancestors with their depth in path
+  for (a, pre) in hist do
+    if let some m := matchRen 0 a t [] then
+      let r := renList m
+      let p := path.drop pre.length
+      if !p.isEmpty && walkPath p a == some (ren (renOf r) a) then return (some (pre, p, r), budget)
+  if depth == 0 then return (none, budget)
+  let mut b := budget - 1
+  for (u, i) in (succs t).zipIdx do
+    let (res, b') := findRcyc (depth-1) ((t, path) :: hist) (path ++ [i]) u b
+    b := b'
+    if res.isSome then return (res, b)
+  return (none, b)
+
+/-- Close a single nonterminal under: lambdas applied to members give applications of members. -/
+partial def addT : Pat → StateM Gram Bool
+  | .ref 0 => pure true
+  | .lam b => do
+    if pfv (.lam b) != 0 then return false
+    modify fun g => if g.contains (0, .lam b) then g else g ++ [(0, .lam b)]
+    pure true
+  | .app f a => do
+    modify fun g => if g.contains (0, .app (.ref 0) (.ref 0)) then g else g ++ [(0, .app (.ref 0) (.ref 0))]
+    pure ((← addT f) && (← addT a))
+  | _ => pure false
+
+def inferApps (t : Term) : Option Gram := Id.run do
+  let (ok, g0) := (addT (embed t)).run []
+  if !ok then return none
+  let mut g := g0
+  for _ in List.range 20 do
+    let before := g.length
+    for p in prods g 0 do
+      if let .lam b := p then
+        let q := pinst b (.ref 0)
+        let rec strip : Pat → Pat
+          | .lam c => strip c
+          | c => c
+        match strip q with
+        | .app .. =>
+          let (ok, g') := (addT q).run g
+          if !ok then return none
+          g := g'
+        | _ => return none
+    if g.length > 30 then return none
+    if g.length == before then
+      return if appsCheck g 0 && incl g 20 (embed t) (.app (.ref 0) (.ref 0)) then some g else none
+  return none
+
+partial def findApps (n : Nat) (t : Term) : Option (List Nat × Gram) :=
+  match inferApps t with
+  | some g => some ([], g)
+  | none =>
+    if n == 0 || bigger 60 t then none else
+    (succs t).zipIdx.findSome? fun (u, i) => (findApps (n-1) u).map (fun r => (i :: r.1, r.2))
+
+/-- Hand-designed family: values reduce to A; K forgets its argument. -/
+def family (A : Term) : Gram × Lems :=
+  let a := embed A
+  ([(0, .app (.ref 1) (.ref 1)), (0, .app (.ref 1) (.ref 0)), (1, a), (1, .app (.ref 1) (.ref 3)),
+    (1, .app (.ref 3) (.ref 3)), (3, .lam (.ref 1)), (4, a)], [(1, 4)])
+
+def family2 (A : Term) : Gram × Lems :=
+  let a := embed A
+  ([(0, .app (.ref 1) (.ref 1)), (1, a), (1, .app (.ref 3) (.ref 3)), (3, .lam (.ref 1)), (4, a)], [(1, 4)])
+
+def inferFamily (t : Term) : Option (Gram × Lems) :=
+  let cands := match t with
+    | .app _ (.lam b) => [Term.lam b]
+    | _ => []
+  cands.findSome? fun A =>
+    [family A, family2 A].findSome? fun (g, L) =>
+      if regCheck g L 0 && incl g 20 (embed t) (.ref 0) then some (g, L) else none
+
 partial def findCyc (n : Nat) (t : Term) : Option (List Nat) :=
   if cyc 10 [] t then some [] else
   if n == 0 || bigger 40 t then none else
@@ -151,7 +254,7 @@ partial def findCyc (n : Nat) (t : Term) : Option (List Nat) :=
 
 partial def findReg (n : Nat) (t : Term) : Option (List Nat × Gram × Lems) :=
   if tchk 60 t then none else
-  match [2,1,3,302,702,802,303,4,12,13,312,712,11,14,6].findSome? (fun d => (infer d false t).orElse (fun _ => infer d true t)) with
+  match [2,1,3,23,24,22,25,323,0,302,702,802,303,4,12,13,312,712,11,14,6].findSome? (fun d => (infer d false t).orElse (fun _ => infer d true t)) with
   | some g => some ([], g)
   | none =>
     if n == 0 || bigger 60 t then none else
@@ -161,16 +264,25 @@ inductive GCert where
   | loop (path : List Nat)
   | reg (path : List Nat) (g : Gram) (L : Lems)
   | cyc (path : List Nat)
+  | apps (path : List Nat) (g : Gram)
+  | rcyc (path p r : List Nat)
   | spn (path : List Nat) (k : Nat)
   deriving Inhabited
 deriving instance Inhabited for BLC.Term
 
 def search (t : Term) : Option GCert :=
+  if let some r := (hs t).bind (fun u => match u with | .app _ (.lam b) => inferFamily (.app (.lam b) (.lam b)) |>.filter (fun c => incl c.1 20 (embed u) (.ref 0)) | _ => none) then some (.reg [0] r.1 r.2) else
   match findLoop 12 t with
   | some p => some (.loop p)
   | none =>
     match findSpine 12 t with
     | some r => some (.spn r.1 r.2)
+    | none =>
+    match (findRcyc 30 [] [] t 3000).1 with
+    | some r => some (.rcyc r.1 r.2.1 r.2.2)
+    | none =>
+    match findApps 8 t with
+    | some r => some (.apps r.1 r.2)
     | none =>
     match findCyc 8 t with
     | some p => some (.cyc p)
@@ -204,6 +316,8 @@ def GCert.print : GCert → String
   | .reg p g L => s!"{lst (p.map toString)} (.reg {lst (g.map fun r => s!"({r.1}, {pt r.2})")} {lst (L.map fun r => s!"({r.1}, {r.2})")} 0)"
   | .cyc p => s!"{lst (p.map toString)} (.cyc 10)"
   | .spn p k => s!"{lst (p.map toString)} (.spine {k} 30)"
+  | .apps p g => s!"{lst (p.map toString)} (.apps {lst (g.map fun r => s!"({r.1}, {pt r.2})")} 0)"
+  | .rcyc p q r => s!"{lst (p.map toString)} (.rcyc {lst (q.map toString)} {lst (r.map toString)})"
 
 /- Balanced search tree; one theorem per node. -/
 partial def emitTree (es : Array (Nat × Term × GCert)) (lo hi : Nat) (out : IO.FS.Stream) : IO String := do

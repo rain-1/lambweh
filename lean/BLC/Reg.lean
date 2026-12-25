@@ -292,10 +292,30 @@ theorem hstep_sound {g L P} (c : closedG g = true) (d : Down P) (ok : LemOK g L 
         · obtain ⟨u, eu, mu⟩ := h2 e
           exact ⟨_, eu.app _, .app mu k⟩
 
+def pspine : Pat → List Pat
+  | .app f a => .app f a :: pspine f
+  | p => [p]
+
+theorem pspine_mem {g P} (p : Pat) : ∀ t, Inst g P p t → ∀ q, q ∈ pspine p → ∃ x, x ∈ spine t ∧ Mem g q x := by
+  have self : ∀ t : Term, t ∈ spine t := fun t => by cases t <;> simp [spine]
+  induction p with
+  | app f a ih _ =>
+    intro t m q mq
+    simp only [pspine, List.mem_cons] at mq
+    rcases mq with e | mq
+    · subst e; exact ⟨t, self t, m.mem⟩
+    · cases m with
+      | app mf ma =>
+        obtain ⟨x, mx, h⟩ := ih _ mf q mq
+        exact ⟨x, by simp [spine, mx], h⟩
+  | var => intro t m q mq; simp only [pspine, List.mem_singleton] at mq; subst mq; exact ⟨t, self t, m.mem⟩
+  | lam => intro t m q mq; simp only [pspine, List.mem_singleton] at mq; subst mq; exact ⟨t, self t, m.mem⟩
+  | ref => intro t m q mq; simp only [pspine, List.mem_singleton] at mq; subst mq; exact ⟨t, self t, m.mem⟩
+
 def run (g : Gram) (L : Lems) (S : Nat) : Nat → Bool → Pat → Bool
   | 0, _, _ => false
   | n+1, moved, p =>
-    (moved && incl g 12 p (.ref S)) ||
+    (moved && (pspine p).any (fun q => incl g 12 q (.ref S))) ||
     match hstep g L p with
     | some r => r.2.all (run g L S n (moved || r.1))
     | none =>
@@ -424,7 +444,10 @@ theorem run_sound {g L S} (c : closedG g = true) (ok : LemOK g L (fun _ => True)
     intro moved p h t mt m hm le lt
     simp only [run, Bool.or_eq_true, Bool.and_eq_true] at h
     rcases h with ⟨mv, inc⟩ | h
-    · exact IH m (lt mv) t (incl_sound g _ _ _ inc t mt.mem) hm
+    · obtain ⟨q, mq, inc⟩ := List.any_eq_true.mp inc
+      obtain ⟨x, mx, hx⟩ := pspine_mem p t mt q mq
+      obtain ⟨m', le', hm'⟩ := spine_le t x mx m hm
+      exact IH m' (by have := lt mv; omega) x (incl_sound g _ _ _ inc x hx) hm'
     · split at h
       · rename_i r e
         obtain ⟨q, mq, h1, h2⟩ := hstep_sound c down_true ok p r.1 r.2 e t mt
@@ -482,17 +505,204 @@ theorem mem_embed (g) (t : Term) : Mem g (embed t) t := by
   | lam _ ih => exact .lam ih
   | app _ _ i j => exact .app i j
 
+/- Application closure: one nonterminal `x` whose lambdas, given any member, rewrite to an application. -/
+/-- Under any number of lambdas, an application of two members. -/
+def appBody (g : Gram) (x : Nat) : Pat → Bool
+  | .lam b => appBody g x b
+  | p => incl g 20 p (.app (.ref x) (.ref x))
+
+inductive Lams (g : Gram) (x : Nat) : Term → Prop where
+  | base {t} : Mem g (.app (.ref x) (.ref x)) t → Lams g x t
+  | lam {t} : Lams g x t → Lams g x (lam t)
+
+theorem appBody_sound (g x) (p : Pat) : appBody g x p = true → ∀ t, Mem g p t → Lams g x t := by
+  induction p with
+  | lam b ih =>
+    intro h t m
+    cases m with
+    | lam m => exact .lam (ih h _ m)
+  | var => intro h t m; exact .base (incl_sound g _ _ _ h t m)
+  | app => intro h t m; exact .base (incl_sound g _ _ _ h t m)
+  | ref => intro h t m; exact .base (incl_sound g _ _ _ h t m)
+
+def appsOK (g : Gram) (x : Nat) : Pat → Bool
+  | .lam b => appBody g x (pinst b (.ref x)) && incl g 20 (pinst b (.ref x)) (.ref x)
+  | .app f a => decide (f = .ref x) && decide (a = .ref x)
+  | _ => false
+
+def appsCheck (g : Gram) (x : Nat) : Bool := closedG g && (prods g x).all (appsOK g x)
+
+theorem apps_step {g x} (h : appsCheck g x = true) (f : Term) :
+    ∀ a, Mem g (.ref x) f → Mem g (.ref x) a →
+      ∃ u, hs (app f a) = some u ∧ Mem g (.ref x) u ∧ Lams g x u := by
+  simp only [appsCheck, Bool.and_eq_true] at h
+  have ok : ∀ p t, (x, p) ∈ g → Mem g p t → appsOK g x p = true := fun p _ m _ =>
+    List.all_eq_true.mp h.2 p (mem_prods.mpr m)
+  induction f with
+  | var i =>
+    intro a mf _
+    cases mf with
+    | ref mr m =>
+      have q := ok _ _ mr m
+      cases m with
+      | var => simp [appsOK] at q
+      | ref => simp [appsOK] at q
+  | lam b _ =>
+    intro a mf ma
+    cases mf with
+    | ref mr m =>
+      have q := ok _ _ mr m
+      cases m with
+      | lam m =>
+        simp only [appsOK, Bool.and_eq_true] at q
+        have mu := (Inst.inst (P := fun _ => True) h.1 m.inst' ma.inst').mem
+        exact ⟨_, rfl, incl_sound g _ _ _ q.2 _ mu, appBody_sound g x _ q.1 _ mu⟩
+      | ref => simp [appsOK] at q
+  | app f1 f2 ih _ =>
+    intro a mf ma
+    cases mf with
+    | ref mr m =>
+      have q := ok _ _ mr m
+      cases m with
+      | app m1 m2 =>
+        simp only [appsOK, Bool.and_eq_true, decide_eq_true_eq] at q
+        obtain ⟨rfl, rfl⟩ := q
+        obtain ⟨u, e, mu, _⟩ := ih f2 m1 m2
+        have pair : Mem g (.app (.ref x) (.ref x)) (app u a) := .app mu ma
+        refine ⟨_, hs_app e, ?_, .base pair⟩
+        cases pair with
+        | app u1 u2 => exact .ref mr (.app u1 u2)
+      | ref => simp [appsOK] at q
+
+theorem Lams.head {g x t} (h : Lams g x t) : ∀ n, H n t → ∃ v, Mem g (.app (.ref x) (.ref x)) v ∧ H n v := by
+  induction h with
+  | base m => exact fun n k => ⟨_, m, k⟩
+  | lam _ ih => exact fun n k => ih n (H.lam_iff.mp k)
+
+theorem apps_diverges {g x} (h : appsCheck g x = true) : ∀ t, Mem g (.app (.ref x) (.ref x)) t → ¬ N t := by
+  have main : ∀ n t, Mem g (.app (.ref x) (.ref x)) t → H n t → False := by
+    intro n
+    induction n with
+    | zero =>
+      intro t m k
+      cases m with
+      | app mf ma =>
+        obtain ⟨u, e, _⟩ := apps_step h _ _ mf ma
+        cases k with
+        | done d => simp only [hh] at d; rw [e] at d; cases d
+    | succ n ih =>
+      intro t m k
+      cases m with
+      | app mf ma =>
+        obtain ⟨u, e, _, lu⟩ := apps_step h _ _ mf ma
+        cases k with
+        | step d hv =>
+          simp only [hh] at d; rw [e] at d; cases d
+          obtain ⟨v, mv, hv'⟩ := lu.head _ hv
+          exact ih _ mv hv'
+  intro t m k
+  obtain ⟨n, hn⟩ := k.head_normalizes
+  exact main n t m hn
+
+/- A path that returns to a renaming of its start. -/
+def walkPath : List Nat → Term → Option Term
+  | [], t => some t
+  | i :: p, t => (succs t)[i]?.bind (walkPath p)
+
+def renOf (l : List Nat) (i : Nat) : Nat := l.getD i i
+
+theorem hs_ren (r) {t u} (h : hs t = some u) : hs (ren r t) = some (ren r u) := by
+  rw [ren_eq_sub, ren_eq_sub]; exact hs_sub _ h
+
+theorem hs_ren_none (r) (t : Term) : hs t = none → hs (ren r t) = none := by
+  induction t generalizing r with
+  | var => intro; rfl
+  | lam => intro; rfl
+  | app f a ih _ =>
+    intro h
+    cases f with
+    | var => rfl
+    | lam b => simp [hs] at h
+    | app x y =>
+      simp only [hs, Option.map_eq_none_iff] at h
+      have := ih r h
+      simp only [ren] at this ⊢
+      simp only [hs] at this ⊢
+      rw [this]; rfl
+
+theorem succs_ren (t : Term) (i : Nat) (r) : ∃ r', (succs (ren r t))[i]? = (succs t)[i]?.map (ren r') := by
+  cases e : hs t with
+  | some u =>
+    refine ⟨r, ?_⟩
+    simp only [succs, e, hs_ren r e]
+    cases i <;> rfl
+  | none =>
+    have e' := hs_ren_none r t e
+    cases t with
+    | var => exact ⟨r, by simp [succs, BLC.hs, ren]⟩
+    | lam b =>
+      refine ⟨upr r, ?_⟩
+      simp only [succs, e, e']; simp only [ren]
+      cases i <;> rfl
+    | app f a =>
+      refine ⟨r, ?_⟩
+      simp only [ren] at e' ⊢
+      simp only [succs, e, e']
+      match i with
+      | 0 => rfl
+      | 1 => rfl
+      | _+2 => rfl
+
+theorem walkPath_ren (p : List Nat) : ∀ t u r, walkPath p t = some u → ∃ r', walkPath p (ren r t) = some (ren r' u) := by
+  induction p with
+  | nil => intro t u r h; simp only [walkPath, Option.some.injEq] at h; subst h; exact ⟨r, rfl⟩
+  | cons i p ih =>
+    intro t u r h
+    simp only [walkPath, Option.bind_eq_some_iff] at h ⊢
+    obtain ⟨v, e, h⟩ := h
+    obtain ⟨r', e'⟩ := succs_ren t i r
+    rw [e] at e'
+    obtain ⟨r'', h'⟩ := ih v u r' h
+    exact ⟨r'', _, e', h'⟩
+
+theorem walkPath_trans (p : List Nat) : ∀ t u, p ≠ [] → walkPath p t = some u → Relation.TransGen Below u t := by
+  induction p with
+  | nil => intro t u h; exact absurd rfl h
+  | cons i p ih =>
+    intro t u _ h
+    simp only [walkPath, Option.bind_eq_some_iff] at h
+    obtain ⟨v, e, h⟩ := h
+    have m : Below v t := List.mem_of_getElem? e
+    cases p with
+    | nil => simp only [walkPath, Option.some.injEq] at h; subst h; exact .single m
+    | cons j q => exact .trans (ih v u (by simp) h) (.single m)
+
+theorem rcyc_sound {p : List Nat} (ne : p ≠ []) {t r} (h : walkPath p t = some (ren r t)) : ¬ N t := by
+  intro k
+  have main : ∀ t, Acc (Relation.TransGen Below) t → ∀ r, walkPath p t = some (ren r t) → False := by
+    intro t a
+    induction a with
+    | intro t _ ih =>
+      intro r h
+      obtain ⟨r', h'⟩ := walkPath_ren p t _ r h
+      exact ih _ (walkPath_trans p t _ ne h) r' h'
+  exact main t k.acc.transGen r h
+
 /- Certificates: a path through the leftmost-evaluation graph, then a base argument. -/
 inductive Base where
   | loop (fuel : Nat)
   | reg (g : Gram) (L : Lems) (S : Nat)
   | cyc (depth : Nat)
   | spine (k fuel : Nat)
+  | apps (g : Gram) (x : Nat)
+  | rcyc (p r : List Nat)
 
 def Base.check : Base → Term → Bool
   | .loop n, t => hloop n [] t
   | .reg g L S, t => regCheck g L S && incl g 20 (embed t) (.ref S)
   | .cyc n, t => BLC.cyc n [] t
+  | .rcyc p r, t => !p.isEmpty && decide (walkPath p t = some (ren (renOf r) t))
+  | .apps g x, t => appsCheck g x && incl g 20 (embed t) (.app (.ref x) (.ref x))
   | .spine k n, t =>
     match (BLC.spine t)[k]? with
     | some x => hloop n [] x
@@ -502,6 +712,12 @@ theorem Base.sound (b : Base) (t : Term) (h : b.check t = true) : ¬ N t := by
   cases b with
   | loop n => exact hloop_not_N n t h
   | cyc n => exact cyc_sound n t h
+  | rcyc p r =>
+    simp only [Base.check, Bool.and_eq_true, Bool.not_eq_true', List.isEmpty_eq_false_iff, decide_eq_true_eq] at h
+    exact rcyc_sound h.1 h.2
+  | apps g x =>
+    simp only [Base.check, Bool.and_eq_true] at h
+    exact apps_diverges h.1 t (incl_sound g _ _ _ h.2 t (mem_embed g t))
   | spine k n =>
     simp only [Base.check] at h
     split at h

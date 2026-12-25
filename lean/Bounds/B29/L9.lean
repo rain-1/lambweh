@@ -1,0 +1,34 @@
+import Bounds.B29.Table
+namespace BLC.Bound29
+open Term
+set_option maxRecDepth 100000
+theorem s180 : all 23 18 3 (pl (pf 24 2 2 (good 200 cert))) = true := by decide +kernel
+theorem s181 : all 23 2 2 (pf 23 16 2 (pf 24 2 2 (good 200 cert))) = true := by decide +kernel
+theorem s182 : all 23 3 2 (pf 23 15 2 (pf 24 2 2 (good 200 cert))) = true := by decide +kernel
+theorem s183 : all 23 4 2 (pf 23 14 2 (pf 24 2 2 (good 200 cert))) = true := by decide +kernel
+theorem s184 : all 23 5 2 (pf 23 13 2 (pf 24 2 2 (good 200 cert))) = true := by decide +kernel
+theorem s185 : all 23 6 2 (pf 23 12 2 (pf 24 2 2 (good 200 cert))) = true := by decide +kernel
+theorem s186 : all 23 7 2 (pf 23 11 2 (pf 24 2 2 (good 200 cert))) = true := by decide +kernel
+theorem s187 : all 23 8 2 (pf 23 10 2 (pf 24 2 2 (good 200 cert))) = true := by decide +kernel
+theorem s188 : all 23 9 2 (pf 23 9 2 (pf 24 2 2 (good 200 cert))) = true := by decide +kernel
+theorem s189 : all 23 10 2 (pf 23 8 2 (pf 24 2 2 (good 200 cert))) = true := by decide +kernel
+theorem s190 : all 23 11 2 (pf 23 7 2 (pf 24 2 2 (good 200 cert))) = true := by decide +kernel
+theorem s191 : all 23 12 2 (pf 23 6 2 (pf 24 2 2 (good 200 cert))) = true := by decide +kernel
+theorem s192 : all 23 13 2 (pf 23 5 2 (pf 24 2 2 (good 200 cert))) = true := by decide +kernel
+theorem s193 : all 23 14 2 (pf 23 4 2 (pf 24 2 2 (good 200 cert))) = true := by decide +kernel
+theorem s194 : all 23 15 2 (pf 23 3 2 (pf 24 2 2 (good 200 cert))) = true := by decide +kernel
+theorem s195 : all 23 16 2 (pf 23 2 2 (pf 24 2 2 (good 200 cert))) = true := by decide +kernel
+theorem s198 : all 23 19 5 (pl (pl (pl (good 200 cert)))) = true := by decide +kernel
+theorem s199 : all 23 2 4 (pf 23 17 4 (pl (pl (good 200 cert)))) = true := by decide +kernel
+theorem s200 : all 23 3 4 (pf 23 16 4 (pl (pl (good 200 cert)))) = true := by decide +kernel
+theorem s201 : all 23 4 4 (pf 23 15 4 (pl (pl (good 200 cert)))) = true := by decide +kernel
+theorem s202 : all 23 5 4 (pf 23 14 4 (pl (pl (good 200 cert)))) = true := by decide +kernel
+theorem s203 : all 23 6 4 (pf 23 13 4 (pl (pl (good 200 cert)))) = true := by decide +kernel
+theorem s204 : all 23 7 4 (pf 23 12 4 (pl (pl (good 200 cert)))) = true := by decide +kernel
+theorem s205 : all 23 8 4 (pf 23 11 4 (pl (pl (good 200 cert)))) = true := by decide +kernel
+theorem s206 : all 23 9 4 (pf 23 10 4 (pl (pl (good 200 cert)))) = true := by decide +kernel
+theorem s207 : all 23 10 4 (pf 23 9 4 (pl (pl (good 200 cert)))) = true := by decide +kernel
+theorem s208 : all 23 11 4 (pf 23 8 4 (pl (pl (good 200 cert)))) = true := by decide +kernel
+theorem s209 : all 23 12 4 (pf 23 7 4 (pl (pl (good 200 cert)))) = true := by decide +kernel
+theorem s210 : all 23 13 4 (pf 23 6 4 (pl (pl (good 200 cert)))) = true := by decide +kernel
+end BLC.Bound29
