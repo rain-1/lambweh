@@ -24,19 +24,19 @@ noncomputable def t9 : Tree := .node t8 12130842 (.app (.app (.lam (.app (.var 0
 theorem t9_ok : t9.ok = true := Tree.ok_node (by decide +kernel) t8_ok t10_ok
 noncomputable def t12 : Tree := .node Tree.nil 21398682 (.app (.lam (.app (.app (.var 0) (.var 0)) (.lam (.var 0)))) (.lam (.app (.var 0) (.var 0)))) [] (.loop 30) Tree.nil
 theorem t12_ok : t12.ok = true := Tree.ok_node (by decide +kernel) rfl rfl
-noncomputable def t14 : Tree := .node Tree.nil 42523162 (.app (.lam (.app (.var 0) (.var 0))) (.lam (.app (.var 0) (.lam (.app (.var 1) (.var 0)))))) [] (.reg [(1, (.lam (.app (.var 0) (.lam (.app (.var 1) (.var 0)))))), (0, (.app (.lam (.app (.var 0) (.var 0))) (.ref 1))), (0, (.app (.ref 1) (.ref 1))), (1, (.lam (.app (.ref 1) (.var 0))))] [] 0) Tree.nil
+noncomputable def t14 : Tree := .node Tree.nil 42523162 (.app (.lam (.app (.var 0) (.var 0))) (.lam (.app (.var 0) (.lam (.app (.var 1) (.var 0)))))) [] (.apps [(0, (.app (.ref 0) (.ref 0))), (0, (.lam (.app (.var 0) (.var 0)))), (0, (.lam (.app (.var 0) (.lam (.app (.var 1) (.var 0)))))), (0, (.lam (.app (.ref 0) (.var 0))))] 0) Tree.nil
 theorem t14_ok : t14.ok = true := Tree.ok_node (by decide +kernel) rfl rfl
 noncomputable def t13 : Tree := .node t12 21568026 (.app (.app (.lam (.app (.var 0) (.var 0))) (.lam (.app (.var 0) (.var 0)))) (.lam (.var 0))) [] (.loop 30) t14
 theorem t13_ok : t13.ok = true := Tree.ok_node (by decide +kernel) t12_ok t14_ok
 noncomputable def t11 : Tree := .node t9 21273114 (.app (.lam (.app (.var 0) (.var 0))) (.lam (.app (.app (.var 0) (.var 0)) (.lam (.var 0))))) [] (.loop 30) t13
 theorem t11_ok : t11.ok = true := Tree.ok_node (by decide +kernel) t9_ok t13_ok
-noncomputable def t7 : Tree := .node t3 10671642 (.app (.lam (.app (.var 0) (.var 0))) (.lam (.app (.var 1) (.app (.var 0) (.var 0))))) [] (.cyc 10) t11
+noncomputable def t7 : Tree := .node t3 10671642 (.app (.lam (.app (.var 0) (.var 0))) (.lam (.app (.var 1) (.app (.var 0) (.var 0))))) [0] (.rcyc [0, 1] [0]) t11
 theorem t7_ok : t7.ok = true := Tree.ok_node (by decide +kernel) t3_ok t11_ok
 noncomputable def t16 : Tree := .node Tree.nil 42572314 (.app (.lam (.app (.var 0) (.var 0))) (.lam (.app (.app (.var 0) (.var 0)) (.lam (.var 1))))) [] (.loop 30) Tree.nil
 theorem t16_ok : t16.ok = true := Tree.ok_node (by decide +kernel) rfl rfl
 noncomputable def t18 : Tree := .node Tree.nil 42768922 (.app (.lam (.app (.var 0) (.var 0))) (.lam (.app (.app (.var 0) (.lam (.var 1))) (.var 0)))) [] (.loop 30) Tree.nil
 theorem t18_ok : t18.ok = true := Tree.ok_node (by decide +kernel) rfl rfl
-noncomputable def t17 : Tree := .node t16 42625562 (.app (.lam (.app (.var 0) (.var 0))) (.lam (.app (.var 0) (.app (.var 0) (.lam (.var 1)))))) [] (.reg [(1, (.lam (.app (.var 0) (.app (.var 0) (.lam (.var 1)))))), (0, (.app (.lam (.app (.var 0) (.var 0))) (.ref 1))), (0, (.app (.ref 1) (.ref 1))), (2, (.lam (.ref 1))), (3, (.app (.ref 1) (.ref 2))), (0, (.app (.ref 1) (.ref 3))), (2, (.lam (.ref 3))), (3, (.app (.ref 3) (.ref 2))), (0, (.app (.ref 3) (.ref 3)))] [(3, 1)] 0) t18
+noncomputable def t17 : Tree := .node t16 42625562 (.app (.lam (.app (.var 0) (.var 0))) (.lam (.app (.var 0) (.app (.var 0) (.lam (.var 1)))))) [0] (.reg [(0, (.app (.ref 1) (.ref 1))), (0, (.app (.ref 1) (.ref 0))), (1, (.lam (.app (.var 0) (.app (.var 0) (.lam (.var 1)))))), (1, (.app (.ref 1) (.ref 3))), (1, (.app (.ref 3) (.ref 3))), (3, (.lam (.ref 1))), (4, (.lam (.app (.var 0) (.app (.var 0) (.lam (.var 1))))))] [(1, 4)] 0) t18
 theorem t17_ok : t17.ok = true := Tree.ok_node (by decide +kernel) t16_ok t18_ok
 noncomputable def t20 : Tree := .node Tree.nil 42797466 (.app (.lam (.app (.app (.var 0) (.var 0)) (.lam (.var 1)))) (.lam (.app (.var 0) (.var 0)))) [] (.loop 30) Tree.nil
 theorem t20_ok : t20.ok = true := Tree.ok_node (by decide +kernel) rfl rfl
@@ -50,7 +50,7 @@ noncomputable def t24 : Tree := .node Tree.nil 84012570 (.app (.lam (.app (.var 
 theorem t24_ok : t24.ok = true := Tree.ok_node (by decide +kernel) rfl rfl
 noncomputable def t26 : Tree := .node Tree.nil 84309530 (.app (.lam (.app (.var 0) (.var 0))) (.lam (.lam (.app (.app (.var 1) (.var 1)) (.var 0))))) [] (.loop 30) Tree.nil
 theorem t26_ok : t26.ok = true := Tree.ok_node (by decide +kernel) rfl rfl
-noncomputable def t25 : Tree := .node t24 84269594 (.app (.lam (.app (.var 0) (.var 0))) (.lam (.lam (.app (.var 0) (.app (.var 1) (.var 1)))))) [] (.cyc 10) t26
+noncomputable def t25 : Tree := .node t24 84269594 (.app (.lam (.app (.var 0) (.var 0))) (.lam (.lam (.app (.var 0) (.app (.var 1) (.var 1)))))) [0] (.rcyc [0, 0, 1] []) t26
 theorem t25_ok : t25.ok = true := Tree.ok_node (by decide +kernel) t24_ok t26_ok
 noncomputable def t28 : Tree := .node Tree.nil 84369770 (.app (.lam (.app (.var 0) (.app (.var 0) (.var 0)))) (.lam (.lam (.app (.var 1) (.var 1))))) [] (.loop 30) Tree.nil
 theorem t28_ok : t28.ok = true := Tree.ok_node (by decide +kernel) rfl rfl

@@ -246,10 +246,10 @@ theorem ksub_eq (a : Term) (t : Term) : ∀ k, ksub a t k = sub (atk a k) t := b
         cases e : Nat.blt i k with
         | false => rfl
         | true => exact absurd (by simpa [Nat.blt_eq] using e) h
-      simp only [this, cond_false, h, if_false]
+      simp only [this, Bool.cond_false, h, ite_false]
       by_cases e : i = k
       · subst e
-        simp only [Nat.beq_refl, cond_true, if_true]
+        simp only [Nat.beq_refl, Bool.cond_true, ite_true]
         cases i with
         | zero => exact (ren_fix' a).symm
         | succ i =>
@@ -471,7 +471,7 @@ theorem all_split (g n d : Nat) (p : Term → Bool) (h4 : 4 ≤ n)
     | true =>
       simp only [Bool.and_eq_true, Nat.blt_eq] at e
       exact hv e.2
-  · rw [c, cond_true, Bool.and_eq_true]
+  · rw [c, Bool.cond_true, Bool.and_eq_true]
     exact ⟨hl, List.all_eq_true.mpr fun k hk => ha k (List.mem_range.mp hk)⟩
 
 theorem two_le_size (t : Term) : 2 ≤ size t := by
@@ -492,7 +492,7 @@ theorem all_complete (g : Nat) : ∀ n d p, all g n d p = true →
       have c : Nat.ble 2 n = true ∧ Nat.blt (n - 2) d = true := by
         simp only [Nat.ble_eq, Nat.blt_eq]; omega
       have c2 : (Nat.ble 2 n && Nat.blt (n - 2) d) = true := by rw [Bool.and_eq_true]; exact c
-      rw [c2, cond_true] at hv
+      rw [c2, Bool.cond_true] at hv
       have : n - 2 = i := by omega
       rwa [this] at hv
     | lam b =>
@@ -500,7 +500,7 @@ theorem all_complete (g : Nat) : ∀ n d p, all g n d p = true →
       simp only [size] at hn
       simp only [fvb] at hd
       have c : Nat.ble 4 n = true := by simp only [Nat.ble_eq]; omega
-      rw [c, cond_true, Bool.and_eq_true] at hr
+      rw [c, Bool.cond_true, Bool.and_eq_true] at hr
       refine ih _ _ _ hr.1 b (by omega) (by omega) ?_
       simpa [shrink] using hs
     | app f a =>
@@ -509,7 +509,7 @@ theorem all_complete (g : Nat) : ∀ n d p, all g n d p = true →
       simp only [size] at hn
       simp only [fvb] at hd
       have c : Nat.ble 4 n = true := by simp only [Nat.ble_eq]; omega
-      rw [c, cond_true, Bool.and_eq_true] at hr
+      rw [c, Bool.cond_true, Bool.and_eq_true] at hr
       have parts : shrinks f a = false ∧ shrink f = none ∧ shrink a = none := by
         simp only [shrink] at hs
         split at hs

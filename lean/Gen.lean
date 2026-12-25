@@ -5,12 +5,19 @@ open BLC Term
 
 def evalFuel := 200
 
-/-- Guarded copy of chk so the search never builds huge terms. -/
+/- Guarded copy of chk so the search never builds huge terms. -/
+/-- Nodes left in the budget, or none once the term is larger than it. -/
+def within : Term → Nat → Option Nat
+  | _, 0 => none
+  | .var _, n+1 => some n
+  | .lam b, n+1 => within b n
+  | .app f a, n+1 => (within f n).bind (within a)
+
 def tchk : Nat → Term → Bool
   | 0, _ => false
   | n+1, t =>
     match hs t with
-    | some u => !(bigger 100 u) && tchk n u
+    | some u => (within u 3000).isSome && tchk n u
     | none =>
       match t with
       | var _ => true
@@ -271,7 +278,6 @@ inductive GCert where
 deriving instance Inhabited for BLC.Term
 
 def search (t : Term) : Option GCert :=
-  if let some r := (hs t).bind (fun u => match u with | .app _ (.lam b) => inferFamily (.app (.lam b) (.lam b)) |>.filter (fun c => incl c.1 20 (embed u) (.ref 0)) | _ => none) then some (.reg [0] r.1 r.2) else
   match findLoop 12 t with
   | some p => some (.loop p)
   | none =>
@@ -281,6 +287,7 @@ def search (t : Term) : Option GCert :=
     match (findRcyc 30 [] [] t 3000).1 with
     | some r => some (.rcyc r.1 r.2.1 r.2.2)
     | none =>
+    if let some r := (hs t).bind (fun u => match u with | .app _ (.lam b) => inferFamily (.app (.lam b) (.lam b)) |>.filter (fun c => incl c.1 20 (embed u) (.ref 0)) | _ => none) then some (.reg [0] r.1 r.2) else
     match findApps 8 t with
     | some r => some (.apps r.1 r.2)
     | none =>

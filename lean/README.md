@@ -1,34 +1,64 @@
 # Kernel-checked halting classification for small BLC terms (Lean 4, core only)
 
-Question: does a closed binary lambda calculus term have a full beta-normal form (no eta)?
+Question: does a closed binary lambda calculus program have a full beta-normal form
+(reduction anywhere, no eta)? This directory answers it in Lean for every program of at most **30 bits**.
 
-    cd lean && lake build
-    lake build survey && .lake/build/bin/survey 28 100 20 6   # untrusted search for unsettled terms
+    cd lean && lake build            # toolchain pinned in lean-toolchain
 
-## Proved
+## Theorem
 
-`BLC.Bound24.closed`: for every closed `t` with `size t ≤ 24`, `diverges 100 t = false ↔ WN t`.
-(`full` also covers open terms with `size + 2 * fvb ≤ 24`.) Axioms: propext, Classical.choice, Quot.sound.
-No sorry, native_decide or unsafe. 43 bits is NOT proved.
+For each `N` in 25..30, `Bounds/BN/Main.lean` proves
+
+    theorem BLC.BoundN.closed (t : Term) (hc : fvb t = 0) (h : size t ≤ N) :
+      diverges 200 t = false ↔ WN t
+
+`size` is the BLC bit length, `fvb t = 0` means closed, and `WN t` means some beta reduction of `t`
+reaches a normal form (`BLC/Core.lean`). `diverges` is an explicit function (`BLC/Decide.lean`), with no
+classical choice in it. It is not a practical program on every input: on a growing non-halting term its
+bounded evaluator can take astronomically long. The theorem is about its value.
+
+Every `closed` theorem depends only on `propext`, `Classical.choice` and `Quot.sound`. There is no
+`sorry`, `axiom`, `native_decide`, `unsafe`, `implemented_by` or `extern`.
+
+The trusted part is the Lean kernel and the definitions of `Term`, `Beta`, `Red`, `Normal`, `WN`,
+`size` and `fvb`.
+
+## Results
+
+Clean kernel check on an Intel i5-9400F (6 cores, 16 GB), Lean 4.37.1, 25 December 2026.
+Each time is for one bound after the core library is built.
+
+| N | closed programs ≤ N bits | head redexes checked | certified divergers | generate | kernel check |
+|---:|---:|---:|---:|---:|---:|
+| 25 | 33,382 | 282 | 22 | <1 s | 5 s |
+| 26 | 60,847 | 553 | 49 | 1 s | 7 s |
+| 27 | 107,993 | 983 | 60 | 1 s | 11 s |
+| 28 | 197,263 | 1,919 | 122 | 3 s | 18 s |
+| 29 | 353,623 | 3,502 | 244 | 16 s | 32 s |
+| 30 | 647,463 | 6,711 | 454 | 53 s | 56 s |
+
+The head-redex and diverger counts include the open terms the induction needs (`size + 2 * fvb ≤ N`).
+31 bits and above is **not** proved.
 
 ## Method
 
-- `Core.lean`: confluence, and an inductive leftmost-normalization predicate equivalent to `WN`.
-- `Head.lean`: a head reduct whose spine holds an instance of an earlier term never normalizes.
-- `Decide.lean`: `classification` for any bound. Variables, lambdas, neutral applications and terms with a
-  length-reducing redex follow by induction. The kernel only checks head redexes in which no redex shrinks.
-  Certificates: bounded evaluation, cycle search, head-loop search.
+- `BLC/Core.lean`: confluence, and an inductive leftmost-normalization predicate equivalent to `WN`.
+- `BLC/Decide.lean`: `classification` for any bound. Variables, lambdas, neutral applications and terms
+  with a length-reducing redex follow by induction on length. The kernel only checks head redexes in which
+  no redex shrinks, using a verified enumerator written for kernel speed.
+- `BLC/Head.lean`: a head reduct whose spine holds an instance of an earlier term never normalizes.
+- `BLC/Reg.lean`: divergence certificates. A path through the evaluation graph, then one of: a head loop,
+  a looping spine element, a graph cycle, a cycle up to renaming of free variables, an application-closure
+  invariant, or a tree-grammar invariant with evaluation lemmas. A search tree indexes them.
+- `Gen.lean`: untrusted search. It finds certificates and writes the sharded files under `Bounds/`.
+  Nothing it emits is trusted; the kernel checks all of it.
 
-## Open for higher bounds
+## Reproduce or extend
 
-The certificates leave 2 terms at 25 bits, the first being `0100011010000110000111010`
-(its argument grows by eta expansion each round), so a family induction is needed.
+    lake build BLC gen
+    ./climb.sh 25 30        # regenerate and check each bound, stopping at the first failure
 
-## Cost (i7-1185G7, one core, 25 Dec 2026)
-
-Clean proof build about 19 s. Kernel time for enumeration plus bounded evaluation only: 1.8 s (20 bits),
-6.7 s (22), 17 s (24), 63 s (26), over 200 s (28, timed out). Growth is about 2x per bit, so 43 bits needs
-roughly a thousandfold faster kernel check, split over files, as well as certificates for every diverger family.
-Hard terms (head redex, nothing shrinks) by total bound, from a separate C++ count: 159 (24), 1,919 (28), 6,711 (30),
-74,349 (34), 824,164 (38), 2,718,312 (40); over 8 million counted through length 39 of the 43 bound before memory ran out.
-Untrusted survey at 28: 1,919 hard terms, 1,797 halt, 111 loop, 11 unsettled.
+`climb.sh 31 31` is the next step and has not been run. Certificate search and kernel time both grow by
+roughly 2 to 3 times per bit here. A separate count (`tools/count_hard.cc`) gives 74,349 head redexes at
+34 bits, 824,164 at 38 and over 8 million before reaching 43, so 43 bits needs much more than this design
+on one small machine.
