@@ -1,0 +1,22 @@
+import Bounds.B26.Table
+namespace BLC.Bound26
+open Term
+set_option maxRecDepth 100000
+theorem s0 : all 1 0 13 (good 200 cert) = true := by decide +kernel
+theorem s1 : all 2 1 12 (good 200 cert) = true := by decide +kernel
+theorem s2 : all 3 2 12 (good 200 cert) = true := by decide +kernel
+theorem s3 : all 4 3 11 (good 200 cert) = true := by decide +kernel
+theorem s4 : all 5 4 11 (good 200 cert) = true := by decide +kernel
+theorem s5 : all 6 5 10 (good 200 cert) = true := by decide +kernel
+theorem s6 : all 7 6 10 (good 200 cert) = true := by decide +kernel
+theorem s7 : all 8 7 9 (good 200 cert) = true := by decide +kernel
+theorem s8 : all 9 8 9 (good 200 cert) = true := by decide +kernel
+theorem s9 : all 10 9 8 (good 200 cert) = true := by decide +kernel
+theorem s10 : all 11 10 8 (good 200 cert) = true := by decide +kernel
+theorem s11 : all 12 11 7 (good 200 cert) = true := by decide +kernel
+theorem s12 : all 13 12 7 (good 200 cert) = true := by decide +kernel
+theorem s13 : all 14 13 6 (good 200 cert) = true := by decide +kernel
+theorem s14 : all 15 14 6 (good 200 cert) = true := by decide +kernel
+theorem s15 : all 16 15 5 (good 200 cert) = true := by decide +kernel
+theorem s16 : all 17 16 5 (good 200 cert) = true := by decide +kernel
+end BLC.Bound26

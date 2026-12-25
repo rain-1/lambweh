@@ -1,0 +1,342 @@
+import BLC.Reg
+open BLC Term
+
+/-! Untrusted search and file generator. Everything it emits is checked by the kernel. -/
+
+def evalFuel := 200
+
+/-- Guarded copy of chk so the search never builds huge terms. -/
+def tchk : Nat → Term → Bool
+  | 0, _ => false
+  | n+1, t =>
+    match hs t with
+    | some u => !(bigger 100 u) && tchk n u
+    | none =>
+      match t with
+      | var _ => true
+      | lam b => tchk n b
+      | app f a => tchk n f && tchk n a
+
+def psize : Pat → Nat
+  | .lam b => psize b + 1
+  | .app f a => psize f + psize a + 1
+  | _ => 1
+
+def trunc : Nat → Pat → Pat
+  | 0, _ => .var 0
+  | _+1, .var i => .var i
+  | d+1, .lam b => .lam (trunc d b)
+  | d+1, .app f a => .app (trunc d f) (trunc d a)
+  | _+1, .ref _ => .ref 0
+
+structure St where
+  g : Gram := []
+  keys : List (Pat × Nat) := []
+
+/-- Greatest set of evaluation lemmas the current grammar supports. -/
+partial def lemmas (g : Gram) : Lems := Id.run do
+  let ids := (g.map (·.1)).eraseDups
+  let ground := ids.filter fun w => w != 0 && (prods g w).all (fun p => noRef p && (match p with | .lam _ => true | _ => false))
+  let xs := ids.filter fun x => x != 0 && (prods g x).any (fun p => match p with | .app .. => true | _ => false)
+  let mut cand : List (Nat × List Nat) := xs.map (·, ground)
+  for _ in List.range 30 do
+    let L : Lems := cand.filterMap fun (x, ws) => ws.head?.map (x, ·)
+    let bad := L.filter fun (x, w) => !((prods g x).all fun q => !isRef q && lrun g L w 20 q)
+    if bad.isEmpty then return L
+    cand := cand.map fun (x, ws) => if bad.any (·.1 == x) then (x, ws.drop 1) else (x, ws)
+  return []
+
+def addProd (x : Nat) (p : Pat) : StateM St Unit :=
+  modify fun s => if s.g.contains (x, p) then s else { s with g := s.g ++ [(x, p)] }
+
+def classOf (k : Pat) : StateM St Nat := do
+  let s ← get
+  match s.keys.find? (·.1 == k) with
+  | some (_, i) => pure i
+  | none =>
+    let i := s.keys.length + 1
+    set { s with keys := (k, i) :: s.keys }
+    pure i
+
+/-- Replace closed subterms by grammar classes, classes keyed by their top d levels. -/
+def abs (d : Nat) : Pat → StateM St Pat
+  | .ref x => pure (.ref x)
+  | .var i => pure (.var i)
+  | .lam b => do
+    let q := Pat.lam (← abs d b)
+    if pfv q == 0 then
+      let c ← classOf (trunc d q); addProd c q; pure (.ref c)
+    else pure q
+  | .app f a => do
+    let q := Pat.app (← abs d f) (← abs d a)
+    if pfv q == 0 then
+      let c ← classOf (trunc d q); addProd c q; pure (.ref c)
+    else pure q
+
+/-- Abstract a state: keep its head spine. -/
+def norm (d : Nat) (deep : Bool) : Pat → StateM St Pat
+  | .app f a => do pure (.app (← norm d deep f) (← abs d a))
+  | .lam b => do if deep then pure (.lam (← abs d b)) else pure (.lam b)
+  | p => pure p
+
+partial def explore (d : Nat) (deep : Bool) (L : Lems) (fuel : Nat) (moved : Bool) (p : Pat) : StateM St Bool := do
+  if fuel == 0 then return false
+  if moved then
+    let q ← norm d deep p
+    if incl (← get).g 8 q (.ref 0) then return true
+    if psize q > 80 then return false
+    addProd 0 q
+    return true
+  let s ← get
+  match hstep s.g L p with
+  | some (real, qs) =>
+    if qs.length > 20 then return false
+    for q in qs do
+      unless ← explore d deep L (fuel-1) real q do return false
+    return true
+  | none =>
+    match p with
+    | .ref x =>
+      for q in prods s.g x do
+        unless ← explore d deep L (fuel-1) false q do return false
+      return true
+    | _ => return false
+
+def infer (d : Nat) (deep : Bool) (t : Term) : Option (Gram × Lems) := Id.run do
+  let mut s : St := {}
+  let (p, s') := (norm d deep (embed t)).run s
+  s := s'
+  s := (addProd 0 p).run s |>.2
+  for _ in List.range 25 do
+    let before := s.g.length
+    for r in prods s.g 0 do
+      let (ok, s2) := (explore d deep (lemmas s.g) 12 false r).run s
+      s := s2
+      if !ok || s.g.length > 40 then return none
+    if s.g.length == before then
+      let L := lemmas s.g
+      return if regCheck s.g L 0 && incl s.g 20 (embed t) (.ref 0) then some (s.g, L) else none
+  return none
+
+partial def findLoop (n : Nat) (t : Term) : Option (List Nat) :=
+  if hloop 30 [] t then some [] else
+  if n == 0 || bigger 60 t then none else
+  (succs t).zipIdx.findSome? fun (u, i) => (findLoop (n-1) u).map (i :: ·)
+
+partial def findSpine (n : Nat) (t : Term) : Option (List Nat × Nat) :=
+  match (spine t).zipIdx.findSome? (fun (x, k) => if k != 0 && !(bigger 60 x) && hloop 30 [] x then some k else none) with
+  | some k => some ([], k)
+  | none =>
+    if n == 0 || bigger 60 t then none else
+    (succs t).zipIdx.findSome? fun (u, i) => (findSpine (n-1) u).map (fun r => (i :: r.1, r.2))
+
+partial def findCyc (n : Nat) (t : Term) : Option (List Nat) :=
+  if cyc 10 [] t then some [] else
+  if n == 0 || bigger 40 t then none else
+  (succs t).zipIdx.findSome? fun (u, i) => (findCyc (n-1) u).map (i :: ·)
+
+partial def findReg (n : Nat) (t : Term) : Option (List Nat × Gram × Lems) :=
+  if tchk 60 t then none else
+  match [2,1,3,4,6].findSome? (fun d => (infer d false t).orElse (fun _ => infer d true t)) with
+  | some g => some ([], g)
+  | none =>
+    if n == 0 || bigger 60 t then none else
+    (succs t).zipIdx.findSome? fun (u, i) => (findReg (n-1) u).map (fun r => (i :: r.1, r.2))
+
+inductive GCert where
+  | loop (path : List Nat)
+  | reg (path : List Nat) (g : Gram) (L : Lems)
+  | cyc (path : List Nat)
+  | spn (path : List Nat) (k : Nat)
+  deriving Inhabited
+deriving instance Inhabited for BLC.Term
+
+def search (t : Term) : Option GCert :=
+  match findLoop 12 t with
+  | some p => some (.loop p)
+  | none =>
+    match findSpine 12 t with
+    | some r => some (.spn r.1 r.2)
+    | none =>
+    match findCyc 8 t with
+    | some p => some (.cyc p)
+    | none => (findReg 8 t).map (fun r => .reg r.1 r.2.1 r.2.2)
+
+partial def gen (n d : Nat) (k : Term → IO Unit) : IO Unit := do
+  if 2 ≤ n && n - 2 < d then k (var (n - 2))
+  if 4 ≤ n then
+    gen (n - 2) (d + 1) (fun b => k (lam b))
+    for i in List.range (n - 5) do
+      gen (i + 2) d (fun f => gen (n - 4 - i) d (fun a => if shrinks f a then pure () else k (app f a)))
+
+def enc : Term → String
+  | var i => String.ofList (List.replicate (i+1) '1') ++ "0"
+  | lam b => "00" ++ enc b
+  | app f a => "01" ++ enc f ++ enc a
+
+def tm : Term → String
+  | var i => s!"(.var {i})"
+  | lam b => s!"(.lam {tm b})"
+  | app f a => s!"(.app {tm f} {tm a})"
+def pt : Pat → String
+  | .var i => s!"(.var {i})"
+  | .lam b => s!"(.lam {pt b})"
+  | .app f a => s!"(.app {pt f} {pt a})"
+  | .ref x => s!"(.ref {x})"
+def lst (l : List String) : String := "[" ++ ", ".intercalate l ++ "]"
+
+def GCert.print : GCert → String
+  | .loop p => s!"{lst (p.map toString)} (.loop 30)"
+  | .reg p g L => s!"{lst (p.map toString)} (.reg {lst (g.map fun r => s!"({r.1}, {pt r.2})")} {lst (L.map fun r => s!"({r.1}, {r.2})")} 0)"
+  | .cyc p => s!"{lst (p.map toString)} (.cyc 10)"
+  | .spn p k => s!"{lst (p.map toString)} (.spine {k} 30)"
+
+/- Balanced search tree; one theorem per node. -/
+partial def emitTree (es : Array (Nat × Term × GCert)) (lo hi : Nat) (out : IO.FS.Stream) : IO String := do
+  if lo ≥ hi then return "Tree.nil"
+  let mid := (lo + hi) / 2
+  let l ← emitTree es lo mid out
+  let r ← emitTree es (mid+1) hi out
+  let (k, t, c) := es[mid]!
+  out.putStrLn s!"noncomputable def t{mid} : Tree := .node {l} {k} {tm t} {c.print} {r}"
+  let ok (s : String) := if s == "Tree.nil" then "rfl" else s ++ "_ok"
+  out.putStrLn s!"theorem t{mid}_ok : t{mid}.ok = true := Tree.ok_node (by decide +kernel) {ok l} {ok r}"
+  return s!"t{mid}"
+
+inductive Pr where
+  | good
+  | pl (p : Pr)
+  | pf (g m d : Nat) (p : Pr)
+  | pa (f : Term) (p : Pr)
+
+def Pr.print : Pr → String
+  | .good => s!"(good {evalFuel} cert)"
+  | .pl p => s!"(pl {p.print})"
+  | .pf g m d p => s!"(pf {g} {m} {d} {p.print})"
+  | .pa f p => s!"(pa {tm f} {p.print})"
+
+abbrev Memo := List ((Nat × Nat) × Nat)
+
+partial def count (n d : Nat) : StateM Memo Nat := do
+  match (← get).find? (·.1 == (n,d)) with
+  | some x => pure x.2
+  | none =>
+    let mut c := if 2 ≤ n && n - 2 < d then 1 else 0
+    if 4 ≤ n then
+      c := c + (← count (n-2) (d+1))
+      for i in List.range (n - 5) do
+        c := c + (← count (i+2) d) * (← count (n-4-i) d)
+    modify (((n,d), c) :: ·)
+    pure c
+
+def cnt (n d : Nat) : Nat := (count n d).run' []
+
+def Pr.weight : Pr → Nat
+  | .good => 1
+  | .pl p => p.weight
+  | .pf _ m d p => cnt m d * p.weight
+  | .pa _ p => p.weight
+
+structure Out where
+  leaves : Array (Nat × String) := #[]
+  joins : Array String := #[]
+  next : Nat := 0
+
+def fresh : StateM Out String := do
+  let s ← get; set { s with next := s.next + 1 }; pure s!"s{s.next}"
+
+def limit := 4000
+
+mutual
+partial def goal (g n d : Nat) (p : Pr) : StateM Out String := do
+  let w := cnt n d * p.weight
+  let stmt := s!"all {g} {n} {d} {p.print} = true"
+  if w ≤ limit || n < 4 then
+    let nm ← fresh
+    modify fun s => { s with leaves := s.leaves.push (w + 20, s!"theorem {nm} : {stmt} := by decide +kernel") }
+    return nm
+  let g' := g - 1
+  let hv ← if n - 2 < d then do
+      let r ← app1 p (var (n-2))
+      match r with
+      | some nm => pure s!"(fun _ => {nm})"
+      | none => pure "(fun _ => by decide +kernel)"
+    else pure "(fun h => absurd h (by decide))"
+  let hl ← goal g' (n-2) (d+1) (.pl p)
+  let mut ks : Array String := #[]
+  for k in List.range (n - 5) do
+    ks := ks.push (← goal g' (k+2) d (.pf g' (n-4-k) d p))
+  let nm ← fresh
+  let arms := String.join ((List.range ks.size).map fun k => s!"\n    | {k}, _ => {ks[k]!}")
+  let ha := s!"(fun k h => match k, h with{arms}\n    | j+{ks.size}, h => absurd h (by omega))"
+  modify fun s => { s with joins := s.joins.push s!"theorem {nm} : {stmt} :=\n  all_split {g'} {n} {d} _ (by omega)\n  {hv}\n  {hl}\n  {ha}" }
+  return nm
+/-- Prove p t = true: by a further enumeration goal (some name), or directly (none). -/
+partial def app1 (p : Pr) (t : Term) : StateM Out (Option String) := do
+  match p with
+  | .good => pure none
+  | .pl p => app1 p (lam t)
+  | .pa f p => if shrinks f t then pure none else app1 p (app f t)
+  | .pf g m d p => pure (some (← goal g m d (.pa t p)))
+end
+
+def main (args : List String) : IO Unit := do
+  let B := args[0]!.toNat!
+  let openRef ← IO.mkRef (#[] : Array String)
+  let ents ← IO.mkRef (#[] : Array (Nat × Term × GCert))
+  let hard ← IO.mkRef 0
+  let t0 ← IO.monoMsNow
+  for n in List.range (B+1) do
+    gen n ((B - n) / 2) (fun t => do
+      if (hs t).isSome then
+        hard.modify (·+1)
+        if !(tchk evalFuel t) then
+          match search t with
+          | some c => ents.modify (·.push (code t 1, t, c))
+          | none =>
+            openRef.modify (·.push s!"{n} {enc t}")
+            IO.println s!"OPEN {n} {enc t}"
+            (← IO.getStdout).flush)
+  let es := (← ents.get).qsort (fun a b => a.1 < b.1)
+  let regs := es.filter (fun e => match e.2.2 with | .reg .. => true | _ => false)
+  IO.println s!"B={B} hard={← hard.get} divergers={es.size} grammar={regs.size} open={(← openRef.get).size} searchMs={(← IO.monoMsNow) - t0}"
+  unless (← openRef.get).isEmpty do return
+  let dirp := s!"Bounds/B{B}"
+  IO.FS.createDirAll dirp
+  let h ← IO.FS.Handle.mk s!"{dirp}/Table.lean" .write
+  let out := IO.FS.Stream.ofHandle h
+  out.putStrLn s!"import BLC.Reg\nnamespace BLC.Bound{B}\nopen Term\nset_option maxRecDepth 100000"
+  let root ← emitTree es 0 es.size out
+  let rootOk := if root == "Tree.nil" then "rfl" else root ++ "_ok"
+  out.putStrLn s!"noncomputable def table : Tree := {root}\ntheorem table_ok : table.ok = true := {rootOk}\nnoncomputable def cert : Term → Bool := table.cert\nend BLC.Bound{B}"
+  h.flush
+  let (roots, o) := ((List.range (B+1)).mapM (fun n => goal (n+1) n ((B - n) / 2) .good)).run {}
+  let total := o.leaves.foldl (fun a l => a + l.1) 0
+  let target := total / 48 + 1
+  let mut files : Array (Array String) := #[#[]]
+  let mut acc := 0
+  for (w, s) in o.leaves do
+    if acc + w > target && !files.back!.isEmpty then
+      files := files.push #[]; acc := 0
+    files := files.modify (files.size - 1) (·.push s)
+    acc := acc + w
+  let header := s!"namespace BLC.Bound{B}\nopen Term\nset_option maxRecDepth 100000\n"
+  for i in List.range files.size do
+    IO.FS.writeFile s!"{dirp}/L{i}.lean" (s!"import Bounds.B{B}.Table\n" ++ header ++ "\n".intercalate files[i]!.toList ++ s!"\nend BLC.Bound{B}\n")
+  let imports := String.join ((List.range files.size).map fun i => s!"import Bounds.B{B}.L{i}\n")
+  let arms := String.join ((List.range (B+1)).map fun n => s!"\n  | {n}, _ => {roots[n]!}")
+  IO.FS.writeFile s!"{dirp}/Main.lean" (imports ++ header ++ "\n".intercalate o.joins.toList ++ s!"
+
+theorem checked (n : Nat) (h : n ≤ {B}) : checkLen {evalFuel} cert {B} n = true :=
+  match n, h with{arms}
+  | k+{B+1}, h => absurd h (by omega)
+
+/-- Every closed program of at most {B} bits: the verdict is exactly existence of a beta-normal form. -/
+theorem closed (t : Term) (hc : fvb t = 0) (h : size t ≤ {B}) : diverges {evalFuel} t = false ↔ WN t :=
+  verdict {evalFuel} {B} cert (fun _ h => Tree.sound table table_ok _ _ h) checked t (by omega)
+
+#print axioms closed
+
+end BLC.Bound{B}
+")
+  IO.println s!"files={files.size} leafTheorems={o.leaves.size} joins={o.joins.size} weight={total}"

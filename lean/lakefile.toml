@@ -5,6 +5,10 @@ defaultTargets = ["BLC"]
 name = "BLC"
 globs = ["BLC.+"]
 
+[[lean_lib]]
+name = "Bounds"
+globs = ["Bounds.+"]
+
 [[lean_exe]]
-name = "survey"
-root = "Survey"
+name = "gen"
+root = "Gen"
