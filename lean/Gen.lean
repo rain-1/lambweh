@@ -29,22 +29,38 @@ def trunc : Nat → Pat → Pat
   | d+1, .app f a => .app (trunc d f) (trunc d a)
   | _+1, .ref _ => .ref 0
 
+/-- Depth 10 and above: same truncation, but keep which class each hole holds. -/
+def truncK : Nat → Pat → Pat
+  | 0, .ref x => .ref x
+  | 0, _ => .var 0
+  | _+1, .var i => .var i
+  | d+1, .lam b => .lam (truncK d b)
+  | d+1, .app f a => .app (truncK d f) (truncK d a)
+  | _+1, .ref x => .ref x
+
+def key (d : Nat) (q : Pat) : Pat := let d := d % 100; if d < 10 then trunc d q else truncK (d - 10) q
+
+/-- From mode 100 on, tiny closed terms such as identities stay concrete. -/
+def keeps (d : Nat) (q : Pat) : Bool := pfv q != 0 || (100 ≤ d && psize q ≤ d / 100 && noRef q)
+
 structure St where
   g : Gram := []
   keys : List (Pat × Nat) := []
 
-/-- Greatest set of evaluation lemmas the current grammar supports. -/
-partial def lemmas (g : Gram) : Lems := Id.run do
+/-- Evaluation lemmas the current grammar supports, added one at a time. -/
+def lemmas (g : Gram) : Lems := Id.run do
   let ids := (g.map (·.1)).eraseDups
   let ground := ids.filter fun w => w != 0 && (prods g w).all (fun p => noRef p && (match p with | .lam _ => true | _ => false))
   let xs := ids.filter fun x => x != 0 && (prods g x).any (fun p => match p with | .app .. => true | _ => false)
-  let mut cand : List (Nat × List Nat) := xs.map (·, ground)
-  for _ in List.range 30 do
-    let L : Lems := cand.filterMap fun (x, ws) => ws.head?.map (x, ·)
-    let bad := L.filter fun (x, w) => !((prods g x).all fun q => !isRef q && lrun g L w 20 q)
-    if bad.isEmpty then return L
-    cand := cand.map fun (x, ws) => if bad.any (·.1 == x) then (x, ws.drop 1) else (x, ws)
-  return []
+  let holds (L : Lems) := L.all fun (x, w) => (prods g x).all fun q => !isRef q && lrun g L w 20 q
+  let mut L : Lems := []
+  for _ in List.range 4 do
+    for x in xs do
+      if (target L x).isNone then
+        match ground.find? (fun w => holds (L ++ [(x, w)])) with
+        | some w => L := L ++ [(x, w)]
+        | none => pure ()
+  return L
 
 def addProd (x : Nat) (p : Pat) : StateM St Unit :=
   modify fun s => if s.g.contains (x, p) then s else { s with g := s.g ++ [(x, p)] }
@@ -64,14 +80,12 @@ def abs (d : Nat) : Pat → StateM St Pat
   | .var i => pure (.var i)
   | .lam b => do
     let q := Pat.lam (← abs d b)
-    if pfv q == 0 then
-      let c ← classOf (trunc d q); addProd c q; pure (.ref c)
-    else pure q
+    if keeps d q then pure q else
+      let c ← classOf (key d q); addProd c q; pure (.ref c)
   | .app f a => do
     let q := Pat.app (← abs d f) (← abs d a)
-    if pfv q == 0 then
-      let c ← classOf (trunc d q); addProd c q; pure (.ref c)
-    else pure q
+    if keeps d q then pure q else
+      let c ← classOf (key d q); addProd c q; pure (.ref c)
 
 /-- Abstract a state: keep its head spine. -/
 def norm (d : Nat) (deep : Bool) : Pat → StateM St Pat
@@ -137,7 +151,7 @@ partial def findCyc (n : Nat) (t : Term) : Option (List Nat) :=
 
 partial def findReg (n : Nat) (t : Term) : Option (List Nat × Gram × Lems) :=
   if tchk 60 t then none else
-  match [2,1,3,4,6].findSome? (fun d => (infer d false t).orElse (fun _ => infer d true t)) with
+  match [2,1,3,302,702,802,303,4,12,13,312,712,11,14,6].findSome? (fun d => (infer d false t).orElse (fun _ => infer d true t)) with
   | some g => some ([], g)
   | none =>
     if n == 0 || bigger 60 t then none else
