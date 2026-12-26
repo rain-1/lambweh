@@ -1,8 +1,8 @@
 # Lambweh
 
-**[Formal verification at 44 and 45 bits](VERIFICATION.md)** · All four full-normalization holdouts in binary and named lambda notation, with the Lean coverage proofs and replay instructions.
+**[45-B has no full β-normal form](reports/184-infinite-prefix.md)** · [Lean proof](formal/census/InfinitePrefix.lean) · Each round adds a permanent outer lambda. Run `bash formal/census/replay-prefix.sh` with Lean 4.37.1 to check this decision on its own. [Three cases remain through 45 bits](VERIFICATION.md). Their discrete formulations are [44-A](reports/185-ternary-extinction.md), [45-A](reports/186-append.md) and [45-C](reports/187-delayed-composition.md).
 
-**[Eight more Lean proofs at 45 bits](reports/180-eight.md)** · The classifier now covers 2,933,097,198 closed 45-bit programs. [Three full-normalization questions remain](results/formal/45/eight/remaining.csv). Soundness uses ordinary Lean axioms and coverage uses native evaluation. [Replay](formal/census/README.md#checking-the-eight) · [Five branching calls in the infinite fan](reports/181-five-branches.md) · [Two checked normalization proofs](reports/182-checked-cuts.md) · [Earlier census](reports/179-verifying-45.md)
+**[Eight earlier Lean proofs at 45 bits](reports/180-eight.md)** · The previous classifier covered 2,933,097,198 closed 45-bit programs. [Its three exceptions](results/formal/45/eight/remaining.csv) include 45-B. Soundness uses ordinary Lean axioms and coverage uses native evaluation. [Replay](formal/census/README.md#checking-the-eight) · [Five branching calls in the infinite fan](reports/181-five-branches.md) · [Two checked normalization proofs](reports/182-checked-cuts.md) · [Earlier census](reports/179-verifying-45.md)
 
 **[Verification through 44 bits](reports/175-verifying-44.md)** · Lean checks a full β-normalization classifier with one [explicit exception](Holdout44.lean). Coverage uses native evaluation. [Replay the proofs](formal/census/README.md) · [Inventory](results/formal/44/inventory.csv) · [Fourteen contractions expose five twos](reports/176-five-twos.md)
 

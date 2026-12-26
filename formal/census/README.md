@@ -1,8 +1,10 @@
 # Lean verification through 45 bits
 
-[All four holdouts in BLC and named lambda notation](../../VERIFICATION.md)
+[The original four holdouts in BLC and named lambda notation](../../VERIFICATION.md)
 
-Start with the 44-bit replay below. Then [extend the replay to 45 bits](#extending-the-replay-to-45-bits) and [check the eight additional proofs](#checking-the-eight). [Note 180](../../reports/180-eight.md) explains the current theorem in [Eight.lean](Eight.lean). [Three exceptions](../../results/formal/45/eight/remaining.csv) remain at 45 bits. [Note 179](../../reports/179-verifying-45.md) and [All45.lean](All45.lean) preserve the earlier 11-exception stage.
+For the new [45-B divergence proof](InfinitePrefix.lean) run `bash formal/census/replay-prefix.sh` from the repository root with Lean 4.37.1 on the path. [Note 184](../../reports/184-infinite-prefix.md) explains the proof and its use with the preceding coverage theorem. The combined results leave only 45-A and 45-C at exactly 45 bits.
+
+To check the preceding coverage theorem, start with the 44-bit replay below. Then [extend the replay to 45 bits](#extending-the-replay-to-45-bits) and [check the eight additional proofs](#checking-the-eight). [Note 180](../../reports/180-eight.md) explains the earlier theorem in [Eight.lean](Eight.lean). [Three exceptions](../../results/formal/45/eight/remaining.csv) remained at that stage. [Note 179](../../reports/179-verifying-45.md) and [All45.lean](All45.lean) preserve the earlier 11-exception stage.
 
 ## Base case through 44 bits
 

@@ -1,25 +1,44 @@
 # Formal verification at 44 and 45 bits
 
-**We have Lean 4 proofs classifying every closed binary lambda calculus (BLC) term through 45 bits except the four listed below.** One holdout has 44 bits and three have 45 bits. There are no exceptions at smaller sizes.
-
-The question is whether a term has a **full β-normal form**. A positive answer proves that some finite sequence of β-reductions removes every redex, including those under lambdas. A negative answer rules out every such sequence. There is no η rule.
-
-All four holdouts reach a lambda under call-by-name evaluation. Lean proves the exact number of weak-head steps for each. What remains open is whether reduction can finish inside that lambda.
+**45-B is solved. Three full-normalization questions remain through 45 bits.** Lean now rules out a full β-normal form for 45-B, the program that takes 217 steps to expose its first lambda. The open cases retain their original labels **44-A, 45-A and 45-C**.
 
 | Exact size | Closed terms | Classified | Full normalization open |
 |---|---:|---:|---:|
 | 44 bits | 1,573,331,752 | 1,573,331,751 | 1 |
-| 45 bits | 2,933,097,201 | 2,933,097,198 | 3 |
+| 45 bits | 2,933,097,201 | 2,933,097,199 | 2 |
 
-Lean proves the coverage and the exact exception sets. The population counts come from a separate [counting recurrence](formal/census/inventory.py).
+The census covers closed binary lambda calculus (BLC) terms. A term has a **full β-normal form** if some finite sequence of β-reductions removes every redex, including those under lambdas. There is no η rule. All smaller sizes are classified. The table combines the earlier coverage proof and the new individual theorem. The population counts come from a separate [counting recurrence](formal/census/inventory.py).
 
-## The complete holdout sets
+## Why 45-B diverges
+
+```text
+010001101000010110000001111001111000111000110
+(λd. d d) (λx. x (λy. λz. x (x (λw. y))) (λu. x))
+```
+
+Weak-head evaluation stops at the first exposed lambda. Continuing underneath it reveals a repeating pattern. The program reaches a term $S_1$ and, for every $r \ge 1$, one round gives
+
+$$
+S_r \longrightarrow^{*}_{\beta} \lambda u. S_{r+1}.
+$$
+
+Each round leaves one more unused lambda at the front. Those lambdas survive every further reduction. By confluence, a finite normal form would have to begin with arbitrarily many lambdas. The [Lean proof](formal/census/InfinitePrefix.lean) rules out even a head normal form, where a variable appears after finitely many leading lambdas.
+
+[Read the derivation](reports/184-infinite-prefix.md) or [replay the proof](formal/census/replay-prefix.sh) from the repository root with Lean 4.37.1 and a full clone that includes the `lean43` branch history.
+
+```bash
+bash formal/census/replay-prefix.sh
+```
+
+## Remaining holdouts
+
+The step counts below are Lean-checked weak-head costs. The linked research notes give mathematical reformulations on paper. Full normalization remains open for all three.
 
 Each pair of lines gives the original BLC string and the same term with named variables. Application associates to the left, so `z w y` means `(z w) y`. A lambda's body extends as far right as its enclosing parentheses allow.
 
 ### 44 bits
 
-**44-A** reaches weak-head normal form in 16 steps.
+**44-A** reaches weak-head normal form in 16 steps. [Does a population of 86,355 letters eventually disappear?](reports/185-ternary-extinction.md)
 
 ```text
 01000110100001100110000111000000111100111010
@@ -28,21 +47,14 @@ Each pair of lines gives the original BLC string and the same term with named va
 
 ### 45 bits
 
-**45-A** reaches weak-head normal form in 26 steps.
+**45-A** reaches weak-head normal form in 26 steps. [The question reduces to one application whose two sides normalize separately.](reports/186-append.md)
 
 ```text
 010001100110100001100000011110000101110101110
 (λd. d (d d)) (λx. x (λy. λz. x (λw. z w y)))
 ```
 
-**45-B** reaches weak-head normal form in 217 steps.
-
-```text
-010001101000010110000001111001111000111000110
-(λd. d d) (λx. x (λy. λz. x (x (λw. y))) (λu. x))
-```
-
-**45-C** reaches weak-head normal form in 16 steps.
+**45-C** reaches weak-head normal form in 16 steps. [At least five unused lambdas can be exposed.](reports/187-delayed-composition.md) Whether the process continues indefinitely is open.
 
 ```text
 010001101000011001011000000001111100111101010
@@ -58,12 +70,15 @@ The classifier returns `some true` for a term with a full β-normal form, `some 
 | Every answer through 44 bits is correct, and 44-A is the only exception | [All44.lean](formal/census/All44.lean#L192-L206) · `Scan.correct` and `Scan.only_exception` |
 | The 44-bit term has the displayed encoding and weak-head cost | [FortyFour.lean](formal/census/FortyFour.lean#L7-L22) · `Scan.input` and `Scan.head16` |
 | Every answer through 45 bits is correct | [Eight.lean](formal/census/Eight.lean#L62-L83) · `Scan.Next.Eight.sound` |
-| Exactly these four terms remain through 45 bits, of which exactly three have size 45 | [Eight.lean](formal/census/Eight.lean#L85-L118) · `Scan.Next.Eight.partition`, `all` and `exact45` |
-| The three 45-bit sources have the displayed weak-head costs | [Frontier.lean](formal/census/Frontier.lean#L6-L32) · `Scan.Next.panel` and `Scan.Next.heads` |
+| The earlier classifier leaves four exceptions through 45 bits, three of size 45 | [Eight.lean](formal/census/Eight.lean#L85-L118) · `Scan.Next.Eight.partition`, `all` and `exact45` |
+| The three original 45-bit exceptions have the displayed weak-head costs | [Frontier.lean](formal/census/Frontier.lean#L6-L32) · `Scan.Next.panel` and `Scan.Next.heads` |
+| 45-B has the displayed encoding and cannot normalize. Adding its decision leaves 45-A and 45-C at size 45 | [InfinitePrefix.lean](formal/census/InfinitePrefix.lean) · `Scan.InfinitePrefix.result`, `sound` and `exact45` |
 
-[All45.lean](formal/census/All45.lean) is an intermediate theorem with eleven exceptions at 45 bits. [Eight.lean](formal/census/Eight.lean) settles six of those by divergence and two by normalization. Its [three remaining sources](results/formal/45/eight/remaining.csv) are the current 45-bit list.
+[All45.lean](formal/census/All45.lean) is an intermediate theorem with eleven exceptions at 45 bits. [Eight.lean](formal/census/Eight.lean) settles six of those by divergence and two by normalization. Its [three remaining sources](results/formal/45/eight/remaining.csv) are preserved as the input to the new step. The new decision procedure is `Scan.InfinitePrefix.extend Scan.Next.Eight.classify`. Its checked extension lemmas take the previous theorems as parameters. [Note 184](reports/184-infinite-prefix.md#kernel-check-and-coverage) gives the specialization and the scope of the replay.
 
 ### Replaying the proofs
+
+The short 45-B replay above checks the individual result and the extension lemmas independently of the native census. It does not rerun the earlier enumeration.
 
 The soundness proofs use ordinary Lean axioms. The exhaustive coverage proofs additionally use `native_decide` for finite checks, so they trust the Lean compiler, runtime and linked code. The [44-bit](results/formal/44/axioms.txt) and [45-bit](results/formal/45/eight/axioms.txt) axiom lists record these dependencies. The proofs concern existence of normal forms. They leave the maximum normal-form sizes BBλ(44) and BBλ(45) undetermined.
 

@@ -218,13 +218,20 @@ Start with the [44-bit problem in Lean 4](../Holdout44.lean) or the [introductor
 
 ## Formal verification at 44 and 45 bits
 
-[The four holdouts in BLC and named lambda notation](../VERIFICATION.md)
+[The original four holdouts in BLC and named lambda notation](../VERIFICATION.md)
 
 175. [Can we check three billion answers without listing three billion proofs?](175-verifying-44.md) gives a Lean coverage theorem through 44 bits, one explicit exception, the native trust boundary and two certificate bugs found by replay.
 176. [Fourteen contractions expose five twos](176-five-twos.md) proves an exact Church numeral of value 2^65536 and gives a reusable normalization test for application trees.
 177. [How expensive is one step back from the 44-bit mystery?](177-inverse.md) converts infinitely many inverse substitutions to a finite test. The sharp answer is 50 bits.
 178. [Two stacks of swaps, one subtraction](178-two-counters.md) proves a 45-bit divergence and an exact quadratic clock for every second return.
 179. [Verifying one more bit](179-verifying-45.md) extends the Lean classifier to 45 bits with 11 formal exceptions. Five individual kernel proofs close gaps in the automatic search.
-180. [Eight proofs bring the two 45-bit frontiers together](180-eight.md) transfers six negative and two positive answers to Lean. Exactly three full questions remain at 45 bits.
+180. [Eight proofs bring the two 45-bit frontiers together](180-eight.md) transfers six negative and two positive answers to Lean. That stage left three full questions at 45 bits.
 181. [Five branching calls in a proof of the infinite fan](181-five-branches.md) uses one return-set theorem for a concrete cycle and two abstract tables. The largest needs multiple answers at just five keys.
 182. [Normalization certificates with two rigid barriers](182-checked-cuts.md) checks two large proofs by a single composition rule, including the cases previously handled by a separate depth argument.
+
+## The original four full-normalization exceptions
+
+184. [The 217-step holdout grows an infinite lambda prefix](184-infinite-prefix.md) proves that 45-B has no full β-normal form. Each pair of index changes leaves one more permanent outer lambda.
+185. [The 44-bit problem as extinction in a forest](185-ternary-extinction.md) gives a finite generation rule, an initial population of 86,355 and an exact weighted offspring count for 44-A.
+186. [The argument that 45-A appends twice](186-append.md) reduces 45-A to one call whose operator and operand both normalize, and exhibits a counterexample to a stronger closure claim.
+187. [Five unused binders and a second iteration problem](187-delayed-composition.md) relates 45-C to a modified 44-A operator, proves a five-binder lower bound and gives an ordered-tree criterion that respects erasure.
