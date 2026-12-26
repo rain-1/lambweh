@@ -215,3 +215,16 @@ Start with the [44-bit problem in Lean 4](../Holdout44.lean) or the [introductor
 162. [Rank two, unbounded width](162-width.md) gives a square-root width law and proves full divergence for four more programs.
 163. [Which halting algorithms earn their place?](163-halting-comparison.md) compares 26 configurations on 1,962 distinct normalizers and tests portfolios with equal total CPU budgets.
 164. [How little of the normal form must we keep?](164-lazy-halt.md) explains lazy closure sharing, 177 more full halts and a 541-digit normal-order step count.
+
+## Formal verification at 44 and 45 bits
+
+[The four holdouts in BLC and named lambda notation](../VERIFICATION.md)
+
+175. [Can we check three billion answers without listing three billion proofs?](175-verifying-44.md) gives a Lean coverage theorem through 44 bits, one explicit exception, the native trust boundary and two certificate bugs found by replay.
+176. [Fourteen contractions expose five twos](176-five-twos.md) proves an exact Church numeral of value 2^65536 and gives a reusable normalization test for application trees.
+177. [How expensive is one step back from the 44-bit mystery?](177-inverse.md) converts infinitely many inverse substitutions to a finite test. The sharp answer is 50 bits.
+178. [Two stacks of swaps, one subtraction](178-two-counters.md) proves a 45-bit divergence and an exact quadratic clock for every second return.
+179. [Verifying one more bit](179-verifying-45.md) extends the Lean classifier to 45 bits with 11 formal exceptions. Five individual kernel proofs close gaps in the automatic search.
+180. [Eight proofs bring the two 45-bit frontiers together](180-eight.md) transfers six negative and two positive answers to Lean. Exactly three full questions remain at 45 bits.
+181. [Five branching calls in a proof of the infinite fan](181-five-branches.md) uses one return-set theorem for a concrete cycle and two abstract tables. The largest needs multiple answers at just five keys.
+182. [Normalization certificates with two rigid barriers](182-checked-cuts.md) checks two large proofs by a single composition rule, including the cases previously handled by a separate depth argument.

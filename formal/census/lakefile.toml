@@ -1,0 +1,41 @@
+name = "lambweh44"
+defaultTargets = ["Scan"]
+[[lean_lib]]
+name = "BLC"
+[[lean_lib]]
+name = "Theory"
+[[lean_lib]]
+name = "LimbCore"
+roots = ["Trap","Confluence","Verify","Height","Recurrence","Routes","Omega","OmegaCore","OmegaDivVerify","OmegaNormVerify","Links","BlcVerifyExt","BlcVerify"]
+[[lean_lib]]
+name = "Scan"
+[[lean_exe]]
+name = "candidates"
+root = "Candidates"
+
+[[lean_lib]]
+name = "Bridge"
+[[lean_lib]]
+name = "Coverage"
+[[lean_lib]]
+name = "Packets"
+[[lean_exe]]
+name = "audit"
+root = "Check"
+[[lean_lib]]
+name = "Longer"
+[[lean_exe]]
+name = "retire"
+root = "Retire"
+[[lean_lib]]
+name = "Head"
+[[lean_lib]]
+name = "FortyFour"
+
+[[lean_lib]]
+name = "Five"
+
+[[lean_lib]]
+name = "Codec"
+[[lean_lib]]
+name = "Binary"

@@ -1,5 +1,11 @@
 # Lambweh
 
+**[Formal verification at 44 and 45 bits](VERIFICATION.md)** · All four full-normalization holdouts in binary and named lambda notation, with the Lean coverage proofs and replay instructions.
+
+**[Eight more Lean proofs at 45 bits](reports/180-eight.md)** · The classifier now covers 2,933,097,198 closed 45-bit programs. [Three full-normalization questions remain](results/formal/45/eight/remaining.csv). Soundness uses ordinary Lean axioms and coverage uses native evaluation. [Replay](formal/census/README.md#checking-the-eight) · [Five branching calls in the infinite fan](reports/181-five-branches.md) · [Two checked normalization proofs](reports/182-checked-cuts.md) · [Earlier census](reports/179-verifying-45.md)
+
+**[Verification through 44 bits](reports/175-verifying-44.md)** · Lean checks a full β-normalization classifier with one [explicit exception](Holdout44.lean). Coverage uses native evaluation. [Replay the proofs](formal/census/README.md) · [Inventory](results/formal/44/inventory.csv) · [Fourteen contractions expose five twos](reports/176-five-twos.md)
+
 **[Which halting algorithms earn their place?](reports/163-halting-comparison.md)** · 26 configurations, 1,962 known normalizers and 90 negative controls. [Lazy closures and shared reduction](reports/164-lazy-halt.md) settle 177 additional full questions. [Comparison data and updated holdouts](results/halting/)
 
 **[Rank two, unbounded width](reports/162-width.md)** · A new symbolic induction settles two 48-bit programs and their two 50-bit wrappers. [Width certificates and updated holdouts](results/width/)

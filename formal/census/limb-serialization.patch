@@ -1,0 +1,51 @@
+diff --git a/crates/limb-ait/src/census_fast.rs b/crates/limb-ait/src/census_fast.rs
+--- a/crates/limb-ait/src/census_fast.rs
++++ b/crates/limb-ait/src/census_fast.rs
+@@ -219,7 +219,7 @@
+ fn extract_cert_blc<'a>(tokens: &[&'a str]) -> Option<&'a str> {
+     let tag = *tokens.first()?;
+     match tag {
+-        "B" | "BN" | "BH" | "BR" | "BP" | "BA" | "BU" | "BNR" | "BI" | "BW" | "BCTL" => {
++        "B" | "BN" | "BH" | "BR" | "BP" | "BA" | "BU" | "BNR" | "BI" | "BW" | "BCTL" | "BIP" => {
+             tokens.get(1).copied().filter(|s| is_blc_bits(s))
+         }
+         "BS" | "BInd" | "BC" | "BIx" | "BT2" | "BT" | "BLI" | "BRy" => {
+diff --git a/crates/limb-prove/src/relay.rs b/crates/limb-prove/src/relay.rs
+--- a/crates/limb-prove/src/relay.rs
++++ b/crates/limb-prove/src/relay.rs
+@@ -53,7 +53,7 @@
+         } else {
+             self.pre
+                 .iter()
+-                .map(|p| if p.is_empty() { "r" } else { p.as_str() })
++                .map(|p| format!("r{}", p.strip_prefix('r').unwrap_or(p)))
+                 .collect::<Vec<_>>()
+                 .join(",")
+         }
+diff --git a/crates/limb-ait/tests/blc_sources.rs b/crates/limb-ait/tests/blc_sources.rs
+new file mode 100644
+--- /dev/null
++++ b/crates/limb-ait/tests/blc_sources.rs
+@@ -0,0 +1,22 @@
++use limb_ait::census_fast::lift_dead_outer_cert;
++use limb_codec::blc;
++use limb_prove::relay::find_relay_nodes;
++
++#[test]
++fn blc_relay_paths_are_rooted() {
++    let bits = "00010100011010000101100101100011010001010";
++    let cert = find_relay_nodes(&blc::parse_blc(bits).unwrap()).unwrap();
++    assert_eq!(cert.format_blc(bits), format!("BRy L {bits} r00 0 0"));
++    assert_eq!(cert.format_lean(7), "L 7 r00 0 0");
++}
++
++#[test]
++fn blc_isolated_pump_keeps_outer_lambdas() {
++    let bits = "01000101101010000110000001111001100110110";
++    let proof = format!("BIP {bits} 2561 877 136");
++    for k in [1, 2] {
++        let target = "00".repeat(k) + bits;
++        let expected = format!("BW {target} - {} {proof}", "0".repeat(k));
++        assert_eq!(lift_dead_outer_cert(&proof, target.len()), expected);
++    }
++}
