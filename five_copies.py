@@ -53,6 +53,11 @@ def check():
         assert len(blc.encode((x,))) == 22 * 2**j - 18
         x = ((x, D), x)
     assert normal_size.trees(left(2)).bits == 22 * 2**16 - 18
+    # C_a (C_k H) composes the k-fold iterate a times. 2*3 differs from 2**3.
+    three = (((1, (1, (1, 0))),),)
+    sample = three, (D, H)
+    assert normal_size.trees(sample).bits == 22 * 2**6 - 18
+    assert normal_size.closures(sample).bits == 22 * 2**6 - 18
     assert 2 ** (2**2) == 16
     assert 16 ** (2 ** (2**2)) == 2**64
     print(len(terms), "full normalization proofs")

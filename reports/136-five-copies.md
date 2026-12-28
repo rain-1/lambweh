@@ -14,7 +14,7 @@ Write $D=C_2=\lambda f z.f(fz)$, $H=\lambda x.x\,D\,x$. The program is $(\lambda
 
 ## The exact size
 
-Let $A_0=2$, $A_{j+1}=A_j^{2^{A_j}}$ and $g(k)=k^{A_k}$. Define
+Let $A_0=2$, $A_{j+1}=A_j^{2^{A_j}}$ and $g(k)=k\,A_k$. Define
 
 $$
 k_2=16,\qquad k_{n+1}=g^{\circ(k_n-1)}(16).
@@ -26,10 +26,12 @@ For positive Church numerals $C_a C_b\to^* C_{b^a}$, by iterating the operation 
 
 $$
 H H\to H D H\to^* C_{16} H=P_{16},\qquad
-H P_k\to P_k D P_k\to^* C_{A_k} P_k\to^* P_{g(k)}.
+H P_k\to P_k D P_k\to^* C_{A_k} P_k =_\beta P_{g(k)}.
 $$
 
-The last step composes the $k$th power of $H$ with itself $A_k$ times. Consequently $P_k H\to^* H^k H\to^*P_{g^{\circ(k-1)}(16)}$. This proves the index recurrence and termination by finite induction.
+**Correction.** The earlier version gave $k^{A_k}$ in this step. Here $P_k$ already takes an argument to $k$ applications of $H$. Composing that operation $a$ times puts $ka$ copies of $H$ around the argument. Indeed $C_a (C_k H)$ and $C_{ka} H$ both reduce to $\lambda z.H^{ka}z$. In particular $C_3(C_2 H)$ gives six copies, whereas the old rule predicts eight. The distinction first affects the three-copy score. The two-copy check and the ordering argument below survive.
+
+Consequently $P_k H =_\beta P_{g^{\circ(k-1)}(16)}$. This proves the index recurrence and termination by finite induction, using confluence to pass between terms with a common reduct.
 
 The full normal form of $P_k$ is $\lambda x.T_k$, with $T_0=x$ and $T_{j+1}=T_j D T_j$. Each body has rigid head $x$ and normal operands. Its bit length starts at two and satisfies $b_{j+1}=2b_j+20$ because $D$ costs 16 and the two applications cost four. Adding the outer binder gives the claimed score.
 
