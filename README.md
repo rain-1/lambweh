@@ -1,5 +1,7 @@
 # Lambweh
 
+**[Ranking the 47–49-bit archives](reports/207-archive.md)** · A [47-bit tree](reports/205-archive48.md) beats the listed 48-bit spine, and a [48-bit numeral](reports/205b-odd.md) beats its fifteen-copy relative. The [49-bit audit](reports/206-benchmark49.md) finds no larger answer than Melo's. [131 additional decisions](results/archive47/decisions.csv) · [Reproduce the comparison](reports/207-archive.md#replay)
+
 **[Lean proof of a larger output in 46 bits](reports/203-square-lean.md)** · Start with the listed 48-bit program’s entire normal-form length and replace it by two raised to that power a million times. The 46-bit output still wins. [Lean theorems](formal/square/Comparison.lean) · [Replay](formal/square/replay.sh) · One unused binder also improves the concrete 48-bit entry at exactly 48 bits.
 
 **[A 46-bit nested square beats the listed 48-bit spine](reports/202-nested-square.md)** · The [size audit at 44, 45 and 46 bits](reports/197-audit.md) finds a unique winner at each exact length among the classified normalizers. The [46-bit search](reports/196-frontier46.md) reduces 33 specialist cases to [19 open programs](results/reconcile46/full46.csv). The ranking uses computer-assisted mathematics. Limb’s Lean verifier covers 92 individual decisions in the 46-bit batch.

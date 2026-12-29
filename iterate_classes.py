@@ -16,12 +16,18 @@ N, RIGID = 0, 1
 POLICIES = ("lazy", "constant", "early")
 
 
-def attempt(t, policy, limit):
+def attempt(t, policy, limit, *, trace=None):
+    """Optionally record completed (inductive, child keys) in dependency order.
+
+    Pass an empty dict per attempt. Memo hits are edges too. Discard the
+    partial trace on failure. See archive48.depth for a quantitative use.
+    """
     nodes = [("number",), ("rigid",)]
     ids = {}
     table = {}
     pending = set()
     invariant = []
+    frames = []
 
     def prepare(term, env):
         # Lift out any independent subtree, including occurrences of captured
@@ -48,12 +54,19 @@ def attempt(t, policy, limit):
         return ids[v]
 
     def prove(key, fn, *args):
+        if trace is not None and frames:
+            frames[-1].append(key)
         if key in table:
             return table[key]
         if key in pending or len(pending) + len(table) >= limit or len(pending) >= 160:
             raise Unknown
         pending.add(key)
+        if trace is not None:
+            frames.append([])
         result = fn(*args)
+        if trace is not None:
+            inductive = key[0] != "normal" and nodes[key[0]][0] == "iterate"
+            trace[key] = inductive, frames.pop()
         pending.remove(key)
         table[key] = result
         return result

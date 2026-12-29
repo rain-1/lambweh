@@ -120,8 +120,9 @@ def later_answers(n):
             raise ValueError((path, sorted(pending ^ (rows.keys() - decisions.keys()))[:5]))
 
     verify(thin / f"remaining{n}.csv")
+    later = ("reconcile46",) if n < 47 else ("source", "extended", "extended/combined", "rankings")
     for folder in ("swarm", "intersections", "ranks", "compressed", "parameterized",
-                   "unbounded", "width", "halting", "reconcile46"):
+                   "unbounded", "width", "halting", *later):
         path = root / folder / ("intermediate.csv" if folder == "reconcile46" else "decisions.csv")
         for r in read(path):
             if r["mode"] == "full" or r["verdict"] == "diverge":
@@ -132,7 +133,7 @@ def later_answers(n):
         record("010001101000010110000001111001111000111000110", "diverge")  # 184
         if rows.keys() - decisions.keys() != {"010001101000011001011000000001111100111101010"}:
             raise ValueError("45-C")
-    else:
+    elif n == 46:
         for r in read(root / "reconcile46/ledger.csv"):
             if r["full"] != "unknown":
                 record(r["input"], r["full"])
@@ -143,6 +144,9 @@ def later_answers(n):
 
 def positive_sets(n):
     # Positive contributions to the archived reconciliation, as in lookup.Index.
+    if n in (47, 48):
+        # No positive transfers at either length, checked against totals in load().
+        return set(), later_answers(n)
     results = ARCHIVE.parent
     old = {r["input"] for r in read(results / f"remaining{n}.csv") if r["full"] == "halt"}
     old.update(r["input"] for r in read(results / "iterate-proofs.csv"))
@@ -183,7 +187,8 @@ def load(n):
     early = data["total"] - data["residual"] + data["full_counts"][0]
     if early + len(rows) - len(later) != stats["total"]["halt"]:
         raise ValueError("unaccounted positives")
-    if early + len(rows) != {45: 2921437280, 46: 5473058886}[n]:
+    if early + len(rows) != {45: 2921437280, 46: 5473058886,
+                             47: 10231985479, 48: 19198738323}[n]:
         raise ValueError("unexpected total")
     print(n, early, Counter(v for v, _ in rows.values()), file=sys.stderr)
     return rows
