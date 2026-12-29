@@ -256,3 +256,4 @@ Start with the [44-bit problem in Lean 4](../Holdout44.lean) or the [introductor
 200. [A size bound from the cost of replaying a normalization proof](200-bounds.md) uses the finite work of a prover that discards sizes.
 201. [Fourteen 46-bit competitors and an exceptional square](201-appenders.md) bounds fourteen relatives of the winning program.
 202. [A 46-bit nested square beats the listed 48-bit spine](202-nested-square.md) derives two improved 46-bit examples, the winning recurrence and an improved 48-bit lower bound.
+203. [A million exponentiations short](203-square-lean.md) verifies the 46-bit nested square and the listed 48-bit spine in Lean, from their BLC encodings to a tower gap between their full normal-form lengths.
