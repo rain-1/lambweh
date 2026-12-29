@@ -5,7 +5,7 @@ from lift219 import read, blc
 B, R, N, F = -1, -2, -3, -4
 
 
-def run(mode, bits, rounds):
+def run(mode, bits, rounds, analyze=None):
     b = ((((1, (2, 0)),),),)
     f = ((0,(0,0)),) if mode==232 else ((0,(0,((0,b),0))),)
     expected = (((0,((0,b),0)),), f) if mode==232 else (((0,0),),f)
@@ -91,6 +91,9 @@ def run(mode, bits, rounds):
     @cache
     def names(w):
         return sum(names(words[c]) if c>=0 else int(c==N) for c in w)
+
+    if analyze is not None:
+        return analyze(start, words, u, mass, children, names)
 
     beam = [start]
     best = (0,0)

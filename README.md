@@ -1,5 +1,7 @@
 # Lambweh
 
+**[Three full questions left at 47 bits](reports/257-frontiers.md)** · [The fourteen-step copier invariant](reports/256-copier.md) settles 232. [Open list](results/round219/remaining47_257.csv) · [Replay](replay257.sh)
+
 **[Six full questions left at 47 bits](reports/252-frontiers.md)** · Eight new divergence proofs including [unbounded arities](reports/250-heads.md). [A common machine for 232 and 547](reports/251-reverse.md) · [Open list](results/round219/remaining47_252.csv) · [Replay](replay252.sh)
 
 **[14 full questions left at 47 bits](reports/247-frontiers.md)** · 11 new decisions including [a hidden Church numeral](reports/244-grade.md#254-a-hidden-church-numeral-with-a-moving-seed) and [two-argument probe synthesis](reports/246-relays.md). [Open list](results/round219/remaining47_247.csv) · [Replay](replay247.sh)

@@ -306,3 +306,8 @@ Start with the [44-bit problem in Lean 4](../Holdout44.lean) or the [introductor
 250. [When the arity grows forever](250-heads.md) proves weak-head divergence for 170 and 264.
 251. [Two copiers inside reverse composition](251-reverse.md) gives a common tree theorem and conditional size bounds for 232 and 547.
 252. [Six full questions left at 47 bits](252-frontiers.md) records eight new full negatives and their 49-bit copies.
+253. [Three countdowns that build a fourth](253-heads.md) settles 527. [Counting a demanded prefix](253b-cost.md) gives a conditional cost bound for 345.
+254. [How many constant binders can a copier swallow?](254-full.md) gives an exponential threshold for 296.
+255. [The price of a neutral separator](255-copy.md) adds lower bounds across branches of 547.
+256. [A fourteen-step induction](256-copier.md) proves full divergence for 232 by computing a repeating language of words.
+257. [Three full questions left at 47 bits](257-frontiers.md) records the six decisions across two widths.
