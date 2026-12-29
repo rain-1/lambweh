@@ -235,3 +235,7 @@ Start with the [44-bit problem in Lean 4](../Holdout44.lean) or the [introductor
 185. [The 44-bit problem as extinction in a forest](185-ternary-extinction.md) gives a finite generation rule, an initial population of 86,355 and an exact weighted offspring count for 44-A.
 186. [The argument that 45-A appends twice](186-append.md) reduces 45-A to one call whose operator and operand both normalize, and exhibits a counterexample to a stronger closure claim.
 187. [Five unused binders and a second iteration problem](187-delayed-composition.md) relates 45-C to a modified 44-A operator, proves a five-binder lower bound and gives an ordered-tree criterion that respects erasure.
+
+## Transferring Church Growth results
+
+188. [Counting binder crossings and sharing head reductions](188-weighted.md) fills all 95 missing cost pairs in the 177-program normalization benchmark. [Exact sizes and step counts](../results/halting/weighted.csv)
