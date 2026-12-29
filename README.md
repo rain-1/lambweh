@@ -1,5 +1,7 @@
 # Lambweh
 
+**[Twelve left at 46 bits, 625 at 49](reports/214-frontiers.md)** · Seven of the [eight runtime powers](reports/212-power.md) have no full normal form. [Symbolic grades](reports/213-grades.md) settle 46 sources across both lengths. [46-bit case 28](reports/213f-words.md) needs at least $2^{4096}$ head steps if it ever returns a lambda. [46-bit list](results/round214/remaining46.csv) · [49-bit list](results/round214/remaining49.csv) · [Replay](replay214.sh)
+
 **[1,323 more 49-bit decisions](reports/211-runtime49.md)** · Seven programs manufacture numerals at runtime. [Six bits buy another level of iteration](reports/210-iterate49.md), and [one operand survives every erasure](reports/208b-doubling.md). All 76 new normalizers fall below Melo. [688 open programs](results/runtime49/remaining.csv) · [Full ledger](results/runtime49/ledger.csv) · [Replay](reports/211-runtime49.md#replay)
 
 **[Ranking the 47–49-bit archives](reports/207-archive.md)** · A [47-bit tree](reports/205-archive48.md) beats the listed 48-bit spine, and a [48-bit numeral](reports/205b-odd.md) beats its fifteen-copy relative. The [49-bit audit](reports/206-benchmark49.md) finds no larger answer than Melo's. [131 additional decisions](results/archive47/decisions.csv) · [Reproduce the comparison](reports/207-archive.md#replay)
