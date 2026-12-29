@@ -1,5 +1,7 @@
 # Lambweh
 
+**[Nine full questions left at 46 bits](reports/218-frontiers.md)** · Cases [6](reports/215-six.md), [11](reports/216-eleven.md) and [28](reports/217-words.md) are solved. The $2^{4096}$ lower bound has become a proof that case 28 never reaches its first lambda. Its [counter proof generalizes to two unbounded lengths](reports/217c-family.md). The three methods settle 589 inputs across five panels. [Nine open programs](results/round218/remaining46.csv) · [Replay](replay218.sh)
+
 **[Twelve left at 46 bits, 625 at 49](reports/214-frontiers.md)** · Seven of the [eight runtime powers](reports/212-power.md) have no full normal form. [Symbolic grades](reports/213-grades.md) settle 46 sources across both lengths. [46-bit case 28](reports/213f-words.md) needs at least $2^{4096}$ head steps if it ever returns a lambda. [46-bit list](results/round214/remaining46.csv) · [49-bit list](results/round214/remaining49.csv) · [Replay](replay214.sh)
 
 **[1,323 more 49-bit decisions](reports/211-runtime49.md)** · Seven programs manufacture numerals at runtime. [Six bits buy another level of iteration](reports/210-iterate49.md), and [one operand survives every erasure](reports/208b-doubling.md). All 76 new normalizers fall below Melo. [688 open programs](results/runtime49/remaining.csv) · [Full ledger](results/runtime49/ledger.csv) · [Replay](reports/211-runtime49.md#replay)
