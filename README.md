@@ -1,5 +1,7 @@
 # Lambweh
 
+**[Fourteen decisions at 47 bits](reports/232-frontiers.md)** · [Two new normalizers](reports/230-grade.md) belong to an infinite family. [Identity probes](reports/231-probes.md) and [a table of forward pointers](reports/231b-pointers.md) expose hidden divergence. The new methods settle 78 sources across four widths. [74 remaining](results/round219/remaining47_232.csv) · [Replay](replay232.sh)
+
 **[Five full questions left at 46 bits](reports/227-frontiers.md)** · Case [3](reports/226-three.md) implements strict comparison. Case [14](reports/225-full.md) counts down twice in binary on an infinite branch. Case [32](reports/224-relay.md) needs at least 323,076,126 head contractions if it returns. [Five programs](results/round219/remaining46_227.csv) · [Replay](replay227.sh)
 
 **[Seven open at 46 bits, 88 at 47](reports/223-frontiers.md)** · Cases [5](reports/221-full.md) and [7](reports/220-heads.md) diverge at different stages. [Two families and sharper grades](reports/222-search.md) settle ten 47-bit programs. [The largest of fourteen recovered normalizers](reports/219-scores.md) falls between towers of six and seven twos. [46-bit list](results/round219/remaining46.csv) · [47-bit list](results/round219/remaining47.csv) · [Replay](replay223.sh)

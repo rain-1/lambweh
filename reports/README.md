@@ -281,3 +281,8 @@ Start with the [44-bit problem in Lean 4](../Holdout44.lean) or the [introductor
 225. [A binary countdown on an infinite branch](225-full.md) solves case 14 with gaps of 3, 7, 15, 31 and beyond.
 226. [A comparison test inside a diverger](226-three.md) proves that case 3 never returns a lambda.
 227. [Five full questions left at 46 bits](227-frontiers.md) projects recurring calls onto the arguments that matter and tests two divergence families through 50 bits.
+228. [Three live arguments in a composition machine](228-heads.md) solves 47-bit rows 120 and 559.
+229. [One copy suffices for the countdown](229-full.md) resolves row 25 and two larger relatives.
+230. [Two pairs of 47-bit questions](230-grade.md) proves full normalization for every application tree of a single operator and identifies a common reduct for two open programs.
+231. [Seven divergers from two tests on an operator](231-probes.md) develops identity probes and exponential cancellation thresholds. [A table whose numbers point to returns](231b-pointers.md) resolves rows 474 and 476.
+232. [Fourteen decisions at 47 bits](232-frontiers.md) brings the list to [74](../results/round219/remaining47_232.csv) and tests the methods through 50 bits.
