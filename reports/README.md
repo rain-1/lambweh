@@ -311,3 +311,4 @@ Start with the [44-bit problem in Lean 4](../Holdout44.lean) or the [introductor
 255. [The price of a neutral separator](255-copy.md) adds lower bounds across branches of 547.
 256. [A fourteen-step induction](256-copier.md) proves full divergence for 232 by computing a repeating language of words.
 257. [Three full questions left at 47 bits](257-frontiers.md) records the six decisions across two widths.
+258. [BBλ through 50 bits](258-scoreboard.md) tabulates full holdouts and leading witnesses, and scores a third copy of the nested square.
