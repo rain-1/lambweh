@@ -1,5 +1,7 @@
 # Lambweh
 
+**[25 full questions left at 47 bits](reports/242-frontiers.md)** · 21 new divergence proofs including [a synthesized comparison table](reports/241-probes.md) and [binary subtraction](reports/240-heads.md#504-binary-subtraction-by-constant-wrappers). [Remaining programs](results/round219/remaining47_242.csv) · [Replay](replay242.sh)
+
 **[46 full questions left at 47 bits](reports/237-frontiers.md)** · 28 new decisions including [fourteen operator proofs](reports/236-tables.md) and four normalizers. [Remaining programs](results/round219/remaining47_237.csv) · [Replay](replay237.sh)
 
 **[Fourteen decisions at 47 bits](reports/232-frontiers.md)** · [Two new normalizers](reports/230-grade.md) belong to an infinite family. [Identity probes](reports/231-probes.md) and [a table of forward pointers](reports/231b-pointers.md) expose hidden divergence. The new methods settle 78 sources across four widths. [74 remaining](results/round219/remaining47_232.csv) · [Replay](replay232.sh)

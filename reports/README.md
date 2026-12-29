@@ -291,3 +291,8 @@ Start with the [44-bit problem in Lean 4](../Holdout44.lean) or the [introductor
 235. [Two composition pumps](235-grade.md) finds a witness under 149 openings in row 548.
 236. [Tables of operator answers](236-tables.md) and [the order of the waiting arguments](236a-lists.md) prove fourteen weak-head divergences.
 237. [Forty-six full questions left at 47 bits](237-frontiers.md) records 28 decisions there and 35 at larger widths.
+238. [Three ladders of growing wrappers](238-full.md), [two word obstructions](238b-words.md) and [a hereditary subterm](238c-ladder.md) exclude six 47-bit normal forms.
+239. [Reading a composition word backwards](239-grade.md) covers two suffix proofs, an infinite rigid branch and a doubling law.
+240. [Five ways to renew a square root, and binary subtraction](240-heads.md) proves six weak-head divergences.
+241. [Synthesizing a comparison](241-probes.md) tests sixteen candidate tables by induction. [How many operands are enough?](241b-stacks.md) derives two stack grammars.
+242. [Twenty-five full questions left at 47 bits](242-frontiers.md) records 21 decisions there and another 33 across larger widths.
