@@ -277,3 +277,7 @@ Start with the [44-bit problem in Lean 4](../Holdout44.lean) or the [introductor
 221. [A diverging combinator language with only two live arguments](221-full.md) solves case 5 even though an instruction can consume ten arguments.
 222. [Constant towers and a self-applying triangle](222-search.md) proves two infinite families divergent and tests two grade improvements independently.
 223. [Seven left at 46 bits, 88 at 47](223-frontiers.md) reconciles both panels and transfers 19 decisions to 49 bits.
+224. [A hundred thousand returns through a stack of templates](224-relay.md) gives a lower bound for case 32 using 38 of the 846 returned operands.
+225. [A binary countdown on an infinite branch](225-full.md) solves case 14 with gaps of 3, 7, 15, 31 and beyond.
+226. [A comparison test inside a diverger](226-three.md) proves that case 3 never returns a lambda.
+227. [Five full questions left at 46 bits](227-frontiers.md) projects recurring calls onto the arguments that matter and tests two divergence families through 50 bits.
