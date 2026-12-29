@@ -296,3 +296,8 @@ Start with the [44-bit problem in Lean 4](../Holdout44.lean) or the [introductor
 240. [Five ways to renew a square root, and binary subtraction](240-heads.md) proves six weak-head divergences.
 241. [Synthesizing a comparison](241-probes.md) tests sixteen candidate tables by induction. [How many operands are enough?](241b-stacks.md) derives two stack grammars.
 242. [Twenty-five full questions left at 47 bits](242-frontiers.md) records 21 decisions there and another 33 across larger widths.
+243. [Erasure that protects the next call](243-full.md) and [a countdown that builds its own successor](243b-extra.md) settle 177, 322 and 338.
+244. [Counters and neutral towers](244-grade.md) finds a normalizer at 254 and excludes three other programs.
+245. [A wrapper that forgets its own parameter](245-heads.md) settles 333 and studies a growing stack in 170 and 264.
+246. [An argument may arrive with more arguments](246-relays.md) generalizes the probe search to two-argument operators. [A forbidden product](246b-product.md) solves 394.
+247. [Fourteen full questions left at 47 bits](247-frontiers.md) records eleven new answers there and 21 more at larger widths.

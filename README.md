@@ -1,5 +1,7 @@
 # Lambweh
 
+**[14 full questions left at 47 bits](reports/247-frontiers.md)** · 11 new decisions including [a hidden Church numeral](reports/244-grade.md#254-a-hidden-church-numeral-with-a-moving-seed) and [two-argument probe synthesis](reports/246-relays.md). [Open list](results/round219/remaining47_247.csv) · [Replay](replay247.sh)
+
 **[25 full questions left at 47 bits](reports/242-frontiers.md)** · 21 new divergence proofs including [a synthesized comparison table](reports/241-probes.md) and [binary subtraction](reports/240-heads.md#504-binary-subtraction-by-constant-wrappers). [Remaining programs](results/round219/remaining47_242.csv) · [Replay](replay242.sh)
 
 **[46 full questions left at 47 bits](reports/237-frontiers.md)** · 28 new decisions including [fourteen operator proofs](reports/236-tables.md) and four normalizers. [Remaining programs](results/round219/remaining47_237.csv) · [Replay](replay237.sh)
