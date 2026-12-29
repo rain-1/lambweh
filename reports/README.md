@@ -286,3 +286,8 @@ Start with the [44-bit problem in Lean 4](../Holdout44.lean) or the [introductor
 230. [Two pairs of 47-bit questions](230-grade.md) proves full normalization for every application tree of a single operator and identifies a common reduct for two open programs.
 231. [Seven divergers from two tests on an operator](231-probes.md) develops identity probes and exponential cancellation thresholds. [A table whose numbers point to returns](231b-pointers.md) resolves rows 474 and 476.
 232. [Fourteen decisions at 47 bits](232-frontiers.md) brings the list to [74](../results/round219/remaining47_232.csv) and tests the methods through 50 bits.
+233. [Five infinite climbs](233-heads.md) and [a normalization proof by words](233b-word.md) resolve six 47-bit programs.
+234. [Constant resets turn application into arithmetic](234-full.md) prices three normal forms. [Three infinite descents](234b-extra.md) rule out three others.
+235. [Two composition pumps](235-grade.md) finds a witness under 149 openings in row 548.
+236. [Tables of operator answers](236-tables.md) and [the order of the waiting arguments](236a-lists.md) prove fourteen weak-head divergences.
+237. [Forty-six full questions left at 47 bits](237-frontiers.md) records 28 decisions there and 35 at larger widths.
