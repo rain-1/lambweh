@@ -144,8 +144,8 @@ def later_answers(n):
 
 def positive_sets(n):
     # Positive contributions to the archived reconciliation, as in lookup.Index.
-    if n in (47, 48):
-        # No positive transfers at either length, checked against totals in load().
+    if n in (47, 48, 50):
+        # No positive transfers at these lengths, checked against totals in load().
         return set(), later_answers(n)
     results = ARCHIVE.parent
     old = {r["input"] for r in read(results / f"remaining{n}.csv") if r["full"] == "halt"}
@@ -188,7 +188,7 @@ def load(n):
     if early + len(rows) - len(later) != stats["total"]["halt"]:
         raise ValueError("unaccounted positives")
     if early + len(rows) != {45: 2921437280, 46: 5473058886,
-                             47: 10231985479, 48: 19198738323}[n]:
+                             47: 10231985479, 48: 19198738323, 50: 67618482988}[n]:
         raise ValueError("unexpected total")
     print(n, early, Counter(v for v, _ in rows.values()), file=sys.stderr)
     return rows

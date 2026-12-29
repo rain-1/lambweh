@@ -1,4 +1,4 @@
-"""Shortlist hard-to-price normalizers at 47 and 48 bits. See note 204."""
+"""Shortlist hard-to-price normalizers at 47, 48 and 50 bits. See notes 204 and 259."""
 import argparse
 from collections import Counter
 from functools import cache
@@ -222,11 +222,13 @@ def church(root, widths):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("bits", type=int, nargs="+", choices=(47, 48))
+    parser.add_argument("bits", type=int, nargs="+", choices=(47, 48, 50))
     parser.add_argument("-j", type=int, default=2)
     parser.add_argument("--church", type=Path, help="replay and transfer Church Growth decisions instead")
     args = parser.parse_args()
     if args.church:
+        if 50 in args.bits:
+            parser.error("--church only supports 47 and 48 bits")
         return church(args.church, args.bits)
     sys.setrecursionlimit(20000)
     out = csv.writer(sys.stdout, lineterminator="\n")

@@ -83,9 +83,9 @@ def literal(t):
     return not isinstance(t, int) and (t in NUMERALS or any(map(literal, t)))
 
 
-def later():
+def later(n=49):
     """Positive evidence only, for full questions originally left open."""
-    rows = {r["input"]: r for r in read(RESULTS / "sweep/open49.csv")
+    rows = {r["input"]: r for r in read(RESULTS / f"sweep/open{n}.csv")
             if r["full"] == "unknown"}
     thin = RESULTS / "thin"
     goals = set()
@@ -95,7 +95,7 @@ def later():
                 if m == "full" and v == "halt":
                     goals.add(g)
     out = {b for b, r in rows.items() if r["full_goal"] in goals}
-    for b, m, v, *_ in map(str.split, (thin / "eta49.txt").read_text().splitlines()):
+    for b, m, v, *_ in map(str.split, (thin / f"eta{n}.txt").read_text().splitlines()):
         if m == "full" and v == "halt":
             out.add(b)
     for folder in ("swarm", "intersections", "ranks", "compressed", "parameterized",
@@ -104,7 +104,7 @@ def later():
         for r in read(RESULTS / folder / "decisions.csv"):
             if r["mode"] == "full" and r["verdict"] == "halt" and r["input"] in rows:
                 out.add(r["input"])
-    require(out <= rows.keys() and len(out) == 7564, len(out))
+    require(out <= rows.keys() and len(out) == {49:7564, 50:16853}[n], len(out))
     return out
 
 

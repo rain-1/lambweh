@@ -1,5 +1,7 @@
 # Lambweh
 
+**[The triple square leads the 50-bit archive](reports/263-ranking.md)** · 67,618,483,069 classified normalizers compared. [125 new decisions at 48 and 50 bits](results/archive50/hits.csv) · [Open list at 50](results/archive50/remaining50.csv) · [Replay](replay263.sh)
+
 **[Three full questions left at 47 bits](reports/257-frontiers.md)** · [The fourteen-step copier invariant](reports/256-copier.md) settles 232. [Open list](results/round219/remaining47_257.csv) · [Replay](replay257.sh)
 
 **[Six full questions left at 47 bits](reports/252-frontiers.md)** · Eight new divergence proofs including [unbounded arities](reports/250-heads.md). [A common machine for 232 and 547](reports/251-reverse.md) · [Open list](results/round219/remaining47_252.csv) · [Replay](replay252.sh)

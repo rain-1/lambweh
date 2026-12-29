@@ -312,3 +312,8 @@ Start with the [44-bit problem in Lean 4](../Holdout44.lean) or the [introductor
 256. [A fourteen-step induction](256-copier.md) proves full divergence for 232 by computing a repeating language of words.
 257. [Three full questions left at 47 bits](257-frontiers.md) records the six decisions across two widths.
 258. [BBλ through 50 bits](258-scoreboard.md) tabulates full holdouts and leading witnesses, and scores a third copy of the nested square.
+259. [From 67 billion normalizers to 1,483 candidates](259-archive.md) reconstructs the 50-bit positive archive.
+260. [Three nested loops, a changed binder and a self-reproducing stack](260-search.md) bounds deeper inductions and detects weak-head divergence.
+261. [One winner in the 50-bit positive archive](261-bounds.md) ranks the full shortlist.
+262. [When doubling both arguments still terminates](262-words.md) proves a word termination criterion and shows why a third copy of F never returns.
+263. [The triple square leads the 50-bit archive](263-ranking.md) incorporates 125 decisions at 48 and 50 bits and updates the scoreboard.
