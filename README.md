@@ -1,5 +1,7 @@
 # Lambweh
 
+**[Seven open at 46 bits, 88 at 47](reports/223-frontiers.md)** · Cases [5](reports/221-full.md) and [7](reports/220-heads.md) diverge at different stages. [Two families and sharper grades](reports/222-search.md) settle ten 47-bit programs. [The largest of fourteen recovered normalizers](reports/219-scores.md) falls between towers of six and seven twos. [46-bit list](results/round219/remaining46.csv) · [47-bit list](results/round219/remaining47.csv) · [Replay](replay223.sh)
+
 **[Nine full questions left at 46 bits](reports/218-frontiers.md)** · Cases [6](reports/215-six.md), [11](reports/216-eleven.md) and [28](reports/217-words.md) are solved. The $2^{4096}$ lower bound has become a proof that case 28 never reaches its first lambda. Its [counter proof generalizes to two unbounded lengths](reports/217c-family.md). The three methods settle 589 inputs across five panels. [Nine open programs](results/round218/remaining46.csv) · [Replay](replay218.sh)
 
 **[Twelve left at 46 bits, 625 at 49](reports/214-frontiers.md)** · Seven of the [eight runtime powers](reports/212-power.md) have no full normal form. [Symbolic grades](reports/213-grades.md) settle 46 sources across both lengths. [46-bit case 28](reports/213f-words.md) needs at least $2^{4096}$ head steps if it ever returns a lambda. [46-bit list](results/round214/remaining46.csv) · [49-bit list](results/round214/remaining49.csv) · [Replay](replay214.sh)

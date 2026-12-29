@@ -272,3 +272,8 @@ Start with the [44-bit problem in Lean 4](../Holdout44.lean) or the [introductor
 216. [Eleven falls to five grade calculations](216-eleven.md) interleaves local reduction with inference of symbolic bounds.
 217. [A computation longer than $2^{4096}$ that never returns](217-words.md) proves weak-head divergence of case 28 using [a finite counter test](217a-counters.md), [a parity switch](217b-algebra.md) and [a regular language of successful proofs](217c-family.md).
 218. [Three 46-bit proofs and the programs they also settle](218-frontiers.md) brings the 46-bit list to [nine](../results/round218/remaining46.csv) and tests the methods at 47 through 50 bits.
+219. [Which of the fourteen wins?](219-scores.md) derives an exact cost recurrence for a word that doubles and appends 64 operators at each step.
+220. [A function that renews its own calling convention](220-heads.md) solves case 7 and explains the 857 arguments of case 32.
+221. [A diverging combinator language with only two live arguments](221-full.md) solves case 5 even though an instruction can consume ten arguments.
+222. [Constant towers and a self-applying triangle](222-search.md) proves two infinite families divergent and tests two grade improvements independently.
+223. [Seven left at 46 bits, 88 at 47](223-frontiers.md) reconciles both panels and transfers 19 decisions to 49 bits.
