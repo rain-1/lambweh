@@ -2,7 +2,7 @@
 
 [The original four holdouts in BLC and named lambda notation](../../VERIFICATION.md)
 
-For the new [45-B divergence proof](InfinitePrefix.lean) run `bash formal/census/replay-prefix.sh` from the repository root with Lean 4.37.1 on the path. [Note 184](../../reports/184-infinite-prefix.md) explains the proof and its use with the preceding coverage theorem. The combined results leave only 45-A and 45-C at exactly 45 bits.
+For the [45-A divergence proof](Reachable.lean) and [45-B divergence proof](InfinitePrefix.lean), run `bash formal/census/replay-reachable.sh` from the repository root with Lean 4.37.1 on the path. [Note 189](../../reports/189-reachable.md) explains the argument for 45-A and the two classifier extensions. [Note 184](../../reports/184-infinite-prefix.md) explains the proof for 45-B. Only 45-C remains open at exactly 45 bits.
 
 To check the preceding coverage theorem, start with the 44-bit replay below. Then [extend the replay to 45 bits](#extending-the-replay-to-45-bits) and [check the eight additional proofs](#checking-the-eight). [Note 180](../../reports/180-eight.md) explains the earlier theorem in [Eight.lean](Eight.lean). [Three exceptions](../../results/formal/45/eight/remaining.csv) remained at that stage. [Note 179](../../reports/179-verifying-45.md) and [All45.lean](All45.lean) preserve the earlier 11-exception stage.
 

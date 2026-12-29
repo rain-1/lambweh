@@ -1,6 +1,8 @@
 # Lambweh
 
-**[45-B has no full β-normal form](reports/184-infinite-prefix.md)** · [Lean proof](formal/census/InfinitePrefix.lean) · Each round adds a permanent outer lambda. Run `bash formal/census/replay-prefix.sh` with Lean 4.37.1 to check this decision on its own. [Three cases remain through 45 bits](VERIFICATION.md). Their discrete formulations are [44-A](reports/185-ternary-extinction.md), [45-A](reports/186-append.md) and [45-C](reports/187-delayed-composition.md).
+**[45-A has no full β-normal form](reports/189-reachable.md)** · It reaches weak head in 26 steps. A [Lean proof](formal/census/Reachable.lean) follows a class of arguments that always returns another call. [The automatic prover](reports/190-trees.md) also classifies every application tree of copies of its 31-bit operand. [Only 45-C remains at exactly 45 bits](VERIFICATION.md), with 44-A still open below it. Run `bash formal/census/replay-reachable.sh` with Lean 4.37.1.
+
+**[45-B has no full β-normal form](reports/184-infinite-prefix.md)** · [Lean proof](formal/census/InfinitePrefix.lean) · Each round adds a permanent outer lambda. Run `bash formal/census/replay-prefix.sh` to check this decision on its own.
 
 **[Eight earlier Lean proofs at 45 bits](reports/180-eight.md)** · The previous classifier covered 2,933,097,198 closed 45-bit programs. [Its three exceptions](results/formal/45/eight/remaining.csv) include 45-B. Soundness uses ordinary Lean axioms and coverage uses native evaluation. [Replay](formal/census/README.md#checking-the-eight) · [Five branching calls in the infinite fan](reports/181-five-branches.md) · [Two checked normalization proofs](reports/182-checked-cuts.md) · [Earlier census](reports/179-verifying-45.md)
 

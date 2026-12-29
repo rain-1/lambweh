@@ -239,3 +239,5 @@ Start with the [44-bit problem in Lean 4](../Holdout44.lean) or the [introductor
 ## Transferring Church Growth results
 
 188. [Counting binder crossings and sharing head reductions](188-weighted.md) fills all 95 missing cost pairs in the 177-program normalization benchmark. [Exact sizes and step counts](../results/halting/weighted.csv)
+189. [A class of arguments that always returns another call](189-reachable.md) proves in Lean that 45-A has no full normal form, leaving just 45-C at exactly 45 bits.
+190. [Three survivors among infinitely many trees](190-trees.md) discovers a grammar of reachable arguments and automatically classifies all application trees of a 31-bit leaf.
