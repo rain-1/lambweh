@@ -301,3 +301,8 @@ Start with the [44-bit problem in Lean 4](../Holdout44.lean) or the [introductor
 245. [A wrapper that forgets its own parameter](245-heads.md) settles 333 and studies a growing stack in 170 and 264.
 246. [An argument may arrive with more arguments](246-relays.md) generalizes the probe search to two-argument operators. [A forbidden product](246b-product.md) solves 394.
 247. [Fourteen full questions left at 47 bits](247-frontiers.md) records eleven new answers there and 21 more at larger widths.
+248. [Removing one level from a word of compositions](248-full.md) settles 306 and 202.
+249. [A hidden identity and descending counters](249-grade.md) settles 391 and 258, then a three-generation induction settles 503 and 523.
+250. [When the arity grows forever](250-heads.md) proves weak-head divergence for 170 and 264.
+251. [Two copiers inside reverse composition](251-reverse.md) gives a common tree theorem and conditional size bounds for 232 and 547.
+252. [Six full questions left at 47 bits](252-frontiers.md) records eight new full negatives and their 49-bit copies.
