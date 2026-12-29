@@ -1,0 +1,47 @@
+--- a/crates/limb-cli/src/cmd_prove_blc.rs
++++ b/crates/limb-cli/src/cmd_prove_blc.rs
+@@ -170 +170,36 @@
+-    match prover.prove(tree, opts) {
++    if let Ok(choices) = std::env::var("TIERS") {
++        for tier in choices.split(',') {
++            match tier {
++                "0" => if let Some(cert) = bohm_loop::find_bohm_loop_nodes(tree) { return BlcOutcome::Divergent(Box::new(TreeCert::BohmLoop(cert))); },
++                "1" => if let Some(cert) = counter_loop::find_counter_loop_nodes(tree) { return BlcOutcome::Divergent(Box::new(TreeCert::CounterLoop(cert))); },
++                "2" => if let Some(cert) = pretrap::find_pretrap_nodes(tree, false) { return BlcOutcome::Divergent(Box::new(TreeCert::PreTrap(cert))); },
++                "3" => if let Some(cert) = krivine_pds::find_krivine_pds_nodes(tree) { return BlcOutcome::Divergent(Box::new(TreeCert::KrivinePds(cert))); },
++                "4" => if let Some(cert) = non_erasing_peel::find_non_erasing_peel_nodes(tree) { return BlcOutcome::Divergent(Box::new(TreeCert::NonErasingPeel(cert))); },
++                "5" => if let Some(cert) = limb_prove::indexed_marks::find_indexed_mark_nodes(tree) { return BlcOutcome::Divergent(Box::new(TreeCert::IndexedMark(cert))); },
++                "6" => if let Some(cert) = limb_prove::isolated_pump::prove_isolated_pump_deep(tree) { return BlcOutcome::Divergent(Box::new(TreeCert::IsoPump(cert))); },
++                "7" => if let Some(cert) = endo_classes::prove_endo_nodes(tree) { return BlcOutcome::Normal(Some(cert.cert.wire)); },
++                "8" => if let Some(cert) = demand_norm::prove_demand_norm_nodes(tree, false) { return BlcOutcome::Normal(Some(cert.format_blc(bits))); },
++                "9" => if let Some(cert) = limb_prove::counter_marks_synth::synth_counter_mark_fast_nodes(tree) { return BlcOutcome::Divergent(Box::new(TreeCert::CounterMark(cert))); },
++                "10" => if let Some(cert) = limb_prove::indexed_marks::sat::synth_tag_i_fast_nodes(tree) { return BlcOutcome::Divergent(Box::new(TreeCert::IndexedMark(cert))); },
++                "11" => if let Some(cert) = try_bw_rc3_div(tree, true) { return BlcOutcome::Divergent(Box::new(cert)); },
++                "12" => if let Some(cert) = limb_prove::hole_return::find_hole_return_nodes(tree) { return BlcOutcome::Divergent(Box::new(TreeCert::HoleReturn(cert))); },
++                "13" => if let Some(cert) = limb_prove::patterns::find_pattern_nodes(tree, true) { return BlcOutcome::Divergent(Box::new(TreeCert::Pattern(cert))); },
++                "14" => if let Some(cert) = app_rep_peel::find_app_rep_peel_nodes(tree) { return BlcOutcome::Divergent(Box::new(TreeCert::AppRepPeel(cert))); },
++                "15" => if let Some(cert) = k_conveyor::find_k_conveyor_nodes(tree) { return BlcOutcome::Divergent(Box::new(TreeCert::KConveyor(cert))); },
++                "16" => if let Some(cert) = system_f::prove_system_f_nodes(tree) { return BlcOutcome::Normal(Some(cert.format_blc(bits))); },
++                "17" => if let Some(cert) = k_algebra::prove_k_algebra_nodes(tree) { return BlcOutcome::Normal(Some(cert.format_blc(bits))); },
++                "18" => if let Some(cert) = endo_classes::prove_endo_wide_nodes(tree) { return BlcOutcome::Normal(Some(cert.cert.wire)); },
++                "19" => if let Some(cert) = endo_classes::FULL_CFGS.iter().find_map(|&c| endo_classes::prove_endo_with_config(tree, endo_classes::EndoConfig{limit: c.limit.min(3500),max_pending: c.max_pending.min(700),..c})) { return BlcOutcome::Normal(Some(cert.cert.wire)); },
++                "20" => if let Some(cert) = limb_prove::patterns::find_pattern_nodes(tree, false) { return BlcOutcome::Divergent(Box::new(TreeCert::Pattern(cert))); },
++                "21" => if let Some(cert) = demand_norm::prove_demand_norm_nodes_with_fuel(tree,400000) { return BlcOutcome::Normal(Some(cert.format_blc(bits))); },
++                "22" => if let Some(cert) = pretrap::find_pretrap_deep_only_nodes(tree) { return BlcOutcome::Divergent(Box::new(TreeCert::PreTrap(cert))); },
++                "23" => if let Some(cert) = limb_prove::isolated_pump::prove_isolated_pump_fast(tree) { return BlcOutcome::Divergent(Box::new(TreeCert::IsoPump(cert))); },
++                "24" => if let Some(cert) = limb_prove::indexed_marks::find_indexed_mark_fast_nodes(tree) { return BlcOutcome::Divergent(Box::new(TreeCert::IndexedMark(cert))); },
++                "25" => if let Some(cert) = endo_classes::FULL_CFGS[3..].iter().find_map(|&c| endo_classes::prove_endo_with_config(tree, endo_classes::EndoConfig{limit: c.limit.min(16000),max_pending: c.max_pending.min(2600),..c})) { return BlcOutcome::Normal(Some(cert.cert.wire)); },
++                "26" => if let Some(cert) = demand_norm::prove_demand_norm_nodes_with_fuel(tree,1200000) { return BlcOutcome::Normal(Some(cert.format_blc(bits))); },
++                _ => panic!("bad tier")
++            }
++        }
++        return BlcOutcome::Open;
++    }
++    match prover.prove_fast_peel(tree, opts) {
+@@ -197,0 +233 @@
++            if !opts.deep { return BlcOutcome::Open; }
+--- a/crates/limb-prove/src/krivine_pds.rs
++++ b/crates/limb-prove/src/krivine_pds.rs
+@@ -688 +688 @@
+-        used_states.insert(clo_to_state[&old]);
++        used_states.insert(*clo_to_state.get(&old)?);

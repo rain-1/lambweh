@@ -1,5 +1,7 @@
 # Lambweh
 
+**[1,323 more 49-bit decisions](reports/211-runtime49.md)** · Seven programs manufacture numerals at runtime. [Six bits buy another level of iteration](reports/210-iterate49.md), and [one operand survives every erasure](reports/208b-doubling.md). All 76 new normalizers fall below Melo. [688 open programs](results/runtime49/remaining.csv) · [Full ledger](results/runtime49/ledger.csv) · [Replay](reports/211-runtime49.md#replay)
+
 **[Ranking the 47–49-bit archives](reports/207-archive.md)** · A [47-bit tree](reports/205-archive48.md) beats the listed 48-bit spine, and a [48-bit numeral](reports/205b-odd.md) beats its fifteen-copy relative. The [49-bit audit](reports/206-benchmark49.md) finds no larger answer than Melo's. [131 additional decisions](results/archive47/decisions.csv) · [Reproduce the comparison](reports/207-archive.md#replay)
 
 **[Lean proof of a larger output in 46 bits](reports/203-square-lean.md)** · Start with the listed 48-bit program’s entire normal-form length and replace it by two raised to that power a million times. The 46-bit output still wins. [Lean theorems](formal/square/Comparison.lean) · [Replay](formal/square/replay.sh) · One unused binder also improves the concrete 48-bit entry at exactly 48 bits.
