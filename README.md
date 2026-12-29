@@ -1,5 +1,7 @@
 # Lambweh
 
+**[New leaders at 48 and 50 bits](reports/269-literals.md)** · Row 404 and its padded copy overtake both previous leaders. [Growth proof](reports/264b-melo.md) · [Automatic discovery](reports/264c-discovery.md) · [39 decisions](results/archive50/hits269.csv) · [Replay](round269.py)
+
 **[The triple square leads the 50-bit archive](reports/263-ranking.md)** · 67,618,483,069 classified normalizers compared. [125 new decisions at 48 and 50 bits](results/archive50/hits.csv) · [Open list at 50](results/archive50/remaining50.csv) · [Replay](replay263.sh)
 
 **[Three full questions left at 47 bits](reports/257-frontiers.md)** · [The fourteen-step copier invariant](reports/256-copier.md) settles 232. [Open list](results/round219/remaining47_257.csv) · [Replay](replay257.sh)

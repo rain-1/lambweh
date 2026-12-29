@@ -317,3 +317,9 @@ Start with the [44-bit problem in Lean 4](../Holdout44.lean) or the [introductor
 261. [One winner in the 50-bit positive archive](261-bounds.md) ranks the full shortlist.
 262. [When doubling both arguments still terminates](262-words.md) proves a word termination criterion and shows why a third copy of F never returns.
 263. [The triple square leads the 50-bit archive](263-ranking.md) incorporates 125 decisions at 48 and 50 bits and updates the scoreboard.
+264. [A period-four theorem for a tower of operators](264-binary.md) proves normalization of 48-bit row 404 and its even-seed family. [The growth comparison](264b-melo.md) proves a lower bound of 32,768 hierarchy levels. [Discovering the period](264c-discovery.md) reconstructs the table from the application equation.
+265. [Adding indices by discarding arguments](265-constants.md) solves nine cases at 50 bits. [Four recursive classes](265b-classes.md) exclude a normal form for 48-bit row 717.
+266. [How many operands does the next block need?](266-blocks.md) distinguishes two forms of divergence by demand.
+267. [Three applications turn feedback back into a numeral](267-cycle.md) gives an exact recurrence for another 48-bit challenger.
+268. [Three ways to hide a return in a list of operands](268-pushers.md) proves a multiset termination rule and three weak-head negatives.
+269. [Row 404 changes the leaders at 48 and 50 bits](269-literals.md) settles the last literal-numeral cases and updates the scoreboard.
