@@ -241,3 +241,18 @@ Start with the [44-bit problem in Lean 4](../Holdout44.lean) or the [introductor
 188. [Counting binder crossings and sharing head reductions](188-weighted.md) fills all 95 missing cost pairs in the 177-program normalization benchmark. [Exact sizes and step counts](../results/halting/weighted.csv)
 189. [A class of arguments that always returns another call](189-reachable.md) proves in Lean that 45-A has no full normal form, leaving just 45-C at exactly 45 bits.
 190. [Three survivors among infinitely many trees](190-trees.md) discovers a grammar of reachable arguments and automatically classifies all application trees of a 31-bit leaf.
+
+## Full normalization at 46 bits and three size comparisons
+
+191. [Two selectors force each other to keep moving](191-selectors.md) classifies every application tree of an erasing leaf and solves two 46-bit programs.
+192. [The unique leader among known 44-bit normalizers](192-score44.md) compares 1,567,074,167 programs with a single four-copy spine.
+193. [A box remembers the previous word](193-boxes.md) proves that a visible or once-buried letter keeps the head computation alive.
+194. [Two lengths, one multiplied by three and one by seven](194-box-clocks.md) preserves a suffix through a growing composition.
+195. [Two permanent binders per round](195-prefix.md) finds a cancellation law that builds arbitrarily long lambda prefixes.
+196. [Nineteen full-normalization questions at exactly 46 bits](196-frontier46.md) joins the two searches and replays 92 Limb certificates. [Open inputs](../results/reconcile46/full46.csv)
+197. [Scoring the classified normalizers at 44, 45 and 46 bits](197-audit.md) gives the three winners and accounts for every classified positive source.
+198. [Three unboxings and an argument that must be used](198-box-stack.md) proves weak-head divergence for specialist row 22.
+199. [Putting a size on the two rigid-cut proofs](199-score-cuts.md) charges a hidden block by how much it can multiply its future operand.
+200. [A size bound from the cost of replaying a normalization proof](200-bounds.md) uses the finite work of a prover that discards sizes.
+201. [Fourteen 46-bit competitors and an exceptional square](201-appenders.md) bounds fourteen relatives of the winning program.
+202. [A 46-bit nested square beats the listed 48-bit spine](202-nested-square.md) derives two improved 46-bit examples, the winning recurrence and an improved 48-bit lower bound.

@@ -1,5 +1,7 @@
 # Lambweh
 
+**[A 46-bit nested square beats the listed 48-bit spine](reports/202-nested-square.md)** · The [size audit at 44, 45 and 46 bits](reports/197-audit.md) finds a unique winner at each exact length among the classified normalizers. The [46-bit search](reports/196-frontier46.md) reduces 33 specialist cases to [19 open programs](results/reconcile46/full46.csv). The ranking uses computer-assisted mathematics. Limb’s Lean verifier covers 92 individual decisions in the 46-bit batch.
+
 **[45-A has no full β-normal form](reports/189-reachable.md)** · It reaches weak head in 26 steps. A [Lean proof](formal/census/Reachable.lean) follows a class of arguments that always returns another call. [The automatic prover](reports/190-trees.md) also classifies every application tree of copies of its 31-bit operand. [Only 45-C remains at exactly 45 bits](VERIFICATION.md), with 44-A still open below it. Run `bash formal/census/replay-reachable.sh` with Lean 4.37.1.
 
 **[45-B has no full β-normal form](reports/184-infinite-prefix.md)** · [Lean proof](formal/census/InfinitePrefix.lean) · Each round adds a permanent outer lambda. Run `bash formal/census/replay-prefix.sh` to check this decision on its own.
