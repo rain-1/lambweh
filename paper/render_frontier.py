@@ -44,8 +44,8 @@ def check_tables():
               "λ" if r["head"]=="halt" else "Open"] for r in open_cases if int(r["bits"])<=47]
     if cells(1)!=short:
         raise ValueError("Small frontier disagrees with holdouts.csv")
-    if [(r[0],r[2]) for r in cells(2)]!=[(r["bits"],r["leader"]) for r in sizes]:
-        raise ValueError("Leader encodings disagree with sizes.csv")
+    if [(r[0],r[1],r[4]) for r in cells(2)]!=[(r["bits"],f"{int(r['open']):,}",r["leader"]) for r in sizes]:
+        raise ValueError("Champion table counts or encodings disagree with sizes.csv")
 
 
 check_tables()

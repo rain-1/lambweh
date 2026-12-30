@@ -60,15 +60,17 @@ Both expose a lambda after exactly 16 head contractions. The first leads to an [
 
 Let N(t) count the bits in the full β-normal form of t, without η contraction or sharing. Confluence makes N well-defined wherever a normal form exists. BBλ(n) is the largest such score for a closed input of exactly n bits. We follow the [Busy Beaver Wiki convention](https://wiki.bbchallenge.org/wiki/Lambda_Calculus#Champions). A **classified leader** is a maximum over the sources already known to normalize. Every row below is a lower bound for the unrestricted problem.
 
-| Bits | Leader | Binary lambda calculus |
-|---:|---|---|
-| 44 | Four copies of L | 01000101011010101000010110000001110011101010 |
-| 45 | Padded mxdys | 000100011010000110000101100000011100111010110 |
-| 46 | Nested square P | 0100011010000101100001011000000111001110101010 |
-| 47 | 50_ft_lock W | 01000101101010000001011001101100000011100111010 |
-| 48 | Row 404, R | 010001011010100000010101110000001110011101010110 |
-| 49 | Gustavo Melo M | 0100011010000110011000000101101100000011100111010 |
-| 50 | Padded R | 00010001011010100000010101110000001110011101010110 |
+| Bits | Open | Leader | Status | Binary lambda calculus |
+|---:|---:|---|---|---|
+| 44 | 1 | Four copies of L | Prior | 01000101011010101000010110000001110011101010 |
+| 45 | 1 | Padded mxdys | Prior | 000100011010000110000101100000011100111010110 |
+| 46 | 5 | Nested square P | New | 0100011010000101100001011000000111001110101010 |
+| 47 | 3 | 50_ft_lock W | Prior | 01000101101010000001011001101100000011100111010 |
+| 48 | 888 | Row 404, R | New | 010001011010100000010101110000001110011101010110 |
+| 49 | 489 | Gustavo Melo M | Prior | 0100011010000110011000000101101100000011100111010 |
+| 50 | 3,868 | Padded R | New (pad) | 00010001011010100000010101110000001110011101010110 |
+
+**New** marks leaders found in the Lambweh archive search. **New (pad)** uses the 48-bit discovery with one unused outer binder. **Prior** marks earlier benchmarks.
 
 ### One new program changes two rows
 
