@@ -58,3 +58,20 @@ The prefix `00` adds a lambda whose variable never occurs. The closed body norma
 [Updated ranking and inequalities](reports/269-literals.md) · [Full paper](paper/frontier.md) · [PDF](output/pdf/lambweh-frontier.pdf)
 
 The 46-bit comparisons are formalized in Lean. The 48- and 50-bit results use mathematical proofs with computational checks. Under an *at most* budget, 50_ft_lock's 47-bit and Gustavo Melo's 49-bit programs still lead the classified field at 48 and 50 bits respectively.
+
+## Remaining holdouts through 50 bits
+
+The Lambweh census has no open cases through 43 bits and just **ten through 47 bits**. Each row counts programs of exactly that length. The last two columns split the full-normalization holdouts according to whether evaluation has exposed an outer lambda. Reduction beneath that lambda may still diverge.
+
+[All 5,255 open programs in BLC](results/paper270/holdouts.csv) · [Census by size](results/paper270/sizes.csv) · [Reconciliation checks](frontier270.py)
+
+| Bits | Full normalization open | Reached weak head | Weak head open |
+|---:|---:|---:|---:|
+| 44 | 1 | 1 | 0 |
+| 45 | 1 | 1 | 0 |
+| 46 | 5 | 4 | 1 |
+| 47 | 3 | 2 | 1 |
+| 48 | 888 | 489 | 399 |
+| 49 | 489 | 280 | 209 |
+| 50 | 3,868 | 2,378 | 1,490 |
+| **Total** | **5,255** | **3,155** | **2,100** |
