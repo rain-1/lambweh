@@ -57,7 +57,7 @@ The prefix `00` adds a lambda whose variable never occurs. The closed body norma
 
 [Updated ranking and inequalities](reports/269-literals.md) · [Full paper](paper/frontier.md) · [PDF](output/pdf/lambweh-frontier.pdf)
 
-The 46-bit comparisons are formalized in Lean. The 48- and 50-bit results use mathematical proofs with computational checks. Under an *at most* budget, 50_ft_lock's 47-bit and Gustavo Melo's 49-bit programs still lead the classified field at 48 and 50 bits respectively.
+Lean checks the [46-bit comparisons](formal/square/Comparison.lean) and now also [the two record programs, their normalization, the lower bound and strict comparisons at 48 and 50 bits](formal/period/Record.lean). See the [proof guide](reports/272-period.md) and [replay script](formal/period/replay.sh). The whole-archive rankings are separate, computer-assisted arguments. Under an *at most* budget, 50_ft_lock's 47-bit and Gustavo Melo's 49-bit programs still lead the classified field at 48 and 50 bits respectively.
 
 ## Remaining holdouts through 50 bits
 

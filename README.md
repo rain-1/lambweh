@@ -1,5 +1,9 @@
 # Lambweh
 
+**[The 48- and 50-bit comparisons in Lean](reports/272-period.md)** · [Record programs](bblambda-46-48-50.md) · [Theorems](formal/period/Record.lean) · [Replay](formal/period/replay.sh)
+
+**[Swapping two arguments reverses the order at four copies](reports/271-crossing.md)** · [Why the seventh copy fails](reports/271b-loop.md) · [Mixed trees](reports/271-mixed.md) · [Why almost all large mixed trees diverge under full normalization](reports/273-density.md)
+
 **[Holdouts and champions in binary lambda calculus](output/pdf/lambweh-frontier.pdf)** · Working paper through 50 bits. [Read online](paper/frontier.md) · [5,255 open inputs](results/paper270/holdouts.csv) · [Counts and leaders](results/paper270/sizes.csv)
 
 **[New leaders at 48 and 50 bits](reports/269-literals.md)** · Row 404 and its padded copy overtake both previous leaders. [Growth proof](reports/264b-melo.md) · [Automatic discovery](reports/264c-discovery.md) · [39 decisions](results/archive50/hits269.csv) · [Replay](round269.py)

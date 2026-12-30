@@ -1,5 +1,7 @@
 # Holdouts and champions in binary lambda calculus
 
+**After publication.** [The Lean proof guide](../reports/272-period.md) extends Section 17 with full normalization and lower bounds for the 48- and 50-bit leaders, the former triple-square leader and the comparisons between them. The paper retains its original snapshot.
+
 [Read the paper](../output/pdf/lambweh-frontier.pdf) · [Editable Markdown](frontier.md) · [Open inputs](../results/paper270/holdouts.csv) · [Counts and leaders](../results/paper270/sizes.csv)
 
 This working paper covers the census through 50 bits after round 269. It gives the ten remaining open inputs through 47 bits, derives the leaders’ scores and shows how a period-four table changed two rankings. Section 17 links to the Lean declarations and explains their scope. Section 18 gives the replay commands.
