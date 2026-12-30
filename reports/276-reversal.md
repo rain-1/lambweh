@@ -1,5 +1,7 @@
 # 276. Three applications per diagonal
 
+**Update.** [Note 278](278-champion.md) proves the exact numerical domain in Lean. Combined with the bounds below it gives the precise depth at every cutoff from six onward.
+
 Here is the 32-bit program from [the minimum argument](274-tiny.md).
 
 ~~~text
@@ -73,7 +75,7 @@ $$
 
 Put $t=G_{p-1}^{[n-1]}(2)$. One $G_{p-1}$ call from two covers $B^2$, since $G_{p-2}(2)\ge p+2$ and $G_{p-1}(2)=G_{p-2}(G_{p-2}(2))$. Each of the $n-2$ subsequent single actions has a lower operand. Hence **before supplying M** we have height at most $p-2$ and padded weight at most t.
 
-One more $G_{p-1}$ call is available. It gives **t** calls to $G_{p-2}$ from two. Write $K=G_{p-2}$. Spend n calls reaching $B^2$. If the state is numerical, supplying M costs at most one K call. Otherwise its weight is at most $t/B$, so supplying M takes at most $t/B$ calls of K, by the single action lemma starting from M. Any positive height left is now at most $p-3$.
+One more $G_{p-1}$ call is available. It gives **t** calls to $G_{p-2}$ from two. Write $K=G_{p-2}$. Spend n calls reaching $B^2$. If the state is numerical, its weight w might exceed $B^2$. Spend at most $\lfloor t/B\rfloor$ further K calls to reach w, since $w\le t/B$ and each call increases the argument. One more K call then covers $B n^w$ because $2w\log_2 n\le2^w$ for $w\ge n\ge4$. For a positive block its weight is at most $t/B$, so supplying M takes at most $t/B$ calls of K, by the single action lemma starting from M. Any positive height left is now at most $p-3$.
 
 All subsequent L steps up to the return cost at most **two** K calls each. Indeed, if the running bound u covers $B^2$ and $Bw$, computing $X_i^{[w-2]}C_B$ for $i\le p-3$ takes at most $n+w-2\le u$ calls of $G_{p-3}$ from two. One K call pays. With the new bound the same argument pays for supplying M, using the new number of copies from M or simply exponentiating if numerical. The height bound persists. In total we used at most
 $$

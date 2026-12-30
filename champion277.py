@@ -33,6 +33,9 @@ def run(root):
 
     counts = {r['method']: int(r['count']) for r in read('counts')}
     assert sum(counts.values()) == count('bits', 32) == 978447
+    through32 = sum(count('bits', n) for n in range(33))
+    assert through32 == 2148823
+    print('Closed sources through 32 bits:', through32)
     screen, proofs = read('screen'), read('proofs')
     assert len(screen) == len(proofs) == counts['open'] == 3673
     assert len(set(r['program'] for r in screen)) == len(screen)
@@ -68,7 +71,8 @@ def run(root):
             why = 'domain audit'
         tally[why] += 1
     assert seen == set(LAST)
-    assert tally['marked'] == 39 and tally['shell'] == 59
+    assert tally == Counter({'old bound': 3544, 'domain audit': 25,
+                             'marked': 39, 'shell': 59}) + Counter(LAST.values())
     print(dict(tally))
 
     # Each call covers a whole unbounded progression of heights.
@@ -81,7 +85,8 @@ def run(root):
         rows = a.verify()
         print('n mod 12', n % 12, 'state', expected, 'induction rows', rows)
         a.clear()
-    print('Still open: swap on 8 mod 12')
+    print('Last comparison from note 277: J and swap on 8 mod 12.')
+    print('For the all-input proof in note 278 run bash formal/period/replay.sh')
 
 
 if __name__ == '__main__':

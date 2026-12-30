@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Standalone replay for notes 272 and 275–276. No search data or precompiled project modules.
+# Standalone replay for notes 272, 275–276 and 278. No search data or precompiled project modules.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 tmp=$(mktemp -d)
@@ -18,7 +18,8 @@ cd "$tmp"
 export LEAN_PATH="$tmp"
 lean --version
 modules=(BLC/Core BLC/Head BLC/Decide Scan Numerals Trees Arithmetic Tower Blocks Programs Comparison
-  Values Table Action Growth Bounds Triple Launch Readout Record Swap Loop Nonerase Inherit Spines Diagonal Depth Reversal)
+  Values Table Action Growth Bounds Triple Launch Readout Record Swap Loop Nonerase Inherit Spines Diagonal Depth Reversal
+  WeightDefs Credit ReturnCycles Strip LastSwap MultipleSix OddOrbit Domains)
 for module in "${modules[@]}"; do
   lean -DwarningAsError=true -o "$module.olean" "$module.lean"
 done | tee build.log
@@ -26,7 +27,12 @@ grep -Fxq "'Period.inputs' depends on axioms: [propext]" build.log
 grep -Fxq "'Period.Feedback.examples' depends on axioms: [propext]" build.log
 grep -Fxq "'Period.Feedback.zero' depends on axioms: [propext, Quot.sound]" build.log
 grep -Fxq "'Period.Reversal.input' depends on axioms: [propext]" build.log
-for theorem in Reversal.witness Feedback.strict37 Feedback.lengths Feedback.positive Feedback.depth growth launch readout record lower404 wins48 wins50 Triple.witness Swap.scores Swap.wins Loop.weak Loop.three Loop.four Inherit.forbidden Spines.spines; do
+grep -Fxq "'Period.Credit.swapBits' depends on axioms: [propext]" build.log
+grep -Fxq "'Period.Credit.zeroBoth' depends on axioms: [propext, Quot.sound]" build.log
+for theorem in Credit.act Credit.two Credit.cycleStep Credit.five Credit.allHeights \
+  Credit.evenMiss Credit.lastResidue Credit.sixSwap Credit.oneBoth Credit.twoBoth \
+  Credit.oddMiss Credit.three Credit.domains Credit.beatsSwap \
+  Reversal.witness Feedback.strict37 Feedback.lengths Feedback.positive Feedback.depth growth launch readout record lower404 wins48 wins50 Triple.witness Swap.scores Swap.wins Loop.weak Loop.three Loop.four Inherit.forbidden Spines.spines; do
   grep -Fxq "'Period.$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]" build.log
 done
 LEAN_NUM_THREADS=2 leanchecker --verbose "${modules[@]//\//.}"

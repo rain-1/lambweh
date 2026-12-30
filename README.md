@@ -1,5 +1,7 @@
 # Lambweh
 
+**[J wins the running Church-index competition through 32 bits](reports/278-champion.md)** · [Exact numerical domains in Lean](formal/period/Domains.lean) · [Growth bounds](reports/276-reversal.md) · [Census comparison](reports/277-champion.md)
+
 **[The 48- and 50-bit comparisons in Lean](reports/272-period.md)** · [Record programs](bblambda-46-48-50.md) · [Theorems](formal/period/Record.lean) · [Replay](formal/period/replay.sh)
 
 **[Swapping two arguments reverses the order at four copies](reports/271-crossing.md)** · [Why the seventh copy fails](reports/271b-loop.md) · [Mixed trees](reports/271-mixed.md) · [Why almost all large mixed trees diverge under full normalization](reports/273-density.md)

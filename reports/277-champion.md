@@ -1,5 +1,7 @@
 # 277. One challenger for the 32-bit crown
 
+**Update.** [Note 278](278-champion.md) resolves the last comparison. [Lean checks both numerical domains](../formal/period/Domains.lean) and proves that J leads S from cutoff three onward.
+
 Apply a closed program to $M=C_n=\lambda f x.f^{[n]}x$, using full β-normalization without η. Only a literal Church numeral contributes its index. Compare the maximum through N, initially $-1$, by eventual strict dominance. Only the closed source is charged.
 
 [The 32-bit minimum theorem](274-tiny.md) excluded every shorter rival to J. Here we test the same size, leaving exactly one unresolved comparison. The programs exchange two operands.
