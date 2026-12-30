@@ -64,8 +64,11 @@ def certify(period,table):
 
     # Branches depend on residues and tests for 0 and 1 only.
     # Up to 14 decrements. Separate the two large sets to test identity.
-    for i in range(1,17+period):
-        for j in list(range(17)) + list(range(17+20*period,17+21*period)):
+    high_i = range(17+20*period,17+21*period)
+    high_j = range(17+40*period,17+41*period)
+    check(min(high_i)-14 > 16 and min(high_j)-14 > max(high_i))
+    for i in [*range(1,17), *high_i]:
+        for j in [*range(17), *high_j]:
             check(0<=row(i,j)<max(i,j))
             check(derive(row,i,j)==row(i,j))
     return row
