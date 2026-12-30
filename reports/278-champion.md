@@ -1,5 +1,7 @@
 # 278. Two calls pay for an arbitrarily tall reversal
 
+[What does J actually compute?](279-diagonal.md) gives the example at six and the sharper Ackermann estimate.
+
 **J is the unique eventual champion through 32 bits for the running Church index.** The last comparison in [the 32-bit race](277-champion.md) comes down to swapping two arguments.
 
 ~~~text

@@ -1,6 +1,6 @@
 # Lambweh
 
-**[J wins the running Church-index competition through 32 bits](reports/278-champion.md)** · [Exact numerical domains in Lean](formal/period/Domains.lean) · [Growth bounds](reports/276-reversal.md) · [Census comparison](reports/277-champion.md)
+**[J wins the running Church-index competition through 32 bits](reports/278-champion.md)** · [What does J compute?](reports/279-diagonal.md) · [Exact numerical domains in Lean](formal/period/Domains.lean) · [Growth bounds](reports/276-reversal.md) · [Census comparison](reports/277-champion.md)
 
 **[The 48- and 50-bit comparisons in Lean](reports/272-period.md)** · [Record programs](bblambda-46-48-50.md) · [Theorems](formal/period/Record.lean) · [Replay](formal/period/replay.sh)
 
