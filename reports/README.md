@@ -323,3 +323,4 @@ Start with the [44-bit problem in Lean 4](../Holdout44.lean) or the [introductor
 267. [Three applications turn feedback back into a numeral](267-cycle.md) gives an exact recurrence for another 48-bit challenger.
 268. [Three ways to hide a return in a list of operands](268-pushers.md) proves a multiset termination rule and three weak-head negatives.
 269. [Row 404 changes the leaders at 48 and 50 bits](269-literals.md) settles the last literal-numeral cases and updates the scoreboard.
+270. [Holdouts and champions in binary lambda calculus](../paper/frontier.md) brings together the census, the champion proofs and the links to Lean. [PDF](../output/pdf/lambweh-frontier.pdf) · [Open inputs](../results/paper270/holdouts.csv) · [Counts and leaders](../results/paper270/sizes.csv)

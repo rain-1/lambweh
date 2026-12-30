@@ -1,3 +1,15 @@
+# Holdouts and champions in binary lambda calculus
+
+[Read the paper](../output/pdf/lambweh-frontier.pdf) · [Editable Markdown](frontier.md) · [Open inputs](../results/paper270/holdouts.csv) · [Counts and leaders](../results/paper270/sizes.csv)
+
+This working paper covers the census through 50 bits after round 269. It gives the ten remaining open inputs through 47 bits, derives the leaders’ scores and shows how a period-four table changed two rankings. Section 17 links to the Lean declarations and explains their scope. Section 18 gives the replay commands.
+
+To rebuild the PDF, install the Noto core and DejaVu fonts in the standard Debian font directories. From the repository root run
+
+    uv run --with reportlab==5.1.3 --with matplotlib==3.11.2 python paper/render_frontier.py
+
+---
+
 # Finite-chain proofs of divergence in binary lambda calculus
 
 [Read the paper](../output/pdf/finite-chains.pdf) · [Editable source](finite-chains.md) · [Enumeration](../tiny_chains.py) · [Experimental data](../results/probes/three.jsonl)
