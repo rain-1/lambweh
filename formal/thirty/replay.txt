@@ -1,15 +1,23 @@
 Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
 Checking Core
+Checking Standard
+Checking Unique
 Checking Machine
 Checking Tags
 Checking Growth
 Checking Read
 Checking Return
 Checking Main
+'Thirty.extended' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Thirty.thirty' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Thirty.general' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Thirty.record' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking Rates
+Checking Bounded
+Checking ReadBound
+Checking EvenCost
+Checking EvenUpper
+'Thirty.Upper.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking OddTags
 Checking OddMachine
 Checking OddTrace
@@ -19,11 +27,25 @@ Checking Odd
 'Thirty.Odd.one' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking Parity
 'Thirty.peaks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Sandwich
+'Thirty.evenUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thirty.evenBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thirty.paperUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thirty.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thirty.consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Records
+'Thirty.running' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Records
+replaying Sandwich
 replaying Parity
 replaying Odd
 replaying OddTrace
 replaying OddMachine
 replaying OddTags
+replaying EvenUpper
+replaying EvenCost
+replaying ReadBound
+replaying Bounded
 replaying Rates
 replaying Main
 replaying Return
@@ -31,4 +53,6 @@ replaying Read
 replaying Growth
 replaying Tags
 replaying Machine
+replaying Unique
+replaying Standard
 replaying Core

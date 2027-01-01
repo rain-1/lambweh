@@ -27,16 +27,17 @@
 \end{center}
 \begin{abstract}
 Let $P=(\lambda x.x(x\,x))(\lambda t\,a.t\,a\,t)$. Applied to a Church
-numeral of even index $n$, this closed term produces a normal form whose
-binary length lies between $n/2-1$ and $n/2+2$ iterations of the
-Ackermann diagonal at $n$, for all sufficiently large $n$. For odd $n\ge5$ a single
-diagonal at $n+5$ suffices. Every two calls on the even branch return
-a numeral that determines the depth of the next computation. On the
-odd branch the depth stays bounded by the original input. We prove
-these statements by tracking the surviving iterator. Lean checks the
-even lower bound, the odd upper bound and the shapes of the answers.
-In particular, at every even input from six onward the answer is more
-than six times as long as either neighbouring answer.
+numeral, this closed term always has a full normal form. Its binary
+length at $n=2h>0$ is at least six times the $(h-1)$-fold iterate of
+the Ackermann diagonal at $4n$, and strictly below its $h$-fold
+iterate at $n+5$. For odd $n\ge5$ a single diagonal at $n+5$
+suffices. The crucial distinction is which argument controls the
+depth of iteration. Every two calls on the even branch return a
+numeral that sets the next depth. The final arguments, however,
+retain their original depth, so the last diagonal also bounds the
+size of the fully expanded answer. Lean checks both estimates and
+their consequence for running records. At every cutoff from four
+onward, the largest even input wins by a factor greater than six.
 \end{abstract}
 
 \section{The result}
@@ -50,9 +51,10 @@ The input $C_n=\lambda f\,z.\itn f n(z)$ is supplied separately.
 We reduce under abstractions by ordinary $\beta$-reduction, without
 $\eta$. Let $s(n)$ be the bit length of the full normal form of $P\,C_n$,
 when it exists, and let $R(N)$ be the largest defined $s(n)$ for $n\le N$,
-with empty maximum zero. All copies count. A directed reduction to a
-normal form identifies the answer of normal order by the standard
-confluence and normalization theorems for $\lambda$-calculus~\cite{B}.
+with empty maximum zero. All copies count. We use normal order.
+The Lean development verifies that each directed reduction to a
+normal form yields the same answer as normal order, a standard fact
+of $\lambda$-calculus~\cite{B}.
 
 In binary lambda calculus~\cite{T} the prefixes for abstraction and application
 are $00$ and $01$. A variable at one-based binder distance $i$ costs
@@ -66,16 +68,20 @@ The outer application supplies the remaining two bits. No data are
 encoded in this bit string.
 
 \begin{theorem}\label{main}
-For every even $n=2h\ge6$, $P\,C_n$ reduces to a closed normal form
-with exactly one leading abstraction. For all $0\le v\le 2n$,
+For every even $n=2h\ge2$, $P\,C_n$ reduces to a closed normal form
+with exactly one leading abstraction. For all $0\le v\le 4n$,
 \begin{equation}\label{lb}
  s(n)\ \ge\ 6\itn A{h-1}(v)+6.
 \end{equation}
-Consequently $R(N)\ge 6\itn A{\lfloor N/2\rfloor-1}(N)+6$ for $N\ge6$.
+Consequently $R(N)\ge 6\itn A{\lfloor N/2\rfloor-1}(N)+6$ for $N\ge2$.
 \end{theorem}
 
 \begin{theorem}\label{upper}
-For sufficiently large even $n=2h$, $s(n)<\itn A{h+2}(n)$.
+For every even $n=2h\ge2$,
+\begin{equation}\label{high}
+ s(n)<\itn A{h}(n+5)<\itn A{h+1}(n).
+\end{equation}
+At $n=0$ the first inequality still holds, with $s(0)=4$.
 For every odd $n\ge5$ there is an odd $b\ge3$ such that
 \[
   P\,C_n \red C_{n^b},\qquad s(n)=5n^b+6<A(n+5).
@@ -84,15 +90,21 @@ At $n=1,3$ the answer has exactly one leading abstraction.
 \end{theorem}
 
 \begin{corollary}\label{peaks}
-If $n\ge6$ is even and $5\le j\le2n-5$ is odd, then $s(n)>6s(j)$.
+If $n\ge4$ is even and $5\le j\le4n-5$ is odd, then $s(n)>6s(j)$.
 \end{corollary}
 \begin{proof}
 Take $v=j+5$ in~\eqref{lb}. At least one iteration is available and
 $A$ increases its positive argument. Thus $s(n)\ge6A(j+5)+6$.
 \end{proof}
-In particular the even answers, which a numeral filter would discard,
-give strict local maxima. The running maximum eventually beats every
-fixed iterate of $A$. We do not compare $P$ with other programs here.
+
+\begin{corollary}\label{record}
+For $N\ge4$, put $n=2\lfloor N/2\rfloor$. Then $R(N)=s(n)$, and
+$6s(j)<s(n)$ for every $0\le j\le N$ with $j\ne n$.
+\end{corollary}
+We prove this after Theorem~\ref{upper}. All the winning answers have
+one leading binder, so a filter requiring literal Church numerals
+would discard them. The running maximum eventually beats every fixed
+iterate of $A$. We do not compare $P$ with other programs here.
 
 \section{The repeated operation}
 
@@ -108,7 +120,7 @@ $X_{i+1}b\red X_i b\,X_i$ implies
  X_i b\red C_u\, b\,X_0\cdots X_{i-1},\qquad L\,C_u\red X_u .
 \end{equation}
 For $i>0$ the first three terms on the right give $\itn b u(X_0)$.
-Specializing first to $b=B$, then to $b=L$, gives the two reductions
+For $u,n\ge1$, specializing first to $b=B$, then to $b=L$, gives
 \begin{align}
  L(L\,C_u)&\red X_u\,X_1\cdots X_u,\label{double}\\
  P\,C_n&\red B\,L\,C_n\red X_n L
@@ -177,7 +189,7 @@ neither reduction time nor the size of an intermediate redex.
 
 \section{The even transition table}
 
-Fix an even base $u\ge6$. Write $d_i(j)$ for the output tag of $X_i$
+Fix an even base $u\ge2$. Write $d_i(j)$ for the output tag of $X_i$
 on $\state j b$ and $D_i(j)$ for the tag after a positive even number
 of copies of $X_i$. We claim that neither depends on $b$ or, in the
 second case, on the chosen even number. Write $\EE$ for the positive even
@@ -254,8 +266,8 @@ For $k\ge2$ the tag is
 \end{equation}
 Indeed, at the first operand the tag is $u-1$ for $m=0$ and $1$ for
 $m=2$. At the second it is $2$ and $0$, respectively. Subsequently
-$D_{p_m(k)}(k+1)=p_m(k+1)$, by the four cases. For example, the
-two smallest bases in the theorem give the following traces.
+$D_{p_m(k)}(k+1)=p_m(k+1)$, by the four cases. Two examples illustrate
+the dependence on the residue of the base.
 \[
 \begin{array}{c|rrrrrrrr}
  u\backslash k&1&2&3&4&5&6&7&8\\ \hline
@@ -305,20 +317,21 @@ $\itn{F_r}x(x)=F_{r+1}(x)$. All remaining operands preserve the bound.
 
 \begin{proof}[Proof of Theorem~\ref{main}]
 Let $a$ be the count after $X_u X_1$ in~\eqref{double}. We have
-$a\ge u$, and $a\ge A(x)$ whenever $5x+1\le u$, by
+$a\ge2u$ by the initial loop, and $a\ge A(x)$ whenever $5x+1\le u$, by
 Lemma~\ref{rows}. The next operand gives at least $2a$, so the final
-count $b$ is at least $2a$. For $u\ge6$ and $b\ge2$,
-$u^b\ge6b+6$ by induction. Hence
+count $b$ is at least $2a\ge4u\ge8$. For $u\ge2$ and $b\ge8$,
+$u^b\ge6b+6$ by induction starting with $2^8\ge54$. Hence
 \begin{equation}\label{slack}
- g(u)\ge12u+6,\qquad
+ g(u)\ge24u+6,\qquad
  g(u)\ge6A(x)+6\quad\text{if }5x+1\le u .
 \end{equation}
-The first pair of calls gives $g(n)\ge6v+6$ for $v\le2n$.
+The first pair of calls gives $g(n)\ge6v+6$ for $v\le4n$.
 The second inequality now applies at every later pair. Induction gives
 \[
  z=\itn g h(n)\ \ge\ 6\itn A{h-1}(v)+6.
 \]
-There are still $n-1$ operands in~\eqref{program}. The first two yield
+There are still $n-1$ operands in~\eqref{program}. At $n=2$,
+$C_z X_1$ represents $\state1z$ directly. At $n\ge4$ the first two yield
 $C_z X_1 X_2\red\itn{X_1}z(X_2)$, with the original base $n$.
 As $z$ is even this has tag zero and count at least $2z$.
 Equation~\eqref{phase} now applies with $m=2$, regardless of $n\bmod4$.
@@ -328,7 +341,7 @@ Finally take $n=2\lfloor N/2\rfloor$ and $v=N$. This last choice
 explains the usefulness of allowing a second argument $v$.
 \end{proof}
 
-\section{Odd bases and the upper estimate}
+\section{Odd bases}
 
 Suppose $u\ge3$ is odd. Starting from single copies, every count is
 a power of $u$. In this section $D$ denotes the action of any odd
@@ -400,6 +413,7 @@ column to zero, and $D_0(i)=i$ restores the same tag. The last column
 now proves the claimed shapes, including the exception at three.
 At one, direct reduction gives $P C_1\red\lambda z.z\,C_1$.
 
+\section{Bounding the full normal form}
 \subsection{A bound uniform in the depth}
 We give a direct estimate for this particular machine. It is important
 to charge a whole composition power as one operation at the level where
@@ -408,7 +422,8 @@ row would give a weaker estimate.
 
 \begin{lemma}\label{cap}
 Suppose $9\le x$, $2\le u\le x$, $0\le i,j\le m\le x$ and
-$1\le a,b\le x$. The output count of $\state i a$ applied to
+$1\le a,b\le x$. For odd $u$ suppose also that $b$ is odd.
+The output count of $\state i a$ applied to
 $\state j b$ is bounded by $\itn{F_{m+3}}{8}(x)$.
 \end{lemma}
 \begin{proof}
@@ -419,6 +434,9 @@ Thus every row of rank at least two bounds $40x^2$. Multiplying a
 current bound by any number no larger than itself costs one such call.
 In particular $bu^a\le F_3(x)$, since $a\le x$ multiplications
 suffice. This handles both depth zero and the operator of tag zero.
+
+When $u$ is odd, every new right count is either one or an odd
+output count. The operator count $a$ may have either parity.
 
 At depth $m>0$ put $p=F_{m+2}$ and $q=F_{m+3}$.
 Track a common upper bound on the live integers. A whole lower-depth
@@ -445,23 +463,44 @@ copies, if any, now have a lower argument and cost another two $q$
 calls. The total is at most seven $q$ calls since $p(x)\le q(x)$.
 \end{proof}
 
-Readout itself is bounded by $F_4(x)$ for sufficiently large $x$
-bounding $u,i,a$. Here are details to keep track of the unshared
-output. If $H_i$ bounds the sizes of the normal forms of
-$X_0,\ldots,X_i$, then $H_0=5u+6$, and we may take
-\[
- H_{i+1}=(10x+10)(H_i+1).
-\]
-Indeed the body on a fresh variable consists of $u$ copies of the
-variable, $X_0$, the stored arguments through $X_i$, and their
-application nodes. For an already neutral input of size $y$, replace
-the $u$ variable occurrences by copies of that input. Each such step
-has size at most $(10x+10)(y+H_i+1)$ for positive tag at most $i$.
-The stored terms are closed and the neutral copies remain under the
-same binder. Iterating at most $x$ times, and adding the binder, stays
-below $2^{x^4}$ for large $x$. At zero the size is $5u^a+6$.
+\subsection{The cost of reading a positive tag}
 
-\begin{proof}[Proof of Theorem~\ref{upper}]
+When a computation returns a numeral, its index determines the size
+of the answer. At a positive tag we must also count the terms stored
+inside every copy of an operator.
+
+\begin{lemma}\label{readcap}
+Suppose $x\ge9$, $1\le u,i\le x$ and $2\le b\le x$.
+For any $m\ge0$, put $p=F_{m+3}$ and $q=F_{m+4}$.
+The full normal form of $\state i b$ has size at most
+$\itn p{ib+2}(x)\le\itn q2(x)$.
+\end{lemma}
+\begin{proof}
+For neutral normal $t$ of size at most $x$ under one binder, we
+first bound the normal form of $X_k\,t\,X_k$ by
+$\itn p{k+1}(x)$. Its head is neutral. At $k=0$ the term reduces to
+$\itn t u(C_u)$, of size at most
+\[
+  (x+2)u+5u+6\le40x^2\le p(x).
+\]
+For the step, reduce
+\[
+ X_{k+1}\,t\,X_{k+1}\red (X_k\,t\,X_k)X_{k+1}.
+\]
+Write $y=\itn p{k+1}(x)$. The induction hypothesis bounds the
+operator by $y$. Apply it again to a fresh variable $z$. Since
+$X_{k+1}\red\lambda z.X_k\,z\,X_k$, the stored argument has size
+at most $y+2$. Together they cost at most $2y+4\le p(y)$.
+
+Thus one application of $X_i$ to a neutral term uses at most $i$
+iterations of $p$. Starting from the bound variable, the $b$ copies
+use $ib$ iterations. Two more suffice for the outer abstraction
+since each iteration increases the bound by at least one.
+Now $ib+2\le40x^2$, so~\eqref{compression} gives the claim.
+\end{proof}
+
+\subsection{The odd estimate}
+\begin{proof}[Proof of Theorem~\ref{upper}, odd inputs]
 On the odd branch take $u\ge5$ and start with $x=u+5$.
 Charge applications of $F_{u+3}$. By Lemma~\ref{cap}, reading a list
 of $k$ operands costs at most $8k$ calls. Each middle step after the
@@ -478,25 +517,89 @@ Consequently~\eqref{compression} gives
 $s(u)\le\itn{F_{u+4}}2(x)<F_{u+5}(x)=A(u+5)$.
 The exponent $b$ is odd and at least three because the final operand
 is supplied at an odd base at least three.
-
-For the even estimate it suffices to work on a tail. With initial
-budget $u$, the $u$ state applications of~\eqref{double} and numeral
-readout cost at most $8u+2$ iterations of $F_{u+3}$. Two iterations
-of $F_{u+4}$ suffice by~\eqref{compression}. Increasing the index
-once more and using monotonicity in the argument gives
-$g(u)<A(u+c)$ for a fixed $c$.
-
-On the even branch the final list after $C_z$ starts with $z$ copies
-of $X_1$ and uses base $n\le z$. The same estimate with budget and
-depth bound $z$ gives $s(n)<A(z+c)$, increasing $c$ if necessary.
-For large $y$, $A(y+1)>A(y)+c+1$, since the next row contains at least
-two calls of the preceding row. Start with $A(n)\ge n+c+1$.
-If $v\ge u+c+1$, then $A(v)\ge g(u)+c+1$. Iteration gives
-$\itn A{h+1}(n)\ge z+c+1$ and one last application of $A$ proves the
-upper bound.
 \end{proof}
 
-\clearpage
+\subsection{The last pair pays for the whole answer}
+
+The even case turns on a distinction between the index of a numeral
+and the tags of the operators that receive it. The index may grow far
+beyond the current depth. The last $n-1$ operators of~\eqref{program}
+still have tags below $n$.
+
+\begin{lemma}\label{room}
+Let $x\ge7$, $m=x-5$, $p=F_{m+3}$ and $q=F_{m+4}=F_{x-1}$.
+For $k+1\le x$,
+\begin{equation}\label{margin}
+ \itn qk(x+2)+(x-k-1)<A(x).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Each row is strictly increasing on positive integers. This follows
+by induction, comparing equal numbers of iterations first and then
+using the extra iterations at the larger argument. Thus
+$x+2<2x\le q(x)$ gives
+$\itn qk(x+2)<\itn q{k+1}(x)$. The remaining $x-k-1$ iterations
+each add at least one, and $\itn qx(x)=A(x)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{upper}, even inputs]
+Suppose the current base $u$ is even and $2\le n\le u$. Choose
+$x\ge u+5$ and take $m,p,q$ as in Lemma~\ref{room}. Start the
+size estimate at $y=x+2$, so $y\ge9$ even at $u=2$.
+The $u$ applications in~\eqref{double} take at most $8u$ calls
+of $p$ by Lemma~\ref{cap}. One more bounds the returned index
+$z=g(u)=u^b$. Since $8u+1\le40y^2$, we get
+\begin{equation}\label{paircost}
+ u\le z\le\itn q2(y),\qquad z+5\le A(x).
+\end{equation}
+The second estimate uses~\eqref{margin} with $k=2$ and $x\ge7$.
+If further pairs remain, we may therefore replace $(u,x)$ by
+$(z,A(x))$.
+
+For the last pair start the final list with the bound $\itn q2(y)$.
+The exponent $z$ in $C_z X_1 X_2\red\itn{X_1}z(X_2)$ is an
+operator \emph{count}. It can exceed $m$ without increasing the
+maximum tag. Thus the original $p$ still applies, since the base is
+$n\le m$ and every remaining tag is at most $n$. At most $8(n-1)$
+applications of $p$ suffice for the list, hence two more of $q$
+by~\eqref{compression}. At $n=2$ the state $\state1z$ is already
+available. In either case the positive final tag costs at most two
+further calls of $q$ by Lemma~\ref{readcap}. Altogether
+\[
+ s(n)\le\itn q6(x+2)<A(x)
+\]
+by~\eqref{margin} with $k=6$. Starting at $x=n+5$ and using
+\eqref{paircost} for the first $h-1$ pairs proves the first inequality
+of~\eqref{high}. The second follows from
+$n+5<n2^n=F_2(n)\le A(n)$ and strict increase of $A$ on positive
+integers.
+
+Finally $P C_0\red L C_0 L\red C_0 L\red\lambda z.z$, so
+$s(0)=4<5$. The shift matters at zero, where $\itn A2(0)=2$.
+\end{proof}
+
+\subsection{Which input sets the record?}
+
+\begin{proof}[Proof of Corollary~\ref{record}]
+For every even $t\ge2$, take $v=t+5\le4(t+2)$ in~\eqref{lb}
+at input $t+2$. The iteration counts in the two estimates now match,
+giving
+\[
+ 6s(t)<6\itn A{t/2}(t+5)+6\le s(t+2).
+\]
+This handles all earlier positive even inputs. Every odd $j\ge5$
+through $N$ satisfies $j\le n+1\le4n-5$, so Corollary~\ref{peaks}
+handles these as well.
+
+It remains to show that $s(0),s(1),s(3)$ are below $A(8)$, since
+\eqref{lb} at $v=8$ gives $s(n)\ge6A(8)+6$. The first two lengths
+are $4$ and $17$. At three, take $x=8$ in Lemma~\ref{room}, so
+$p=F_6$ and $q=F_7$. Starting at $10$, the odd calculation through
+the final tag two takes at most $(8\cdot3+16+8)(3-1)=96$ calls
+of $p$, hence two of $q$. Lemma~\ref{readcap} gives two more.
+Thus $s(3)\le\itn q4(10)<A(8)$ as required.
+\end{proof}
+
 \section{Scope of the formal verification}
 The accompanying Lean 4 development uses the standard library. The
 core is a self-contained extract of the Church Growth de Bruijn
@@ -515,33 +618,42 @@ Declaration in namespace \code{Thirty}& Mathematical content\\
 \code{works}, \code{many}, \code{Good.row\_le}& Termination and row estimates\\
 \code{track}, \code{twice}, \code{rounds}& Phase, numeral return and iteration\\
 \code{readout}, \code{finish}& Full normal form and bit length\\
-\code{general}, \code{thirty}, \code{record}& Theorem~\ref{main} and the case $v=n$\\
-\code{Odd.power}, \code{Odd.capAll}& Odd tag table and bounded evaluation\\
+\code{extended}, \code{record}& Theorem~\ref{main} and a record witness\\
+\code{Bounded.capAll}, \code{Upper.readCap}& Lemmas~\ref{cap} and~\ref{readcap}\\
 \code{Odd.middle}, \code{Odd.finalState}& Return tags and final operands\\
 \code{Odd.one}, \code{Odd.three}, \code{Odd.numerical}& Odd part of Theorem~\ref{upper}\\
-\code{peaks}& Corollary~\ref{peaks}\\
+\code{Upper.pairBound}, \code{Upper.tailBound}& Last pair and original operands\\
+\code{Upper.room}, \code{Upper.journey}& Lemma~\ref{room} and induction on pairs\\
+\code{evenBounds}, \code{evenUpper}& Both bounds and the case $n=0$\\
+\code{total}, \code{peaks}, \code{running}& Totality and Corollaries~\ref{peaks} and~\ref{record}\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-The theorem \code{general} constructs the body $w$ of the answer.
-It proves a directed reduction to $\lambda w$ in de Bruijn syntax,
-closedness, normality, absence of another leading abstraction and
-the length inequality. The theorem \code{record} exhibits a witness
-within one position of the cutoff. The translation to the usual
-normal-order formulation uses the classical normalization theorem
-externally. The Lean proof of Lemma~\ref{cap} specializes to odd bases
-$u\ge3$ and odd right counts $b$, allowing any positive operator count
-$a$. This includes the even count $b-1$ used as an operator in the
-middle computation. The upper estimate for even inputs remains a
-handwritten proof.
+The theorem \code{evenBounds} identifies a single answer with all
+the asserted properties. It checks the source bits, a directed
+reduction, a normal-order derivation, closedness, full normality,
+the unique leading binder, uniqueness of the result, and both
+inequalities. The old estimate $s(n)<\itn A{h+2}(n)$ follows for
+every positive even input in \code{paperUpper}.
+
+The bridge between the two evaluation descriptions is formalized
+in \code{Standard.lean} and \code{Unique.lean}, adapting the
+Lambweh proof of normalization by head reduction. The substitutions
+agree by induction on syntax. Parallel reduction gives uniqueness of
+normal forms. The relation \code{Standard.Eval} takes a head step
+when available, descends under a lambda, and normalizes both parts
+of a neutral application. The theorem \code{Standard.evaluate}
+derives this evaluation from any directed reduction to a normal
+form. In particular the upper and lower proofs may use different
+orders of contraction without changing the length they bound.
 
 \paragraph{Provenance.}
 This paper develops the argument for source 62 in the Church Growth
-research notebook, notes 664--666~\cite{CG}. The explicit estimates
-\eqref{lb} and~\eqref{slack} allow a variable starting argument and
-remove the unspecified threshold in the even lower bound. The odd
-analysis makes the shift explicit and settles every small odd input.
+research notebook, notes 664--666~\cite{CG}. Equations~\eqref{lb} and~\eqref{high}
+remove the asymptotic thresholds. Keeping the last list at its
+original depth saves a full diagonal iteration in the upper bound
+at $n$.
 The \href{https://github.com/rain-1/lambweh/tree/master/formal/thirty}{Lean sources and verification log}
 are available in the Lambweh repository. With Lean 4.37.1 installed,
 run \code{bash formal/thirty/replay.sh} at the repository root to

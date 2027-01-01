@@ -43,9 +43,8 @@ theorem track (hu : 2 ≤ u) (ev : u%2=0) (m l : Nat) (hm : m=0 ∨ m=2)
     rw [advance m k hm hk] at w
     exact ⟨c,by omega,by omega,f,w.pre (v.act _)⟩
 
-theorem twice (hu : 6 ≤ u) (ev : u%2=0) :
-    ∃ z, Red (L ⬝ (L ⬝ C u)) (C z) ∧ z%2 = 0 ∧ 12*u+6 ≤ z ∧
-      ∀ x, 5*x+1 ≤ u → 6*A x+6 ≤ z := by
+theorem pairExpand (hu : 1 ≤ u) :
+    Red (L ⬝ (L ⬝ C u)) (chain u (X u u) u) := by
   have h := expand u (u-1) B
   rw [Nat.sub_add_cancel (by omega : 1 ≤ u)] at h
   have start : Red (L ⬝ (L ⬝ C u)) (chain u (X u u) u) := by
@@ -55,30 +54,39 @@ theorem twice (hu : 6 ≤ u) (ev : u%2=0) :
     conv => rhs; arg 3; rw [← Nat.sub_add_cancel (by omega : 1 ≤ u)]
     rw [chain,Nat.sub_add_cancel (by omega : 1 ≤ u)]
     exact r
+  exact start
+
+theorem entry (hu : 2 ≤ u) (ev : u%2=0) :
+    D (d u 1) 2 = phase (u%4) 2 := by
+  generalize he : d u 1 = z
+  simp [phase,d,D,E] at he ⊢
+  repeat' first | omega | split at he | split
+
+theorem twice (hu : 2 ≤ u) (ev : u%2=0) :
+    ∃ z, Red (L ⬝ (L ⬝ C u)) (C z) ∧ z%2 = 0 ∧ 24*u+6 ≤ z ∧
+      ∀ x, 5*x+1 ≤ u → 6*A x+6 ≤ z := by
+  have start := pairExpand (u:=u) (by omega)
   have hu' : 2 ≤ u := by omega
   obtain ⟨a,g,p⟩ := works hu' ev u 1 (by decide) (base u 1)
-  have f := g.floor
+  have f := g.extra (by omega)
   obtain ⟨c,e,s,_,w,_⟩ := many (i:=d u 1) (a:=a) hu' (fun j _ => works hu' ev _ j)
     (base u 2) (by decide) (by omega) g.even
-  have eq : D (d u 1) 2 = phase (u%4) 2 := by
-    generalize he : d u 1 = z
-    simp [phase,d,D,E] at he ⊢
-    repeat' first | omega | split at he | split
+  have eq := entry hu ev
   rw [eq] at w
   have init : Track u (u%4) (2*a) (X u u) 2 := ⟨c,by omega,by omega,e,w.pre (p.act _)⟩
   obtain ⟨b,hb,hb',_,r⟩ := track hu' ev _ _ (by omega) init u hu'
   rw [show phase (u%4) u = 0 by simp [phase]] at r
-  have pow (k : Nat) (hk : k ≥ 2) : 6*k+6 ≤ u^k := by
+  have pow (k : Nat) (hk : k ≥ 8) : 6*k+6 ≤ u^k := by
     induction hk with
     | refl =>
-      rw [Nat.pow_two]
-      have := Nat.mul_le_mul hu hu
+      have g8 := Nat.pow_le_pow_left hu 8
+      change 256 ≤ u^8 at g8
       omega
     | @step k hk ih =>
       rw [Nat.pow_succ]
       have := Nat.mul_le_mul ih hu
       omega
-  have low := pow b hb'
+  have low := pow b (by omega)
   refine ⟨u^b,start.trans (r.num (by omega)),?_,by omega,?_⟩
   · cases b with
     | zero => omega

@@ -63,3 +63,7 @@ theorem Rep.num (p : Rep u 0 b t) (hb : b > 0) : Red t (C (u^b)) := by
     apply h.trans
     rw [Nat.pow_succ]
     exact .under (iter_mul (iter_C_pow u m (var 1)) u (var 0))
+
+theorem pack (u i a : Nat) : Rep u i a (C a ⬝ X u i) := by
+  right
+  simpa [W] using C_one_arg a (X u i)
