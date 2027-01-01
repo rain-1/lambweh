@@ -1,0 +1,561 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.12in,letterpaper]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Iterating the Ackermann diagonal in thirty bits}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\itn}[2]{#1^{[#2]}}
+\newcommand{\red}{\mathrel{\longrightarrow_\beta^*}}
+\newcommand{\sz}{\operatorname{size}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\state}[2]{\langle #1,#2\rangle}
+\newcommand{\EE}{\mathrm E}
+\newcommand{\OO}{\mathrm O}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\pwr}[1]{\mathop{\mathrm{pow}}\nolimits_{#1}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\Large\bfseries Iterating the Ackermann diagonal in thirty bits\par}
+\medskip
+{\large A parity effect in untyped $\lambda$-calculus\par}
+\end{center}
+\begin{abstract}
+Let $P=(\lambda x.x(x\,x))(\lambda t\,a.t\,a\,t)$. Applied to a Church
+numeral of even index $n$, this closed term produces a normal form whose
+binary length lies between $n/2-1$ and $n/2+2$ iterations of the
+Ackermann diagonal at $n$, for all sufficiently large $n$. For odd $n\ge5$ a single
+diagonal at $n+5$ suffices. Every two calls on the even branch return
+a numeral that determines the depth of the next computation. On the
+odd branch the depth stays bounded by the original input. We prove
+these statements by tracking the surviving iterator. Lean checks the
+even lower bound, the odd upper bound and the shapes of the answers.
+In particular, at every even input from six onward the answer is more
+than six times as long as either neighbouring answer.
+\end{abstract}
+
+\section{The result}
+Write $\itn f k(x)$ for $k$ successive applications of $f$ to $x$,
+including $\itn f0(x)=x$. Fix the hierarchy
+\[
+ F_0(x)=x+1,\qquad F_{r+1}(x)=\itn{F_r}x(x),\qquad A(x)=F_x(x).
+\]
+The convention matters here because we count iterations of $A$.
+The input $C_n=\lambda f\,z.\itn f n(z)$ is supplied separately.
+We reduce under abstractions by ordinary $\beta$-reduction, without
+$\eta$. Let $s(n)$ be the bit length of the full normal form of $P\,C_n$,
+when it exists, and let $R(N)$ be the largest defined $s(n)$ for $n\le N$,
+with empty maximum zero. All copies count. A directed reduction to a
+normal form identifies the answer of normal order by the standard
+confluence and normalization theorems for $\lambda$-calculus~\cite{B}.
+
+In binary lambda calculus~\cite{T} the prefixes for abstraction and application
+are $00$ and $01$. A variable at one-based binder distance $i$ costs
+$i$ ones followed by zero. Our program is
+\[
+ \underbrace{(\lambda x.x(x\,x))}_{12}
+ \underbrace{(\lambda t\,a.t\,a\,t)}_{16}
+ \qquad\mbox{\code{010001100110100000010111010110}}.
+\]
+The outer application supplies the remaining two bits. No data are
+encoded in this bit string.
+
+\begin{theorem}\label{main}
+For every even $n=2h\ge6$, $P\,C_n$ reduces to a closed normal form
+with exactly one leading abstraction. For all $0\le v\le 2n$,
+\begin{equation}\label{lb}
+ s(n)\ \ge\ 6\itn A{h-1}(v)+6.
+\end{equation}
+Consequently $R(N)\ge 6\itn A{\lfloor N/2\rfloor-1}(N)+6$ for $N\ge6$.
+\end{theorem}
+
+\begin{theorem}\label{upper}
+For sufficiently large even $n=2h$, $s(n)<\itn A{h+2}(n)$.
+For every odd $n\ge5$ there is an odd $b\ge3$ such that
+\[
+  P\,C_n \red C_{n^b},\qquad s(n)=5n^b+6<A(n+5).
+\]
+At $n=1,3$ the answer has exactly one leading abstraction.
+\end{theorem}
+
+\begin{corollary}\label{peaks}
+If $n\ge6$ is even and $5\le j\le2n-5$ is odd, then $s(n)>6s(j)$.
+\end{corollary}
+\begin{proof}
+Take $v=j+5$ in~\eqref{lb}. At least one iteration is available and
+$A$ increases its positive argument. Thus $s(n)\ge6A(j+5)+6$.
+\end{proof}
+In particular the even answers, which a numeral filter would discard,
+give strict local maxima. The running maximum eventually beats every
+fixed iterate of $A$. We do not compare $P$ with other programs here.
+
+\section{The repeated operation}
+
+Put $B=\lambda t\,a.t\,a\,t$ and $L=B\,B$. Application associates to the
+left. Two contractions give $B\,t\,a\red t\,a\,t$, whence
+$L\,y\red y\,B\,y$. For a fixed base $u$ write
+\[
+ X_0=C_u,\qquad X_{i+1}=B\,X_i.
+\]
+We suppress the dependence on $u$ until it changes. The equation
+$X_{i+1}b\red X_i b\,X_i$ implies
+\begin{equation}\label{exp}
+ X_i b\red C_u\, b\,X_0\cdots X_{i-1},\qquad L\,C_u\red X_u .
+\end{equation}
+For $i>0$ the first three terms on the right give $\itn b u(X_0)$.
+Specializing first to $b=B$, then to $b=L$, gives the two reductions
+\begin{align}
+ L(L\,C_u)&\red X_u\,X_1\cdots X_u,\label{double}\\
+ P\,C_n&\red B\,L\,C_n\red X_n L
+       \red \bigl(\itn L n(C_n)\bigr)X_1\cdots X_{n-1}.\label{program}
+\end{align}
+In~\eqref{program} all the displayed $X_i$ have base $n$. This remains
+true even when the expression in parentheses returns a numeral of a
+different index. We must therefore analyze both the repeated operation
+and the final list of arguments.
+
+\subsection{Two integers suffice}
+
+A state $\state i a$, $a\ge1$, represents $a$ compositions of $X_i$.
+The first coordinate is its \emph{tag}, the second its \emph{count}.
+More precisely, a term $t$ represents this state when it reduces to
+\[
+ W_{i,a}=\lambda z.\itn{X_i}a(z)
+\]
+or, if $a=1$, when it reduces to $X_i$ itself. This alternative avoids
+an implicit $\eta$-expansion. In either case $t\,x\red\itn{X_i}a(x)$.
+For every $m\ge1$, $C_m\,t$ represents $\state i{am}$, by reduction
+under the remaining binder. At tag zero the state reduces to
+$C_{u^a}$. To see this without $\eta$, put $V_r=\itn{C_u}r(f)$.
+Induction gives $V_r z\red\itn f{u^r}(z)$. Opening the outermost
+copy in $V_{r+1}$ gives $\lambda z.\itn{V_r}u(z)$, which reduces
+under that binder to $\lambda z.\itn f{u^{r+1}}(z)$.
+
+\begin{lemma}\label{machine}
+At any base $u\ge2$ application of two states reduces to a state.
+The output tag is at most the maximum of the two tags. A positive
+operator tag gives a strict decrease from that maximum. One $X_i$
+acting on $\state j b$ gives count at least $ub$.
+\end{lemma}
+\begin{proof}
+A tag-zero operator of one copy gives $\state j{ub}$. A single
+positive $X_i$ on $\state j b$ gives, by~\eqref{exp},
+\begin{equation}\label{loop}
+ \bigl(\itn{X_j}{bu}(X_0)\bigr)X_1\cdots X_{i-1}.
+\end{equation}
+Induct on the maximum tag $m$. For a positive operator and $j<m$,
+every application in~\eqref{loop} uses tags below $m$. This settles in
+particular $X_m$ on a lower argument, hence any number of its repetitions
+on lower arguments. For $j=m$ these repetitions evaluate the parenthesis
+in~\eqref{loop}, starting at zero. The remaining operands again have lower
+tags. Once a positive operator has acted, repetitions stay below the
+original maximum, since the argument is now lower and the operator has
+tag at most $m$.
+
+The same order proves the count assertion. The $bu$ calls on $X_0$
+give count at least $u^{bu}\ge ub$. Supplying $X_k$ to a state of
+count $a$ starts $a$ calls on count one, giving at least $u^a\ge a$.
+This also shows that if the incoming counts are powers of $u$, then
+so is the outgoing count, by the zero rule and induction.
+\end{proof}
+
+\subsection{Reading a state}
+For $i>0$ and a neutral normal term $z$ (a variable with zero or more
+normal arguments), $X_i z$ normalizes to another neutral term. Indeed
+its head is the head of $z$ in $\itn z u(X_0)$ and every appended
+$X_k$ has lower tag. Induction also normalizes the stored terms
+themselves, using $X_{i+1}\red\lambda z.X_i z\,X_i$.
+Every application adds at least one bit to the size already in $z$.
+Thus a positive state of count $a$ has one leading binder and at least
+$a$ bits. This is a lower bound on the actual unshared syntax. It uses
+neither reduction time nor the size of an intermediate redex.
+
+\section{The even transition table}
+
+Fix an even base $u\ge6$. Write $d_i(j)$ for the output tag of $X_i$
+on $\state j b$ and $D_i(j)$ for the tag after a positive even number
+of copies of $X_i$. We claim that neither depends on $b$ or, in the
+second case, on the chosen even number. Write $\EE$ for the positive even
+tags and $\OO$ for zero and the odd tags. The following table specifies
+both functions. The first two numeric columns give $d$, the last two $D$.
+\[
+\begin{array}{c@{\qquad}cc@{\qquad}cc}
+\toprule
+ i&\OO&\EE&\OO&\EE\\
+\midrule
+ 0&j&j&j&j\\
+ 1&0&\delta(j)&0&0\\
+ 2&1&0&1&1\\
+ 4l+3&0&2&0&2\\
+ 4l+4&i-1&1&i-1&i-1\\
+ 4l+5&2&0&0&2\\
+ 4l+6&1&i-1&1&1\\
+\bottomrule
+\end{array}
+\qquad
+\delta(j)=
+\begin{cases}
+ j-1&4\mid j,\\
+ 1&\text{otherwise}.
+\end{cases}
+\]
+Here $l\ge0$. In particular the row $4l+5$ interchanges the two
+classes. Two calls restore the class and keep its representative.
+
+\begin{lemma}\label{table}
+The displayed functions give the actual transitions.
+\end{lemma}
+\begin{proof}
+Squaring each one-copy row as a function of $j$ gives the corresponding
+$D$ row. Each $D$ row is idempotent. In row one a positive even tag
+first becomes odd and then zero. The other rows follow by the parity of
+$i-1$. It remains to check the defining equations
+\begin{equation}\label{rec}
+ d_0(j)=j,\qquad d_1(j)=D_j(0),\qquad
+ d_{i+1}(j)=D_{d_i(j)}(i)\quad(i\ge1).
+\end{equation}
+The first $D$ column gives the middle identity. Substituting row one
+into the last identity gives $(D_0(1),D_{\delta(j)}(1))=(1,0)$. The next pair is
+$(0,2)$. Successive substitutions starting with this pair give
+\[
+ (0,2)\ \mapsto\ (4l+3,1)\ \mapsto\ (2,0)\
+ \mapsto\ (1,4l+5)\ \mapsto\ (0,2),
+\]
+where the starting index is $4l+3$. This checks every row.
+
+For justification of these equations, the first loop in~\eqref{loop}
+has $bu$ calls. Each positive operator gives even count by induction
+from multiplication by $u$. Thus the action on the next operand uses
+an even power. This proves~\eqref{rec} in the well-founded order of
+Lemma~\ref{machine}. Equivalently, for the single-step calculation use
+the lexicographic measure $(\max(i,j),j,i)$. The call at $i-1$ is
+smaller. For $i=1$ the repeated calls have operator $j$ and arguments
+of tag zero or below $j$. For $i>1$ the continuation has both tags
+below $\max(i,j)$. These facts justify using the proposed rows inside
+each repetition.
+\end{proof}
+
+\subsection{Two calls return a numeral}
+Follow~\eqref{double} after supplying $X_k$, and put $m=u\bmod 4$.
+For $k\ge2$ the tag is
+\begin{equation}\label{phase}
+ p_m(k)=
+ \begin{cases}
+ 0&k\equiv m\pmod4,\\
+ 1&k+1\equiv m\pmod4,\\
+ 2&k+2\equiv m\pmod4,\\
+ k&k+3\equiv m\pmod4 .
+ \end{cases}
+\end{equation}
+Indeed, at the first operand the tag is $u-1$ for $m=0$ and $1$ for
+$m=2$. At the second it is $2$ and $0$, respectively. Subsequently
+$D_{p_m(k)}(k+1)=p_m(k+1)$, by the four cases. For example, the
+two smallest bases in the theorem give the following traces.
+\[
+\begin{array}{c|rrrrrrrr}
+ u\backslash k&1&2&3&4&5&6&7&8\\ \hline
+ 6&1&0&3&2&1&0&&\\
+ 8&7&2&1&0&5&2&1&0
+\end{array}
+\]
+Both end in zero. In general $p_m(u)=0$, so that
+\[
+ L(L\,C_u)\red C_{g(u)},\qquad g(u)=u^b
+\]
+for the last count $b$. In particular $g(u)$ is even. The next pair
+of calls therefore constructs $g(u)$ levels, using $C_{g(u)}$ as
+its new base.
+
+\section{From a zero tag to a diagonal}
+
+The numerical content of the table is concentrated in one fact.
+For $i\ge6$ and any $j$ there exists $k$ with
+\begin{equation}\label{window}
+ i-5\le k\le i-2,\qquad d_k(j)=0.
+\end{equation}
+For $j\in\OO$ take the residue $3$ modulo four. For $j\in\EE$ take
+the residue $1$, replacing $1$ itself by $2$ in the initial interval.
+We need the two spare levels after $k$.
+
+\begin{lemma}\label{rows}
+If $i\ge5r+1$, one $X_i$ acting on $\state j b$ gives a count at
+least $F_r(x)$ for every $0\le x\le\max(u,b)$.
+\end{lemma}
+\begin{proof}
+Each call at least doubles the input count. A sequence of $a\ge1$
+calls starting from count one therefore ends at count at least $2a$.
+For a positive operator the first loop of~\eqref{loop} alone gives
+at least $2bu$, which proves the assertion at $r=0$.
+
+Suppose the assertion holds at $r$, and take $i\ge5r+6$.
+Choose $k$ as in~\eqref{window}, so $k\ge5r+1$. The intermediate
+calculation $X_k$ on the original argument returns tag zero and count
+$a\ge2bu$. Applying this result to $X_k$ gives $u^a$ copies of $X_k$.
+The next operand $X_{k+1}$ starts these copies on count one.
+There are at least $2x$ copies. After the first $x$ calls the count
+is at least $x$. Each of the next $x$ calls can use the preceding
+lower bound as its input to the induction hypothesis. This gives
+$\itn{F_r}x(x)=F_{r+1}(x)$. All remaining operands preserve the bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $a$ be the count after $X_u X_1$ in~\eqref{double}. We have
+$a\ge u$, and $a\ge A(x)$ whenever $5x+1\le u$, by
+Lemma~\ref{rows}. The next operand gives at least $2a$, so the final
+count $b$ is at least $2a$. For $u\ge6$ and $b\ge2$,
+$u^b\ge6b+6$ by induction. Hence
+\begin{equation}\label{slack}
+ g(u)\ge12u+6,\qquad
+ g(u)\ge6A(x)+6\quad\text{if }5x+1\le u .
+\end{equation}
+The first pair of calls gives $g(n)\ge6v+6$ for $v\le2n$.
+The second inequality now applies at every later pair. Induction gives
+\[
+ z=\itn g h(n)\ \ge\ 6\itn A{h-1}(v)+6.
+\]
+There are still $n-1$ operands in~\eqref{program}. The first two yield
+$C_z X_1 X_2\red\itn{X_1}z(X_2)$, with the original base $n$.
+As $z$ is even this has tag zero and count at least $2z$.
+Equation~\eqref{phase} now applies with $m=2$, regardless of $n\bmod4$.
+At $k=n-1$ it gives tag $n-1$ if $4\mid n$ and tag one otherwise.
+The readout of this positive state proves~\eqref{lb}.
+Finally take $n=2\lfloor N/2\rfloor$ and $v=N$. This last choice
+explains the usefulness of allowing a second argument $v$.
+\end{proof}
+
+\section{Odd bases and the upper estimate}
+
+Suppose $u\ge3$ is odd. Starting from single copies, every count is
+a power of $u$. In this section $D$ denotes the action of any odd
+number of copies at least three. In particular a two-cycle is now
+traversed an odd number of times. In the following table the order of each pair is $(\OO,\EE)$.
+\[
+\begin{array}{ccc}
+\toprule
+ i& d_i & D_i\\ \midrule
+ 0&j&j\\
+ 1&(\epsilon(j),\delta'(j))&(0,0)\\
+ 2&(1,0)&(1,1)\\
+ 3&(0,2)&(0,2)\\
+ 4&(3,1)&(3,3)\\
+ 5&(2,0)&(2,0)\\
+ 6&(1,5)&(1,1)\\
+ i\ge7\text{ odd}&(0,0)&(0,0)\\
+ i\ge8\text{ even}&(i-1,i-1)&(i-1,i-1)\\
+\bottomrule
+\end{array}
+\]
+Here $\epsilon(5)=2$ and $\epsilon(j)=0$ otherwise, while
+$\delta'(2)=\delta'(6)=1$ and $\delta'(j)=j-1$ on the other
+positive even tags. To check the powers, row one reaches zero within
+three steps, including $5\mapsto2\mapsto1\mapsto0$. Row five
+interchanges classes, and the remaining nonconstant rows are fixed
+after at most two steps. The first $D$ column gives $d_1$.
+For $d_2$ the exceptional $2$ sends $1$ to $1$, and $\delta'(j)$
+is never $5$. The recursion~\eqref{rec} then gives the displayed pairs
+through row six. At the next step $D_5(6)=0$, which makes the two
+columns agree. They alternate between zero and the preceding odd
+index thereafter. This proves the table in the same induction order.
+
+\subsection{The fixed base and the small inputs}
+Let $p(i,0)=i$ and $p(i,k+1)=D_{p(i,k)}(k+1)$. This traces a
+large odd power of $X_i$ supplied with $X_1,\ldots,X_k$. For $i=u$
+one copy suffices too, since $d_u(1)=D_u(1)$. At $u\ge7$ the trace
+starts with $0,2,1,0$. Thereafter $p(u,k)$ is $k$ at odd $k$ and
+zero at even $k$. Indeed a zero tag returns the next operand's tag,
+and every odd row from five sends a positive even tag to zero.
+
+To analyze the middle of~\eqref{program}, let $Y$ represent
+$\state i b$ with $i>0$. By~\eqref{exp},
+\[
+ X_i B\red X_u X_1\cdots X_{i-1},\qquad
+ L Y\red (Y B)Y\red \bigl(\itn{X_i}{b-1}(X_i B)\bigr)Y.
+\]
+The first term always starts at $X_u$, even when $i\ne u$. For
+$u\ge7$ and $i=u$ it ends at tag $p(u,u-1)=0$. Every further
+copy keeps zero, so applying the result to $Y$ returns tag $u$.
+Hence the base never changes. The final $u-1$ operands give tag zero.
+
+For completeness the two smaller bases require different intermediate
+tags. The first call of $L$ yields $X_u$. The following table records
+the next steps, with $i$ the tag after the second call.
+\[
+\begin{array}{c|c|c|c|c}
+ u & p(u,u-1) & i=D_{p(u,u-1)}(u) & p(u,i-1)& p(i,u-1)\\
+ \hline
+ 3 & 2 & 1 & 3 & 2\\
+ 5 & 4 & 3 & 1 & 0\\
+ \text{odd }u\ge7 & 0 & u & 0 & 0
+\end{array}
+\]
+After the second call the count $b$ is odd and at least three.
+For $u=3$ we have $d_1(3)=d_1(0)=0$, and for $u=5$ we have
+$d_3(1)=d_3(0)=0$. Thus the remaining $b-1$ copies send the fourth
+column to zero, and $D_0(i)=i$ restores the same tag. The last column
+now proves the claimed shapes, including the exception at three.
+At one, direct reduction gives $P C_1\red\lambda z.z\,C_1$.
+
+\subsection{A bound uniform in the depth}
+We give a direct estimate for this particular machine. It is important
+to charge a whole composition power as one operation at the level where
+it is used. Counting every copy as a separate call to the same hierarchy
+row would give a weaker estimate.
+
+\begin{lemma}\label{cap}
+Suppose $9\le x$, $2\le u\le x$, $0\le i,j\le m\le x$ and
+$1\le a,b\le x$. The output count of $\state i a$ applied to
+$\state j b$ is bounded by $\itn{F_{m+3}}{8}(x)$.
+\end{lemma}
+\begin{proof}
+The rows increase their arguments on the positive integers and are
+nondecreasing in rank there, by induction. We have $F_1(x)=2x$ and
+$F_2(x)=x2^x$. For $x\ge9$, induction gives $2^x\ge40x$.
+Thus every row of rank at least two bounds $40x^2$. Multiplying a
+current bound by any number no larger than itself costs one such call.
+In particular $bu^a\le F_3(x)$, since $a\le x$ multiplications
+suffice. This handles both depth zero and the operator of tag zero.
+
+At depth $m>0$ put $p=F_{m+2}$ and $q=F_{m+3}$.
+Track a common upper bound on the live integers. A whole lower-depth
+operation costs eight applications of $p$ by induction. Moreover
+\begin{equation}\label{compression}
+ q(q(x))=\itn p{x+q(x)}(x)\ge\itn p{40x^2}(x).
+\end{equation}
+This holds uniformly in $m$.
+
+Let the operator have positive tag, and first let the argument tag be
+below $m$. Process the original $a$ copies
+in order. For each, the first loop in~\eqref{loop} is one lower-depth
+operation with count equal to the current count times $u$. Each of the
+at most $m-1$ subsequent applications is also lower-depth. Thus all
+$a$ copies together cost at most $x(1+8m)$ applications of $p$, hence
+two of $q$. The number of operations uses the original $a,m$, even
+though the integers passed to them grow.
+
+Now let $j=m$ and $i>0$. For the first copy, form $bu$ and run
+$\itn{X_m}{bu}(X_0)$. This costs one $p$ and two $q$ by the preceding
+case at the enlarged budget. The remaining $i-1$ operands are lower-depth
+operations, covered by two further $q$ calls. The remaining $a-1$
+copies, if any, now have a lower argument and cost another two $q$
+calls. The total is at most seven $q$ calls since $p(x)\le q(x)$.
+\end{proof}
+
+Readout itself is bounded by $F_4(x)$ for sufficiently large $x$
+bounding $u,i,a$. Here are details to keep track of the unshared
+output. If $H_i$ bounds the sizes of the normal forms of
+$X_0,\ldots,X_i$, then $H_0=5u+6$, and we may take
+\[
+ H_{i+1}=(10x+10)(H_i+1).
+\]
+Indeed the body on a fresh variable consists of $u$ copies of the
+variable, $X_0$, the stored arguments through $X_i$, and their
+application nodes. For an already neutral input of size $y$, replace
+the $u$ variable occurrences by copies of that input. Each such step
+has size at most $(10x+10)(y+H_i+1)$ for positive tag at most $i$.
+The stored terms are closed and the neutral copies remain under the
+same binder. Iterating at most $x$ times, and adding the binder, stays
+below $2^{x^4}$ for large $x$. At zero the size is $5u^a+6$.
+
+\begin{proof}[Proof of Theorem~\ref{upper}]
+On the odd branch take $u\ge5$ and start with $x=u+5$.
+Charge applications of $F_{u+3}$. By Lemma~\ref{cap}, reading a list
+of $k$ operands costs at most $8k$ calls. Each middle step after the
+first can recompute $X_i B$ in $8(i-1)$ calls, run $b-1$ remaining
+copies if necessary in eight more, and apply the result to $Y$ in
+another eight. This gives a uniform allowance of $8u+16$.
+There are $u-1$ such steps and a final list of length $u-1$.
+If its final count is $b$, one more call bounds $u^b$ by the
+multiplication estimate above. A second bounds $5u^b+6$. In all,
+\[
+  (8u+16)(u-1)+8(u-1)+2\le40x^2.
+\]
+Consequently~\eqref{compression} gives
+$s(u)\le\itn{F_{u+4}}2(x)<F_{u+5}(x)=A(u+5)$.
+The exponent $b$ is odd and at least three because the final operand
+is supplied at an odd base at least three.
+
+For the even estimate it suffices to work on a tail. With initial
+budget $u$, the $u$ state applications of~\eqref{double} and numeral
+readout cost at most $8u+2$ iterations of $F_{u+3}$. Two iterations
+of $F_{u+4}$ suffice by~\eqref{compression}. Increasing the index
+once more and using monotonicity in the argument gives
+$g(u)<A(u+c)$ for a fixed $c$.
+
+On the even branch the final list after $C_z$ starts with $z$ copies
+of $X_1$ and uses base $n\le z$. The same estimate with budget and
+depth bound $z$ gives $s(n)<A(z+c)$, increasing $c$ if necessary.
+For large $y$, $A(y+1)>A(y)+c+1$, since the next row contains at least
+two calls of the preceding row. Start with $A(n)\ge n+c+1$.
+If $v\ge u+c+1$, then $A(v)\ge g(u)+c+1$. Iteration gives
+$\itn A{h+1}(n)\ge z+c+1$ and one last application of $A$ proves the
+upper bound.
+\end{proof}
+
+\clearpage
+\section{Scope of the formal verification}
+The accompanying Lean 4 development uses the standard library. The
+core is a self-contained extract of the Church Growth de Bruijn
+calculus. Its relation \code{Red} has constructors for reflexivity,
+a single substitution, transitivity, both application contexts and
+reduction under a binder. No evaluation oracle or large integer
+calculation occurs in the proof.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Declaration in namespace \code{Thirty}& Mathematical content\\
+\midrule
+\code{literal}, \code{launch}& Encoding and equation~\eqref{program}\\
+\code{pair}, \code{stable}, \code{recur}, \code{window}& Even table and reset interval\\
+\code{works}, \code{many}, \code{Good.row\_le}& Termination and row estimates\\
+\code{track}, \code{twice}, \code{rounds}& Phase, numeral return and iteration\\
+\code{readout}, \code{finish}& Full normal form and bit length\\
+\code{general}, \code{thirty}, \code{record}& Theorem~\ref{main} and the case $v=n$\\
+\code{Odd.power}, \code{Odd.capAll}& Odd tag table and bounded evaluation\\
+\code{Odd.middle}, \code{Odd.finalState}& Return tags and final operands\\
+\code{Odd.one}, \code{Odd.three}, \code{Odd.numerical}& Odd part of Theorem~\ref{upper}\\
+\code{peaks}& Corollary~\ref{peaks}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The theorem \code{general} constructs the body $w$ of the answer.
+It proves a directed reduction to $\lambda w$ in de Bruijn syntax,
+closedness, normality, absence of another leading abstraction and
+the length inequality. The theorem \code{record} exhibits a witness
+within one position of the cutoff. The translation to the usual
+normal-order formulation uses the classical normalization theorem
+externally. The Lean proof of Lemma~\ref{cap} specializes to odd bases
+$u\ge3$ and odd right counts $b$, allowing any positive operator count
+$a$. This includes the even count $b-1$ used as an operator in the
+middle computation. The upper estimate for even inputs remains a
+handwritten proof.
+
+\paragraph{Provenance.}
+This paper develops the argument for source 62 in the Church Growth
+research notebook, notes 664--666~\cite{CG}. The explicit estimates
+\eqref{lb} and~\eqref{slack} allow a variable starting argument and
+remove the unspecified threshold in the even lower bound. The odd
+analysis makes the shift explicit and settles every small odd input.
+The \href{https://github.com/rain-1/lambweh/tree/master/formal/thirty}{Lean sources and verification log}
+are available in the Lambweh repository. With Lean 4.37.1 installed,
+run \code{bash formal/thirty/replay.sh} at the repository root to
+rebuild the modules and replay them through the kernel.
+
+\begin{thebibliography}{9}
+\bibitem{B} H. P. Barendregt, \emph{The Lambda Calculus: Its Syntax and
+Semantics}, revised edition, North-Holland, 1984.
+\bibitem{T} J. Tromp, \emph{Binary Lambda Calculus and Combinatory Logic},
+in \emph{Randomness and Complexity: From Leibniz to Chaitin},
+World Scientific, 2007.
+\bibitem{CG} Church Growth research notebook,
+\emph{A 30-bit program that changes its base on even inputs};
+\emph{One extra level costs one extra row};
+\emph{At 30 bits the winner depends on parity}, notes 664--666.
+\end{thebibliography}
+\end{document}

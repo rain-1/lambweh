@@ -1,0 +1,34 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Checking Core
+Checking Machine
+Checking Tags
+Checking Growth
+Checking Read
+Checking Return
+Checking Main
+'Thirty.thirty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thirty.general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thirty.record' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Rates
+Checking OddTags
+Checking OddMachine
+Checking OddTrace
+Checking Odd
+'Thirty.Odd.numerical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thirty.Odd.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thirty.Odd.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Parity
+'Thirty.peaks' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Parity
+replaying Odd
+replaying OddTrace
+replaying OddMachine
+replaying OddTags
+replaying Rates
+replaying Main
+replaying Return
+replaying Read
+replaying Growth
+replaying Tags
+replaying Machine
+replaying Core
